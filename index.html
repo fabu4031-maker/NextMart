@@ -1048,6 +1048,63 @@
       switchView('store');
     }
 
+    function getProductShareUrl(productId) {
+      const baseUrl = `${window.location.origin}${window.location.pathname}${window.location.search}`;
+      return `${baseUrl}#product=${encodeURIComponent(productId)}`;
+    }
+
+    async function shareProductLink(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      const shareUrl = getProductShareUrl(product.id);
+      const shareText = `Check out ${product.name} (${formatBDT(getFinalPrice(product))}) on NextMart:`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: `${product.name} — NextMart`,
+            text: shareText,
+            url: shareUrl
+          });
+          showToast('Shared product link');
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(shareUrl);
+        } else {
+          const tempInput = document.createElement('input');
+          tempInput.value = shareUrl;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+        }
+        showToast('Product link copied! Share it with your friends.');
+      } catch (err) {
+        console.error('Copy link error:', err);
+        showToast('Could not copy link automatically', 'error');
+      }
+    }
+
+    function checkSharedProductHashRoute() {
+      const hash = window.location.hash || '';
+      if (!hash.startsWith('#product=')) return;
+      const sharedId = decodeURIComponent(hash.slice('#product='.length)).trim();
+      if (!sharedId) return;
+      const matched = products.find(p => p.id === sharedId);
+      if (matched) {
+        openQuickView(matched.id);
+      }
+    }
+
+    window.addEventListener('hashchange', checkSharedProductHashRoute);
+
     function checkSecretHashRoute() {
       if (window.location.hash === '#nm-staff-login') {
         switchView('admin');
@@ -1193,13 +1250,27 @@
                 ${hasDiscount ? `<span class="px-2.5 py-1 rounded-full bg-rose-600 text-white text-[11px] font-extrabold shadow-xs">${product.discount}% OFF</span>` : ''}
                 ${product.freeDelivery ? `<span class="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold shadow-xs">FREE DELIVERY</span>` : ''}
               </div>
-              <button
-                onclick="event.stopPropagation(); openQuickView('${product.id}')"
-                class="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-white/95 text-slate-800 hover:bg-indigo-600 hover:text-white flex items-center justify-center shadow-md opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition cursor-pointer"
-                title="Quick View"
-              >
-                <i class="fa-solid fa-eye text-xs"></i>
-              </button>
+              <div class="absolute bottom-3 right-3 flex items-center gap-1.5 opacity-95 sm:opacity-0 sm:group-hover:opacity-100 transition">
+                <button
+                  type="button"
+                  data-prod-id="${product.id}"
+                  onclick="event.stopPropagation(); shareProductLink(this.dataset.prodId)"
+                  class="w-9 h-9 rounded-full bg-white/95 text-slate-800 hover:bg-emerald-600 hover:text-white flex items-center justify-center shadow-md transition cursor-pointer"
+                  title="Share Product Link"
+                  aria-label="Share Product Link"
+                >
+                  <i class="fa-solid fa-share-nodes text-xs"></i>
+                </button>
+                <button
+                  type="button"
+                  onclick="event.stopPropagation(); openQuickView('${product.id}')"
+                  class="w-9 h-9 rounded-full bg-white/95 text-slate-800 hover:bg-indigo-600 hover:text-white flex items-center justify-center shadow-md transition cursor-pointer"
+                  title="Quick View"
+                  aria-label="Quick View"
+                >
+                  <i class="fa-solid fa-eye text-xs"></i>
+                </button>
+              </div>
             </div>
 
             <div class="p-5 flex-1 flex flex-col justify-between">
@@ -1326,18 +1397,29 @@
             ${stockNoticeHtml}
           </div>
 
-          <button
-            onclick="addToCart('${product.id}', quickViewSelectedSize); closeQuickView();"
-            ${!inStock ? 'disabled' : ''}
-            class="mt-6 w-full py-3.5 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 ${
-              inStock
-                ? 'bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer shadow-md'
-                : 'bg-slate-200 text-slate-400 cursor-not-allowed'
-            }"
-          >
-            <i class="fa-solid fa-bag-shopping"></i>
-            <span>${inStock ? 'Add to Shopping Cart' : 'Out of Stock'}</span>
-          </button>
+          <div class="mt-6 flex items-center gap-2.5">
+            <button
+              onclick="addToCart('${product.id}', quickViewSelectedSize); closeQuickView();"
+              ${!inStock ? 'disabled' : ''}
+              class="flex-1 py-3.5 px-4 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 ${
+                inStock
+                  ? 'bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer shadow-md'
+                  : 'bg-slate-200 text-slate-400 cursor-not-allowed'
+              }"
+            >
+              <i class="fa-solid fa-bag-shopping"></i>
+              <span>${inStock ? 'Add to Shopping Cart' : 'Out of Stock'}</span>
+            </button>
+            <button
+              type="button"
+              onclick="shareProductLink('${product.id}')"
+              class="py-3.5 px-4 rounded-xl border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 text-slate-800 hover:text-emerald-700 font-bold text-sm transition flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
+              title="Copy or Share Product Link"
+            >
+              <i class="fa-solid fa-share-nodes"></i>
+              <span>Share</span>
+            </button>
+          </div>
         </div>
       `;
 
@@ -2240,6 +2322,7 @@
       renderStoreProducts,
       openQuickView,
       closeQuickView,
+      shareProductLink,
       selectCardSize,
       selectQuickViewSize,
       addToCart,
@@ -2303,6 +2386,7 @@
     applyDeliveryLabelsAndTotals();
     nmUpdateCustomerPreview();
     checkSecretHashRoute();
+    checkSharedProductHashRoute();
   </script>
 </body>
 </html>
