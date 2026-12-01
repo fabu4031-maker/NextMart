@@ -63,7 +63,7 @@
   <div class="bg-slate-900 text-white text-xs py-2 px-4 text-center font-medium tracking-wide">
     <span class="inline-flex flex-wrap items-center justify-center gap-2">
       <span class="bg-indigo-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Cash on Delivery</span>
-      <span>Cash on Delivery Nationwide • Dhaka Delivery ৳60 | Outside Dhaka ৳120</span>
+      <span id="announcementDeliveryText">Cash on Delivery Nationwide • Dhaka Delivery ৳60 | Outside Dhaka ৳120</span>
     </span>
   </div>
 
@@ -333,7 +333,8 @@
 
         <!-- Admin Tab 1: Products & Stock -->
         <div id="adminProductsSection" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-4 bg-white p-6 rounded-3xl border border-slate-200 h-fit">
+          <div class="lg:col-span-4 space-y-6 h-fit">
+          <div class="bg-white p-6 rounded-3xl border border-slate-200">
             <h3 class="font-display text-lg font-bold text-slate-900 mb-1">Add New Product</h3>
             <p class="text-xs text-slate-500 mb-5">Publish a product with a photo upload, stock quantity &amp; discount.</p>
 
@@ -367,6 +368,11 @@
                   <input type="number" id="newProdStock" min="0" required placeholder="25" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 outline-none" />
                 </div>
               </div>
+
+              <label class="flex items-center gap-2.5 p-3 rounded-xl bg-emerald-50/70 border border-emerald-200/80 cursor-pointer">
+                <input type="checkbox" id="newProdFreeDelivery" class="w-4 h-4 accent-emerald-600 rounded" />
+                <span class="text-xs font-bold text-emerald-800">Free Delivery on this product</span>
+              </label>
 
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Available Sizes (Optional)</label>
@@ -431,6 +437,27 @@
             </form>
           </div>
 
+          <div class="bg-white p-6 rounded-3xl border border-slate-200 h-fit space-y-4">
+            <div>
+              <h3 class="font-display text-base font-bold text-slate-900">Delivery Charges</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Update Dhaka &amp; Outside Dhaka shipping fees. Individual products can also be set to Free Delivery in the table.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Inside Dhaka (৳)</label>
+                <input type="number" id="adminDeliveryDhaka" min="0" value="60" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-semibold focus:border-indigo-500 outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Outside Dhaka (৳)</label>
+                <input type="number" id="adminDeliveryOutside" min="0" value="120" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-semibold focus:border-indigo-500 outline-none" />
+              </div>
+            </div>
+            <button type="button" onclick="saveDeliverySettings()" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white font-semibold text-xs sm:text-sm transition cursor-pointer">
+              <i class="fa-solid fa-truck-fast mr-1.5"></i> Save Delivery Charges
+            </button>
+          </div>
+          </div>
+
           <div class="lg:col-span-8 bg-white rounded-3xl border border-slate-200 overflow-hidden">
             <div class="p-6 border-b border-slate-100">
               <h3 class="font-display text-lg font-bold text-slate-900">Inventory &amp; Pricing Control</h3>
@@ -445,6 +472,7 @@
                     <th class="py-3.5 px-3 font-semibold">Base Price</th>
                     <th class="py-3.5 px-3 font-semibold">Discount %</th>
                     <th class="py-3.5 px-3 font-semibold">Final Price</th>
+                    <th class="py-3.5 px-3 font-semibold">Free Delivery</th>
                     <th class="py-3.5 px-3 font-semibold">Stock</th>
                     <th class="py-3.5 px-4 text-right font-semibold">Action</th>
                   </tr>
@@ -534,7 +562,7 @@
       </div>
       <div class="flex justify-between text-xs text-slate-500">
         <span>Delivery (Dhaka / Outside)</span>
-        <span>৳60 / ৳120</span>
+        <span id="cartDeliveryRange">৳60 / ৳120</span>
       </div>
       <button
         onclick="openCheckoutModal()"
@@ -573,8 +601,8 @@
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Delivery Zone *</label>
             <select id="custZone" onchange="updateCheckoutTotals()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 outline-none bg-white">
-              <option value="dhaka">Inside Dhaka City (৳60)</option>
-              <option value="outside">Outside Dhaka (৳120)</option>
+              <option id="zoneOptDhaka" value="dhaka">Inside Dhaka City (৳60)</option>
+              <option id="zoneOptOutside" value="outside">Outside Dhaka (৳120)</option>
             </select>
           </div>
         </div>
@@ -712,11 +740,14 @@
     const NM_ADDR_KEY = "nextmart_saved_address_v1";
     const NM_LAST_ORDER_KEY = "nextmart_last_order_id";
     const NM_FORMSPREE_URL = ""; // Optional: "https://formspree.io/f/xxxxxxxx"
+    const NM_DELIVERY_KEY = "nextmart_delivery_settings_v1";
+    const DEFAULT_DELIVERY_SETTINGS = { dhaka: 60, outside: 120 };
 
     const isFirebaseConfigured = FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.apiKey !== "YOUR_API_KEY";
     let firebaseAuth = null;
     let firebaseDb = null;
     let uploadedProductPhotoDataUrl = "";
+    let deliverySettings = JSON.parse(localStorage.getItem(NM_DELIVERY_KEY)) || { ...DEFAULT_DELIVERY_SETTINGS };
 
     const DEFAULT_PRODUCTS = [
       {
@@ -801,6 +832,18 @@
         const app = initializeApp(FIREBASE_CONFIG);
         firebaseAuth = getAuth(app);
         firebaseDb = getFirestore(app);
+
+        onSnapshot(doc(firebaseDb, 'settings', 'delivery'), (snap) => {
+          if (snap.exists()) {
+            const d = snap.data();
+            deliverySettings = {
+              dhaka: Math.max(0, Number(d.dhaka ?? DEFAULT_DELIVERY_SETTINGS.dhaka)),
+              outside: Math.max(0, Number(d.outside ?? DEFAULT_DELIVERY_SETTINGS.outside))
+            };
+            localStorage.setItem(NM_DELIVERY_KEY, JSON.stringify(deliverySettings));
+            applyDeliveryLabelsAndTotals();
+          }
+        }, (err) => console.error('Firestore delivery settings read error:', err));
 
         onSnapshot(collection(firebaseDb, 'products'), (snapshot) => {
           if (!snapshot.empty) {
@@ -1148,6 +1191,7 @@
               />
               <div class="absolute top-3 left-3 flex flex-col gap-1.5">
                 ${hasDiscount ? `<span class="px-2.5 py-1 rounded-full bg-rose-600 text-white text-[11px] font-extrabold shadow-xs">${product.discount}% OFF</span>` : ''}
+                ${product.freeDelivery ? `<span class="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold shadow-xs">FREE DELIVERY</span>` : ''}
               </div>
               <button
                 onclick="event.stopPropagation(); openQuickView('${product.id}')"
@@ -1641,12 +1685,58 @@
       modal.classList.remove('flex');
     }
 
+    function getCartDeliveryCharge(zone) {
+      if (cart.length === 0) return 0;
+      const allFree = cart.every(item => {
+        const p = products.find(prod => prod.id === item.productId);
+        return Boolean(p && p.freeDelivery);
+      });
+      if (allFree) return 0;
+      return zone === 'dhaka' ? Number(deliverySettings.dhaka ?? 60) : Number(deliverySettings.outside ?? 120);
+    }
+
+    function applyDeliveryLabelsAndTotals() {
+      const dhakaAmt = Number(deliverySettings.dhaka ?? 60);
+      const outsideAmt = Number(deliverySettings.outside ?? 120);
+      const annEl = document.getElementById('announcementDeliveryText');
+      if (annEl) annEl.textContent = `Cash on Delivery Nationwide • Dhaka Delivery ${formatBDT(dhakaAmt)} | Outside Dhaka ${formatBDT(outsideAmt)}`;
+      const rangeEl = document.getElementById('cartDeliveryRange');
+      if (rangeEl) rangeEl.textContent = `${formatBDT(dhakaAmt)} / ${formatBDT(outsideAmt)}`;
+      const optDhaka = document.getElementById('zoneOptDhaka');
+      if (optDhaka) optDhaka.textContent = `Inside Dhaka City (${formatBDT(dhakaAmt)})`;
+      const optOutside = document.getElementById('zoneOptOutside');
+      if (optOutside) optOutside.textContent = `Outside Dhaka (${formatBDT(outsideAmt)})`;
+      const dInput = document.getElementById('adminDeliveryDhaka');
+      if (dInput && document.activeElement !== dInput) dInput.value = dhakaAmt;
+      const oInput = document.getElementById('adminDeliveryOutside');
+      if (oInput && document.activeElement !== oInput) oInput.value = outsideAmt;
+      if (document.getElementById('custZone')) updateCheckoutTotals();
+    }
+
+    async function saveDeliverySettings() {
+      const dhakaVal = Math.max(0, parseInt(document.getElementById('adminDeliveryDhaka')?.value, 10) || 0);
+      const outsideVal = Math.max(0, parseInt(document.getElementById('adminDeliveryOutside')?.value, 10) || 0);
+      deliverySettings = { dhaka: dhakaVal, outside: outsideVal };
+      localStorage.setItem(NM_DELIVERY_KEY, JSON.stringify(deliverySettings));
+      applyDeliveryLabelsAndTotals();
+
+      if (isFirebaseConfigured && firebaseDb) {
+        try {
+          await setDoc(doc(firebaseDb, 'settings', 'delivery'), deliverySettings, { merge: true });
+        } catch (err) {
+          showToast('Saved locally; check Firestore settings rule for sync', 'error');
+          return;
+        }
+      }
+      showToast('Delivery charges updated');
+    }
+
     function updateCheckoutTotals() {
       const subtotal = getCartSubtotal();
       const zone = document.getElementById('custZone').value;
-      const delivery = zone === 'dhaka' ? 60 : 120;
+      const delivery = getCartDeliveryCharge(zone);
       document.getElementById('checkoutSubtotal').textContent = formatBDT(subtotal);
-      document.getElementById('checkoutDelivery').textContent = formatBDT(delivery);
+      document.getElementById('checkoutDelivery').textContent = delivery === 0 ? 'FREE' : formatBDT(delivery);
       document.getElementById('checkoutGrandTotal').textContent = formatBDT(subtotal + delivery);
     }
 
@@ -1697,7 +1787,7 @@
       const phone = document.getElementById('custPhone').value.trim();
       const zone = document.getElementById('custZone').value;
       const address = document.getElementById('custAddress').value.trim();
-      const delivery = zone === 'dhaka' ? 60 : 120;
+      const delivery = getCartDeliveryCharge(zone);
       const subtotal = getCartSubtotal();
 
       const orderedItems = [];
@@ -1829,6 +1919,7 @@
       updateAdminKPIs();
       renderAdminInventory();
       renderAdminOrders();
+      applyDeliveryLabelsAndTotals();
     }
 
     function switchAdminTab(tab) {
@@ -1884,9 +1975,10 @@
       const urlVal = document.getElementById('newProdImage').value.trim();
       const image = uploadedProductPhotoDataUrl || urlVal || `https://placehold.co/600x600/e0e7ff/3730a3?text=${encodeURIComponent(name)}`;
       const description = document.getElementById('newProdDesc').value.trim();
+      const freeDelivery = Boolean(document.getElementById('newProdFreeDelivery')?.checked);
 
       const id = 'nm-' + Date.now();
-      const newProduct = { id, name, category, price, discount, stock, sizes, image, description };
+      const newProduct = { id, name, category, price, discount, stock, freeDelivery, sizes, image, description };
 
       if (isFirebaseConfigured && firebaseDb) {
         try {
@@ -1913,7 +2005,9 @@
       if (!product) return;
 
       let updatedVal;
-      if (field === 'sizes') {
+      if (field === 'freeDelivery') {
+        updatedVal = Boolean(value);
+      } else if (field === 'sizes') {
         updatedVal = parseSizes(value);
       } else {
         const numericVal = parseInt(value, 10);
@@ -2014,6 +2108,17 @@
             </td>
             <td class="py-3.5 px-3 font-extrabold text-slate-900 text-xs sm:text-sm">
               ${formatBDT(finalPrice)}
+            </td>
+            <td class="py-3.5 px-3">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input
+                  type="checkbox"
+                  ${p.freeDelivery ? 'checked' : ''}
+                  onchange="updateProductField('${p.id}', 'freeDelivery', this.checked)"
+                  class="w-4 h-4 accent-emerald-600 rounded cursor-pointer"
+                />
+                <span class="text-[11px] font-bold ${p.freeDelivery ? 'text-emerald-700' : 'text-slate-400'}">${p.freeDelivery ? 'Free' : 'Paid'}</span>
+              </label>
             </td>
             <td class="py-3.5 px-3">
               <input
@@ -2152,6 +2257,7 @@
       updateProductField,
       deleteProduct,
       updateOrderStatus,
+      saveDeliverySettings,
       resetDemoData,
       handleFooterSecretTap,
       exitStaffLogin,
@@ -2194,6 +2300,7 @@
     renderCategoryTabs();
     renderStoreProducts();
     updateCartBadge();
+    applyDeliveryLabelsAndTotals();
     nmUpdateCustomerPreview();
     checkSecretHashRoute();
   </script>
