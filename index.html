@@ -33,6 +33,28 @@
     ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Ensure filled values & browser autofill in checkout/order fields are always crisp & dark */
+    #checkoutModal input,
+    #checkoutModal select,
+    #checkoutModal textarea,
+    #nmTrackModal input {
+      color: #0f172a !important;
+      background-color: #ffffff !important;
+      -webkit-text-fill-color: #0f172a !important;
+      font-weight: 600;
+      opacity: 1 !important;
+    }
+    #checkoutModal input:-webkit-autofill,
+    #checkoutModal input:-webkit-autofill:hover,
+    #checkoutModal input:-webkit-autofill:focus,
+    #checkoutModal textarea:-webkit-autofill,
+    #checkoutModal select:-webkit-autofill,
+    #nmTrackModal input:-webkit-autofill {
+      -webkit-text-fill-color: #0f172a !important;
+      -webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important;
+      transition: background-color 5000s ease-in-out 0s;
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-indigo-600 selection:text-white min-h-screen flex flex-col">
@@ -83,8 +105,17 @@
           </div>
         </div>
 
-        <!-- Customer Cart Button (No Public Admin Button) -->
+        <!-- Track Order & Customer Cart Buttons -->
         <div class="flex items-center gap-2 sm:gap-3">
+          <button
+            type="button"
+            onclick="nmOpenTrackModal()"
+            class="px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 cursor-pointer"
+          >
+            <i class="fa-solid fa-box-open text-indigo-600"></i>
+            <span>Track Order</span>
+          </button>
+
           <button
             onclick="toggleCartDrawer(true)"
             class="relative p-2.5 sm:px-4 sm:py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition flex items-center gap-2 cursor-pointer"
@@ -252,7 +283,7 @@
               <span id="cloudStatusBadge" class="text-xs font-bold uppercase tracking-wider text-emerald-700">Local Preview Mode</span>
             </div>
             <h1 class="font-display text-2xl font-extrabold text-slate-900 mt-1">NextMart Owner Dashboard</h1>
-            <p class="text-xs text-slate-500 mt-0.5">Add products, edit live stock quantities, adjust % discounts, and manage COD orders.</p>
+            <p class="text-xs text-slate-500 mt-0.5">Add products, upload photos, edit live stock quantities, adjust % discounts, and manage COD orders.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button onclick="switchView('store')" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition cursor-pointer">
@@ -304,7 +335,7 @@
         <div id="adminProductsSection" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-4 bg-white p-6 rounded-3xl border border-slate-200 h-fit">
             <h3 class="font-display text-lg font-bold text-slate-900 mb-1">Add New Product</h3>
-            <p class="text-xs text-slate-500 mb-5">Publish a product with stock quantity &amp; discount.</p>
+            <p class="text-xs text-slate-500 mb-5">Publish a product with a photo upload, stock quantity &amp; discount.</p>
 
             <form onsubmit="handleAddProduct(event)" class="space-y-4">
               <div>
@@ -338,9 +369,55 @@
               </div>
 
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Image URL</label>
-                <input type="url" id="newProdImage" placeholder="https://images.unsplash.com/..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 outline-none" />
-                <p class="text-[11px] text-slate-400 mt-1">Leave blank to auto-generate a placeholder image.</p>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Available Sizes (Optional)</label>
+                <input type="text" id="newProdSizes" placeholder="e.g., S, M, L, XL or 40, 41, 42" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 outline-none" />
+                <p class="text-[11px] text-slate-400 mt-1">Separate multiple sizes with commas (leave blank if no size needed).</p>
+              </div>
+
+              <!-- Upload Photo Option + Optional Image URL -->
+              <div class="space-y-2.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                <div class="flex items-center justify-between">
+                  <label class="block text-xs font-semibold text-slate-700">Upload Product Photo</label>
+                  <button
+                    type="button"
+                    id="clearUploadedPhotoBtn"
+                    onclick="clearUploadedPhoto()"
+                    class="hidden text-[11px] font-semibold text-rose-600 hover:underline cursor-pointer"
+                  >
+                    Remove photo
+                  </button>
+                </div>
+
+                <label
+                  for="newProdPhotoFile"
+                  class="flex flex-col items-center justify-center gap-1.5 px-3 py-4 rounded-xl border-2 border-dashed border-slate-300 hover:border-indigo-500 bg-white text-center cursor-pointer transition"
+                >
+                  <i class="fa-solid fa-cloud-arrow-up text-lg text-indigo-600"></i>
+                  <span id="photoUploadLabel" class="text-xs font-semibold text-slate-700">Tap to choose photo from device</span>
+                  <span class="text-[11px] text-slate-400">JPG, PNG, WEBP • Auto-compressed for fast loading</span>
+                  <input
+                    type="file"
+                    id="newProdPhotoFile"
+                    accept="image/*"
+                    onchange="handlePhotoFileSelect(event)"
+                    class="hidden"
+                  />
+                </label>
+
+                <div id="newProdPhotoPreviewWrap" class="hidden flex items-center gap-3 pt-1">
+                  <img
+                    id="newProdPhotoPreview"
+                    src=""
+                    alt="Selected product preview"
+                    class="w-14 h-14 rounded-xl object-cover border border-slate-200 bg-white shrink-0"
+                  />
+                  <span class="text-[11px] text-emerald-700 font-semibold">Photo ready to publish</span>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-500 mb-1">Or paste Image URL (optional)</label>
+                  <input type="url" id="newProdImage" oninput="handleImageUrlInput(this.value)" placeholder="https://images.unsplash.com/..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:border-indigo-500 outline-none" />
+                </div>
               </div>
 
               <div>
@@ -364,6 +441,7 @@
                 <thead>
                   <tr class="bg-slate-50 text-slate-500 text-[11px] uppercase tracking-wider border-b border-slate-200">
                     <th class="py-3.5 px-4 font-semibold">Product</th>
+                    <th class="py-3.5 px-3 font-semibold">Sizes</th>
                     <th class="py-3.5 px-3 font-semibold">Base Price</th>
                     <th class="py-3.5 px-3 font-semibold">Discount %</th>
                     <th class="py-3.5 px-3 font-semibold">Final Price</th>
@@ -383,7 +461,7 @@
         <div id="adminOrdersSection" class="hidden bg-white rounded-3xl border border-slate-200 overflow-hidden">
           <div class="p-6 border-b border-slate-100">
             <h3 class="font-display text-lg font-bold text-slate-900">Customer Orders (Cash on Delivery)</h3>
-            <p class="text-xs text-slate-500">Customer COD orders appear here and deduct stock automatically.</p>
+            <p class="text-xs text-slate-500">Customer COD orders appear here, deduct stock automatically, and sync status updates.</p>
           </div>
           <div id="adminOrdersList" class="divide-y divide-slate-100">
             <!-- Populated by JS -->
@@ -395,7 +473,7 @@
           <div>
             <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase">Zero Monthly Cost ($0/mo)</span>
             <h3 class="font-display text-xl font-extrabold text-slate-900 mt-2">Connect Your Free Firebase Cloud Database</h3>
-            <p class="text-sm text-slate-600 mt-1">Paste your Firebase project keys inside <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">FIREBASE_CONFIG</code> in <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">index.html</code> to enable live cloud sync across all visitors.</p>
+            <p class="text-sm text-slate-600 mt-1">Your Firebase project <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">nextmart-4622b</code> is configured in <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">FIREBASE_CONFIG</code> inside <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">index.html</code>.</p>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
@@ -406,7 +484,7 @@
             <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
               <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white font-bold text-sm flex items-center justify-center mb-3">2</span>
               <h4 class="font-bold text-slate-900 text-sm">Lock Firestore Rules</h4>
-              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Allow public read on <code class="bg-white px-1 rounded border">products</code> and create on <code class="bg-white px-1 rounded border">orders</code>, while restricting product writes &amp; order reads to your Admin UID.</p>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Allow public read on <code class="bg-white px-1 rounded border">products</code> and <code class="bg-white px-1 rounded border">orders</code> (or <code class="bg-white px-1 rounded border">get</code>), while restricting product writes &amp; order updates to your Admin UID.</p>
             </div>
             <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
               <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white font-bold text-sm flex items-center justify-center mb-3">3</span>
@@ -506,6 +584,15 @@
           <textarea id="custAddress" rows="2" required placeholder="House, Road, Area, Thana, District..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 outline-none"></textarea>
         </div>
 
+        <div id="nmLiveCustomerPreview" class="rounded-2xl p-3.5 bg-indigo-50/70 border border-indigo-200/80 space-y-1 text-xs text-slate-800">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold uppercase tracking-wider text-[10px] text-indigo-700">Customer &amp; Address Preview</span>
+          </div>
+          <p class="leading-snug"><span class="text-slate-500 font-medium">Name:</span> <span id="nmPreviewName" class="font-bold text-slate-900">—</span></p>
+          <p class="leading-snug"><span class="text-slate-500 font-medium">Phone &amp; Zone:</span> <span id="nmPreviewMeta" class="font-semibold text-slate-800">—</span></p>
+          <p class="leading-snug"><span class="text-slate-500 font-medium">Address:</span> <span id="nmPreviewAddress" class="font-bold text-slate-900 break-words">—</span></p>
+        </div>
+
         <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2 text-sm">
           <div class="flex justify-between text-slate-600">
             <span>Items Subtotal</span>
@@ -526,6 +613,48 @@
           Confirm Order
         </button>
       </form>
+    </div>
+  </div>
+
+  <!-- TRACK ORDER MODAL -->
+  <div id="nmTrackModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 relative">
+      <button
+        type="button"
+        onclick="nmCloseTrackModal()"
+        class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 cursor-pointer"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <h3 class="font-display text-xl font-extrabold text-slate-900 mb-1">My Order Details</h3>
+      <p class="text-xs text-slate-500 mb-4">Enter your Order ID and the mobile number used during checkout to view your order details.</p>
+
+      <div class="space-y-2.5 mb-4">
+        <input
+          id="nmTrackInput"
+          type="text"
+          placeholder="Order ID (e.g. NM-849201)"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm uppercase focus:outline-none focus:border-indigo-500"
+        />
+        <div class="flex gap-2">
+          <input
+            id="nmTrackPhoneInput"
+            type="tel"
+            placeholder="Mobile Number (e.g. 017XXXXXXXX)"
+            class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500"
+          />
+          <button
+            type="button"
+            onclick="nmLookupOrder()"
+            class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold cursor-pointer shrink-0"
+          >
+            View Order
+          </button>
+        </div>
+      </div>
+
+      <div id="nmTrackResult" class="text-sm"></div>
     </div>
   </div>
 
@@ -568,20 +697,26 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, collection, doc, setDoc, getDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const FIREBASE_CONFIG = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
-      messagingSenderId: "YOUR_SENDER_ID",
-      appId: "YOUR_APP_ID"
+      apiKey: "AIzaSyBEOMho4OjfYfP7SojnWpfQmYDBqOJOobg",
+      authDomain: "nextmart-4622b.firebaseapp.com",
+      projectId: "nextmart-4622b",
+      storageBucket: "nextmart-4622b.firebasestorage.app",
+      messagingSenderId: "360372054760",
+      appId: "1:360372054760:web:54b29b2cba5c440268375d",
+      measurementId: "G-P4TT0QXK8K"
     };
+
+    const NM_ADDR_KEY = "nextmart_saved_address_v1";
+    const NM_LAST_ORDER_KEY = "nextmart_last_order_id";
+    const NM_FORMSPREE_URL = ""; // Optional: "https://formspree.io/f/xxxxxxxx"
 
     const isFirebaseConfigured = FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.apiKey !== "YOUR_API_KEY";
     let firebaseAuth = null;
     let firebaseDb = null;
+    let uploadedProductPhotoDataUrl = "";
 
     const DEFAULT_PRODUCTS = [
       {
@@ -591,6 +726,7 @@
         price: 1650,
         discount: 20,
         stock: 18,
+        sizes: ['S', 'M', 'L', 'XL'],
         image: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80',
         description: 'Breathable combed cotton Oxford shirt tailored for smart-casual and office wear.'
       },
@@ -601,6 +737,7 @@
         price: 2400,
         discount: 25,
         stock: 12,
+        sizes: ['S', 'M', 'L', 'XL'],
         image: 'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=800&q=80',
         description: 'Elegant embroidered kurti crafted from lightweight silk-cotton blend.'
       },
@@ -611,6 +748,7 @@
         price: 3200,
         discount: 15,
         stock: 9,
+        sizes: ['40', '41', '42', '43'],
         image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80',
         description: 'Lightweight cushioned lifestyle sneakers with breathable knit upper.'
       },
@@ -621,6 +759,7 @@
         price: 2850,
         discount: 30,
         stock: 6,
+        sizes: [],
         image: 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=800&q=80',
         description: 'Stainless-steel case with genuine stitched leather strap.'
       },
@@ -631,6 +770,7 @@
         price: 2990,
         discount: 10,
         stock: 8,
+        sizes: [],
         image: 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=800&q=80',
         description: 'Wireless earbuds with noise cancellation, 30-hour battery case, and USB-C charging.'
       },
@@ -641,6 +781,7 @@
         price: 2650,
         discount: 15,
         stock: 10,
+        sizes: [],
         image: 'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=800&q=80',
         description: 'Bright AMOLED display, heart-rate & sleep tracking, and water-resistant build.'
       }
@@ -710,6 +851,36 @@
       return Math.round(product.price * (1 - product.discount / 100));
     }
 
+    function parseSizes(rawSizes) {
+      if (!rawSizes) return [];
+      if (Array.isArray(rawSizes)) {
+        return rawSizes.map(s => String(s).trim()).filter(Boolean);
+      }
+      return String(rawSizes)
+        .split(',')
+        .map(s => s.trim())
+        .filter(Boolean);
+    }
+
+    let selectedProductSizes = {};
+    let quickViewSelectedSize = '';
+
+    function selectCardSize(productId, size) {
+      selectedProductSizes[productId] = size;
+      renderStoreProducts();
+    }
+
+    function selectQuickViewSize(productId, size) {
+      selectedProductSizes[productId] = size;
+      quickViewSelectedSize = size;
+      document.querySelectorAll('[data-qv-size]').forEach(btn => {
+        const isSelected = btn.getAttribute('data-qv-size') === size;
+        btn.className = isSelected
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold border border-indigo-600 bg-indigo-600 text-white cursor-pointer transition'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:border-indigo-400 cursor-pointer transition';
+      });
+    }
+
     function showToast(message, type = 'success') {
       const container = document.getElementById('toastContainer');
       const toast = document.createElement('div');
@@ -722,6 +893,95 @@
         toast.classList.add('opacity-0', 'translate-y-2');
         setTimeout(() => toast.remove(), 250);
       }, 2800);
+    }
+
+    // Compress uploaded image into a compact JPEG data URL so it fits cleanly in Firestore/localStorage
+    function compressImageFile(file, maxWidth = 800, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Failed to read image file'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Invalid image file'));
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function updatePhotoPreviewUI(src, labelText = 'Tap to choose photo from device') {
+      const previewWrap = document.getElementById('newProdPhotoPreviewWrap');
+      const previewImg = document.getElementById('newProdPhotoPreview');
+      const clearBtn = document.getElementById('clearUploadedPhotoBtn');
+      const uploadLabel = document.getElementById('photoUploadLabel');
+
+      if (uploadLabel) uploadLabel.textContent = labelText;
+
+      if (src) {
+        if (previewImg) previewImg.src = src;
+        if (previewWrap) previewWrap.classList.remove('hidden');
+        if (clearBtn) clearBtn.classList.remove('hidden');
+      } else {
+        if (previewImg) previewImg.src = '';
+        if (previewWrap) previewWrap.classList.add('hidden');
+        if (clearBtn) clearBtn.classList.add('hidden');
+      }
+    }
+
+    async function handlePhotoFileSelect(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      if (!file.type.startsWith('image/')) {
+        showToast('Please select a valid image file', 'error');
+        return;
+      }
+
+      try {
+        const compressedDataUrl = await compressImageFile(file);
+        if (compressedDataUrl.length > 900000) {
+          showToast('Image is very large; try a smaller photo', 'error');
+          return;
+        }
+        uploadedProductPhotoDataUrl = compressedDataUrl;
+        const urlInput = document.getElementById('newProdImage');
+        if (urlInput) urlInput.value = '';
+        updatePhotoPreviewUI(uploadedProductPhotoDataUrl, file.name);
+        showToast('Product photo attached');
+      } catch (err) {
+        console.error(err);
+        showToast('Could not process photo', 'error');
+      }
+    }
+
+    function handleImageUrlInput(val) {
+      const trimmed = val.trim();
+      if (trimmed) {
+        uploadedProductPhotoDataUrl = '';
+        const fileInput = document.getElementById('newProdPhotoFile');
+        if (fileInput) fileInput.value = '';
+        updatePhotoPreviewUI(trimmed, 'Tap to choose photo from device');
+      } else {
+        updatePhotoPreviewUI('', 'Tap to choose photo from device');
+      }
+    }
+
+    function clearUploadedPhoto() {
+      uploadedProductPhotoDataUrl = '';
+      const fileInput = document.getElementById('newProdPhotoFile');
+      const urlInput = document.getElementById('newProdImage');
+      if (fileInput) fileInput.value = '';
+      if (urlInput) urlInput.value = '';
+      updatePhotoPreviewUI('', 'Tap to choose photo from device');
     }
 
     // Secret Admin Access: URL hash #nm-staff-login or 5 taps on footer copyright
@@ -848,7 +1108,34 @@
         const stockQty = Number(product.stock || 0);
         const inStock = stockQty > 0;
         const isLowStock = stockQty === 1 || stockQty === 2;
+        const sizes = parseSizes(product.sizes);
+        const currentSize = sizes.length > 0
+          ? (sizes.includes(selectedProductSizes[product.id]) ? selectedProductSizes[product.id] : sizes[0])
+          : '';
+        if (sizes.length > 0) selectedProductSizes[product.id] = currentSize;
         const fallbackImg = `https://placehold.co/600x600/e2e8f0/475569?text=${encodeURIComponent(product.name)}`;
+
+        const sizeSelectorHtml = sizes.length > 0
+          ? `<div class="mt-2.5">
+               <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Size</span>
+               <div class="flex flex-wrap gap-1.5">
+                 ${sizes.map(sz => {
+                   const active = sz === currentSize;
+                   return `<button
+                     type="button"
+                     data-prod-id="${product.id}"
+                     data-size="${sz.replace(/"/g, '&quot;')}"
+                     onclick="event.stopPropagation(); selectCardSize(this.dataset.prodId, this.dataset.size)"
+                     class="px-2 py-0.5 rounded-md text-[11px] font-bold border transition cursor-pointer ${
+                       active
+                         ? 'border-indigo-600 bg-indigo-600 text-white'
+                         : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-indigo-400'
+                     }"
+                   >${sz}</button>`;
+                 }).join('')}
+               </div>
+             </div>`
+          : '';
 
         return `
           <article class="group bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 flex flex-col">
@@ -889,6 +1176,7 @@
                 >
                   ${product.name}
                 </h3>
+                ${sizeSelectorHtml}
               </div>
 
               <div class="mt-4 pt-3 border-t border-slate-100">
@@ -925,7 +1213,34 @@
       const stockQty = Number(product.stock || 0);
       const inStock = stockQty > 0;
       const isLowStock = stockQty === 1 || stockQty === 2;
+      const sizes = parseSizes(product.sizes);
+      quickViewSelectedSize = sizes.length > 0
+        ? (sizes.includes(selectedProductSizes[product.id]) ? selectedProductSizes[product.id] : sizes[0])
+        : '';
+      if (sizes.length > 0) selectedProductSizes[product.id] = quickViewSelectedSize;
       const fallbackImg = `https://placehold.co/600x600/e2e8f0/475569?text=${encodeURIComponent(product.name)}`;
+
+      const qvSizeHtml = sizes.length > 0
+        ? `<div class="mt-4">
+             <span class="block text-xs font-bold text-slate-700 mb-2">Select Size</span>
+             <div class="flex flex-wrap gap-2">
+               ${sizes.map(sz => {
+                 const active = sz === quickViewSelectedSize;
+                 return `<button
+                   type="button"
+                   data-prod-id="${product.id}"
+                   data-qv-size="${sz.replace(/"/g, '&quot;')}"
+                   onclick="selectQuickViewSize(this.dataset.prodId, this.dataset.qvSize)"
+                   class="${
+                     active
+                       ? 'px-3 py-1.5 rounded-lg text-xs font-bold border border-indigo-600 bg-indigo-600 text-white cursor-pointer transition'
+                       : 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:border-indigo-400 cursor-pointer transition'
+                   }"
+                 >${sz}</button>`;
+               }).join('')}
+             </div>
+           </div>`
+        : '';
 
       const stockNoticeHtml = !inStock
         ? `<div class="mt-5 p-3 rounded-xl bg-rose-50 border border-rose-200/80 flex items-center gap-2 text-xs font-bold text-rose-600">
@@ -963,11 +1278,12 @@
               ${product.description || 'Quality item from NextMart Bangladesh.'}
             </p>
 
+            ${qvSizeHtml}
             ${stockNoticeHtml}
           </div>
 
           <button
-            onclick="addToCart('${product.id}'); closeQuickView();"
+            onclick="addToCart('${product.id}', quickViewSelectedSize); closeQuickView();"
             ${!inStock ? 'disabled' : ''}
             class="mt-6 w-full py-3.5 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 ${
               inStock
@@ -992,36 +1308,51 @@
       modal.classList.remove('flex');
     }
 
-    function addToCart(productId) {
+    function addToCart(productId, explicitSize = '') {
       const product = products.find(p => p.id === productId);
       if (!product || product.stock <= 0) return;
 
-      const existingItem = cart.find(item => item.productId === productId);
+      const sizes = parseSizes(product.sizes);
+      const chosenSize = sizes.length > 0
+        ? (explicitSize || selectedProductSizes[productId] || sizes[0])
+        : '';
+
+      const totalQtyForProduct = cart
+        .filter(i => i.productId === productId)
+        .reduce((sum, i) => sum + i.qty, 0);
+
+      if (totalQtyForProduct >= product.stock) {
+        showToast(`Only ${product.stock} available in stock`, 'error');
+        return;
+      }
+
+      const existingItem = cart.find(item => item.productId === productId && (item.size || '') === chosenSize);
       if (existingItem) {
-        if (existingItem.qty >= product.stock) {
-          showToast(`Only ${product.stock} available in stock`, 'error');
-          return;
-        }
         existingItem.qty += 1;
       } else {
-        cart.push({ productId, qty: 1 });
+        cart.push({ productId, size: chosenSize, qty: 1 });
       }
 
       saveCart();
       renderCartDrawer();
-      showToast(`Added "${product.name}" to cart`);
+      const sizeTag = chosenSize ? ` (Size: ${chosenSize})` : '';
+      showToast(`Added "${product.name}"${sizeTag} to cart`);
     }
 
-    function updateCartQty(productId, delta) {
-      const idx = cart.findIndex(i => i.productId === productId);
+    function updateCartQty(productId, delta, size = '') {
+      const idx = cart.findIndex(i => i.productId === productId && (i.size || '') === (size || ''));
       if (idx === -1) return;
 
       const product = products.find(p => p.id === productId);
       const newQty = cart[idx].qty + delta;
 
+      const totalOtherQty = cart
+        .filter((item, index) => item.productId === productId && index !== idx)
+        .reduce((sum, item) => sum + item.qty, 0);
+
       if (newQty <= 0) {
         cart.splice(idx, 1);
-      } else if (product && newQty > product.stock) {
+      } else if (product && totalOtherQty + newQty > product.stock) {
         showToast(`Only ${product.stock} in stock`, 'error');
         return;
       } else {
@@ -1084,6 +1415,8 @@
         const product = products.find(p => p.id === item.productId);
         const unitPrice = getFinalPrice(product);
         const fallbackImg = `https://placehold.co/200x200/e2e8f0/475569?text=NM`;
+        const itemSize = item.size || '';
+        const safeSizeAttr = itemSize.replace(/"/g, '&quot;');
 
         return `
           <div class="flex gap-3.5 bg-slate-50 p-3 rounded-2xl border border-slate-200/70">
@@ -1095,14 +1428,17 @@
             />
             <div class="flex-1 min-w-0">
               <h4 class="text-xs sm:text-sm font-bold text-slate-900 truncate">${product.name}</h4>
-              <p class="text-xs font-semibold text-indigo-600 mt-0.5">${formatBDT(unitPrice)} each</p>
+              <div class="flex items-center gap-2 mt-0.5">
+                <span class="text-xs font-semibold text-indigo-600">${formatBDT(unitPrice)} each</span>
+                ${itemSize ? `<span class="px-2 py-0.5 rounded bg-indigo-50 border border-indigo-200 text-indigo-700 text-[10px] font-bold">Size: ${itemSize}</span>` : ''}
+              </div>
               <div class="flex items-center justify-between mt-2">
                 <div class="inline-flex items-center bg-white border border-slate-200 rounded-lg">
-                  <button onclick="updateCartQty('${product.id}', -1)" class="w-7 h-7 text-slate-600 hover:text-slate-900 text-xs cursor-pointer">
+                  <button data-prod-id="${product.id}" data-size="${safeSizeAttr}" onclick="updateCartQty(this.dataset.prodId, -1, this.dataset.size)" class="w-7 h-7 text-slate-600 hover:text-slate-900 text-xs cursor-pointer">
                     <i class="fa-solid fa-minus"></i>
                   </button>
                   <span class="px-2.5 text-xs font-bold text-slate-900">${item.qty}</span>
-                  <button onclick="updateCartQty('${product.id}', 1)" class="w-7 h-7 text-slate-600 hover:text-slate-900 text-xs cursor-pointer">
+                  <button data-prod-id="${product.id}" data-size="${safeSizeAttr}" onclick="updateCartQty(this.dataset.prodId, 1, this.dataset.size)" class="w-7 h-7 text-slate-600 hover:text-slate-900 text-xs cursor-pointer">
                     <i class="fa-solid fa-plus"></i>
                   </button>
                 </div>
@@ -1116,10 +1452,184 @@
       document.getElementById('cartSubtotal').textContent = formatBDT(getCartSubtotal());
     }
 
+    // SAVED CUSTOMER ADDRESS (localStorage)
+    function nmSaveAddress() {
+      const payload = {
+        name: document.getElementById("custName")?.value.trim() || "",
+        phone: document.getElementById("custPhone")?.value.trim() || "",
+        zone: document.getElementById("custZone")?.value || "dhaka",
+        address: document.getElementById("custAddress")?.value.trim() || ""
+      };
+      if (!payload.name && !payload.phone && !payload.address) return;
+      try {
+        localStorage.setItem(NM_ADDR_KEY, JSON.stringify(payload));
+        nmRenderAddressBanner(payload);
+      } catch (e) {}
+    }
+
+    function nmAutofillAddress() {
+      try {
+        const raw = localStorage.getItem(NM_ADDR_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+
+        if (data.name) document.getElementById("custName").value = data.name;
+        if (data.phone) document.getElementById("custPhone").value = data.phone;
+        if (data.zone) {
+          const zoneEl = document.getElementById("custZone");
+          zoneEl.value = data.zone;
+          updateCheckoutTotals();
+        }
+        if (data.address) document.getElementById("custAddress").value = data.address;
+
+        nmRenderAddressBanner(data);
+        nmUpdateCustomerPreview();
+      } catch (e) {}
+    }
+
+    function nmClearAddress() {
+      try { localStorage.removeItem(NM_ADDR_KEY); } catch (e) {}
+      document.getElementById("nmSavedAddrBanner")?.remove();
+    }
+
+    function nmRenderAddressBanner(data) {
+      const addrEl = document.getElementById("custAddress");
+      if (!addrEl || !addrEl.parentElement) return;
+
+      let banner = document.getElementById("nmSavedAddrBanner");
+      if (!banner) {
+        banner = document.createElement("div");
+        banner.id = "nmSavedAddrBanner";
+        banner.className = "mt-2 flex items-center justify-between text-xs bg-slate-100 px-3 py-2 rounded-xl text-slate-700";
+        addrEl.parentElement.appendChild(banner);
+      }
+      banner.innerHTML = `
+        <span>Saved address loaded for <strong>${data.name || "repeat order"}</strong></span>
+        <button type="button" onclick="nmClearAddress()" class="text-rose-600 font-semibold underline ml-2 cursor-pointer">Clear</button>
+      `;
+    }
+
+    async function nmSendOrderAlert(orderData) {
+      if (!NM_FORMSPREE_URL) return;
+      try {
+        await fetch(NM_FORMSPREE_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(orderData)
+        });
+      } catch (e) {}
+    }
+
+    function nmOnOrderCreated(orderData) {
+      nmSaveAddress();
+      if (orderData?.id) {
+        try { localStorage.setItem(NM_LAST_ORDER_KEY, orderData.id); } catch (e) {}
+      }
+      nmSendOrderAlert(orderData);
+    }
+
+    function nmNormalizePhone(phone) {
+      return String(phone || '').replace(/[^0-9]/g, '').slice(-11);
+    }
+
+    function nmOpenTrackModal() {
+      const modal = document.getElementById("nmTrackModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      try {
+        const lastId = localStorage.getItem(NM_LAST_ORDER_KEY);
+        const input = document.getElementById("nmTrackInput");
+        if (lastId && !input.value) input.value = lastId;
+
+        const savedAddrRaw = localStorage.getItem(NM_ADDR_KEY);
+        const phoneInput = document.getElementById("nmTrackPhoneInput");
+        if (savedAddrRaw && phoneInput && !phoneInput.value) {
+          const savedAddr = JSON.parse(savedAddrRaw);
+          if (savedAddr.phone) phoneInput.value = savedAddr.phone;
+        }
+      } catch (e) {}
+    }
+
+    function nmCloseTrackModal() {
+      const modal = document.getElementById("nmTrackModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    async function nmLookupOrder() {
+      const orderId = document.getElementById("nmTrackInput").value.trim().toUpperCase();
+      const enteredPhone = nmNormalizePhone(document.getElementById("nmTrackPhoneInput")?.value);
+      const resultEl = document.getElementById("nmTrackResult");
+
+      if (!orderId) {
+        resultEl.innerHTML = `<p class="text-rose-600">Please enter your Order ID.</p>`;
+        return;
+      }
+      if (!enteredPhone || enteredPhone.length < 6) {
+        resultEl.innerHTML = `<p class="text-rose-600">Please enter the mobile number used for this order.</p>`;
+        return;
+      }
+
+      resultEl.innerHTML = `<p class="text-slate-500">Checking your order...</p>`;
+
+      let order = null;
+      if (isFirebaseConfigured && firebaseDb) {
+        try {
+          const snap = await getDoc(doc(firebaseDb, "orders", orderId));
+          if (snap.exists()) order = snap.data();
+        } catch (err) {
+          resultEl.innerHTML = `<p class="text-rose-600">Unable to load order status right now.</p>`;
+          return;
+        }
+      } else {
+        order = orders.find(o => o.id === orderId) || null;
+      }
+
+      if (!order || nmNormalizePhone(order.phone) !== enteredPhone) {
+        resultEl.innerHTML = `<p class="text-rose-600">No matching order found for that Order ID and mobile number.</p>`;
+        return;
+      }
+
+      const badges = {
+        "Pending": "bg-amber-100 text-amber-800",
+        "Confirmed": "bg-blue-100 text-blue-800",
+        "Shipped": "bg-sky-100 text-sky-800",
+        "Packed": "bg-indigo-100 text-indigo-800",
+        "Out for Delivery": "bg-purple-100 text-purple-800",
+        "Delivered": "bg-emerald-100 text-emerald-800",
+        "Cancelled": "bg-rose-100 text-rose-800"
+      };
+      const badgeClass = badges[order.status] || "bg-slate-100 text-slate-800";
+      const itemsList = (order.items || [])
+        .map(i => `<li>${i.name}${i.size ? ` <span class="font-semibold text-indigo-700">[Size: ${i.size}]</span>` : ''} &times; ${i.qty} (${formatBDT((i.unitPrice || i.price || 0) * i.qty)})</li>`)
+        .join("");
+
+      resultEl.innerHTML = `
+        <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50 space-y-2.5 text-xs sm:text-sm">
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-slate-900">${order.id || orderId}</span>
+            <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${badgeClass}">${order.status || "Pending"}</span>
+          </div>
+          <div class="text-slate-600 space-y-0.5">
+            <p>Customer: <strong>${order.customerName || ""}</strong></p>
+            <p>Delivery: <strong>${order.address || ""}</strong> (${order.zone || ""})</p>
+            ${order.createdAt ? `<p class="text-xs text-slate-400">Placed: ${order.createdAt}</p>` : ''}
+          </div>
+          <ul class="list-disc pl-5 text-slate-700 space-y-0.5">${itemsList}</ul>
+          <div class="border-t border-slate-200 pt-2 flex justify-between font-bold text-slate-900">
+            <span>Total Payable (COD)</span>
+            <span class="text-indigo-600">${formatBDT(order.total ?? 0)}</span>
+          </div>
+        </div>
+      `;
+    }
+
     function openCheckoutModal() {
       if (cart.length === 0) return;
       toggleCartDrawer(false);
       updateCheckoutTotals();
+      nmAutofillAddress();
+      nmUpdateCustomerPreview();
       const modal = document.getElementById('checkoutModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -1138,6 +1648,47 @@
       document.getElementById('checkoutSubtotal').textContent = formatBDT(subtotal);
       document.getElementById('checkoutDelivery').textContent = formatBDT(delivery);
       document.getElementById('checkoutGrandTotal').textContent = formatBDT(subtotal + delivery);
+    }
+
+    async function sendAdminTelegramOrderAlert(order) {
+      const botToken = "9140437436:AAGP9Lsrk3jOv3aEkSQv9UJk4wLFiGDwmxA";
+      const chatId = "8823016959";
+
+      const itemsSummary = (order.items || [])
+        .map(i => `  - ${i.qty}x ${i.name}${i.size ? ` (Size: ${i.size})` : ''} — ৳${(i.unitPrice || 0) * i.qty}`)
+        .join("\n");
+
+      const text = [
+        `🛍️ *New NextMart Order!*`,
+        `• *Order ID:* #${order.id || "N/A"}`,
+        `• *Customer:* ${order.customerName || "Guest"} (${order.phone || "No phone"})`,
+        `• *Zone:* ${order.zone || "N/A"}`,
+        `• *Address:* ${order.address || "N/A"}`,
+        `• *Items:*`,
+        itemsSummary || "  - N/A",
+        `• *Total (COD):* ৳${order.total || 0}`,
+        `• *Status:* ${order.status || "Pending"}`
+      ].join("\n");
+
+      const url = `https://api.telegram.org/bot${botToken}/sendMessage`;
+
+      try {
+        const response = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: chatId,
+            text: text,
+            parse_mode: "Markdown"
+          })
+        });
+
+        if (!response.ok) {
+          console.error("Telegram alert failed:", await response.text());
+        }
+      } catch (err) {
+        console.error("Network error sending Telegram alert:", err);
+      }
     }
 
     async function submitOrder(e) {
@@ -1159,6 +1710,7 @@
             orderedItems.push({
               productId: product.id,
               name: product.name,
+              size: item.size || '',
               qty: qtyToBuy,
               unitPrice: getFinalPrice(product),
               newStock: product.stock
@@ -1174,7 +1726,7 @@
         phone,
         zone: zone === 'dhaka' ? 'Inside Dhaka' : 'Outside Dhaka',
         address,
-        items: orderedItems.map(({ name, qty, unitPrice }) => ({ name, qty, unitPrice })),
+        items: orderedItems.map(({ name, size, qty, unitPrice }) => ({ name, size, qty, unitPrice })),
         total: subtotal + delivery,
         status: 'Pending',
         timestamp: Date.now(),
@@ -1198,12 +1750,18 @@
         saveOrdersLocal();
       }
 
+      await sendAdminTelegramOrderAlert(newOrder);
+      nmOnOrderCreated(newOrder);
       cart = [];
       saveCart();
       closeCheckoutModal();
       e.target.reset();
       renderStoreProducts();
       showToast(`Order ${orderId} confirmed!`);
+      document.getElementById('nmTrackInput').value = orderId;
+      document.getElementById('nmTrackPhoneInput').value = phone;
+      nmOpenTrackModal();
+      nmLookupOrder();
     }
 
     async function handleAdminLogin(e) {
@@ -1322,11 +1880,13 @@
       const price = parseFloat(document.getElementById('newProdPrice').value) || 0;
       const discount = Math.min(90, Math.max(0, parseInt(document.getElementById('newProdDiscount').value, 10) || 0));
       const stock = Math.max(0, parseInt(document.getElementById('newProdStock').value, 10) || 0);
-      const image = document.getElementById('newProdImage').value.trim() || `https://placehold.co/600x600/e0e7ff/3730a3?text=${encodeURIComponent(name)}`;
+      const sizes = parseSizes(document.getElementById('newProdSizes').value);
+      const urlVal = document.getElementById('newProdImage').value.trim();
+      const image = uploadedProductPhotoDataUrl || urlVal || `https://placehold.co/600x600/e0e7ff/3730a3?text=${encodeURIComponent(name)}`;
       const description = document.getElementById('newProdDesc').value.trim();
 
       const id = 'nm-' + Date.now();
-      const newProduct = { id, name, category, price, discount, stock, image, description };
+      const newProduct = { id, name, category, price, discount, stock, sizes, image, description };
 
       if (isFirebaseConfigured && firebaseDb) {
         try {
@@ -1344,6 +1904,7 @@
 
       e.target.reset();
       document.getElementById('newProdDiscount').value = 0;
+      clearUploadedPhoto();
       showToast(`Published "${name}"`);
     }
 
@@ -1351,11 +1912,16 @@
       const product = products.find(p => p.id === productId);
       if (!product) return;
 
-      const numericVal = parseInt(value, 10);
-      let updatedVal = 0;
-      if (field === 'stock') updatedVal = isNaN(numericVal) || numericVal < 0 ? 0 : numericVal;
-      else if (field === 'discount') updatedVal = isNaN(numericVal) ? 0 : Math.min(90, Math.max(0, numericVal));
-      else if (field === 'price') updatedVal = isNaN(numericVal) || numericVal < 1 ? 1 : numericVal;
+      let updatedVal;
+      if (field === 'sizes') {
+        updatedVal = parseSizes(value);
+      } else {
+        const numericVal = parseInt(value, 10);
+        if (field === 'stock') updatedVal = isNaN(numericVal) || numericVal < 0 ? 0 : numericVal;
+        else if (field === 'discount') updatedVal = isNaN(numericVal) ? 0 : Math.min(90, Math.max(0, numericVal));
+        else if (field === 'price') updatedVal = isNaN(numericVal) || numericVal < 1 ? 1 : numericVal;
+        else updatedVal = 0;
+      }
 
       product[field] = updatedVal;
 
@@ -1411,6 +1977,15 @@
                   <span class="text-[11px] text-slate-400">${p.category}</span>
                 </div>
               </div>
+            </td>
+            <td class="py-3.5 px-3">
+              <input
+                type="text"
+                value="${parseSizes(p.sizes).join(', ')}"
+                placeholder="S, M, L"
+                onchange="updateProductField('${p.id}', 'sizes', this.value)"
+                class="w-24 px-2 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 focus:border-indigo-500 outline-none"
+              />
             </td>
             <td class="py-3.5 px-3">
               <div class="flex items-center gap-1">
@@ -1516,7 +2091,7 @@
               <p class="text-sm font-semibold text-slate-800">${order.customerName} • <span class="text-indigo-600">${order.phone}</span></p>
               <p class="text-xs text-slate-500">${order.address} (${order.zone})</p>
               <div class="pt-1 flex flex-wrap gap-1.5">
-                ${order.items.map(i => `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-medium">${i.qty}× ${i.name}</span>`).join('')}
+                ${order.items.map(i => `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-medium">${i.qty}× ${i.name}${i.size ? ` (Size: ${i.size})` : ''}</span>`).join('')}
               </div>
             </div>
 
@@ -1560,6 +2135,8 @@
       renderStoreProducts,
       openQuickView,
       closeQuickView,
+      selectCardSize,
+      selectQuickViewSize,
       addToCart,
       updateCartQty,
       toggleCartDrawer,
@@ -1577,12 +2154,47 @@
       updateOrderStatus,
       resetDemoData,
       handleFooterSecretTap,
-      exitStaffLogin
+      exitStaffLogin,
+      handlePhotoFileSelect,
+      handleImageUrlInput,
+      clearUploadedPhoto,
+      nmClearAddress,
+      nmOpenTrackModal,
+      nmCloseTrackModal,
+      nmLookupOrder
+    });
+
+    function nmUpdateCustomerPreview() {
+      const nameVal = (document.getElementById('custName')?.value || '').trim();
+      const phoneVal = (document.getElementById('custPhone')?.value || '').trim();
+      const zoneSel = document.getElementById('custZone');
+      const zoneText = zoneSel ? zoneSel.options[zoneSel.selectedIndex]?.text || '' : '';
+      const addrVal = (document.getElementById('custAddress')?.value || '').trim();
+
+      const nameEl = document.getElementById('nmPreviewName');
+      const metaEl = document.getElementById('nmPreviewMeta');
+      const addrEl = document.getElementById('nmPreviewAddress');
+
+      if (nameEl) nameEl.textContent = nameVal || 'Not entered yet';
+      if (metaEl) {
+        const parts = [phoneVal, zoneText].filter(Boolean);
+        metaEl.textContent = parts.length ? parts.join(' • ') : 'Not entered yet';
+      }
+      if (addrEl) addrEl.textContent = addrVal || 'Not entered yet';
+    }
+
+    ['custName', 'custPhone', 'custZone', 'custAddress'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('input', nmUpdateCustomerPreview);
+        el.addEventListener('change', nmUpdateCustomerPreview);
+      }
     });
 
     renderCategoryTabs();
     renderStoreProducts();
     updateCartBadge();
+    nmUpdateCustomerPreview();
     checkSecretHashRoute();
   </script>
 </body>
