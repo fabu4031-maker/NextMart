@@ -34,11 +34,27 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Ensure filled values & browser autofill in checkout/order fields are always crisp & dark */
+    /* Ensure filled values & browser autofill in all text boxes are always crisp, legible & dark */
+    input,
+    select,
+    textarea {
+      color: #0f172a !important;
+      -webkit-text-fill-color: #0f172a !important;
+      opacity: 1 !important;
+    }
+    input::placeholder,
+    textarea::placeholder {
+      color: #64748b !important;
+      -webkit-text-fill-color: #64748b !important;
+      opacity: 1 !important;
+    }
     #checkoutModal input,
     #checkoutModal select,
     #checkoutModal textarea,
-    #nmTrackModal input {
+    #nmTrackModal input,
+    #adminView input,
+    #adminView select,
+    #adminView textarea {
       color: #0f172a !important;
       background-color: #ffffff !important;
       -webkit-text-fill-color: #0f172a !important;
@@ -55,77 +71,217 @@
       -webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important;
       transition: background-color 5000s ease-in-out 0s;
     }
+
+    /* === BLACK, WHITE & CHAMPAGNE GOLD THEME === */
+    :root {
+      --nm-obsidian: #0B0B0E;
+      --nm-gold: #C5A059;
+      --nm-gold-bright: #D4AF37;
+      --nm-gold-dark: #9E7B36;
+      --nm-gold-soft: #FBF7EE;
+      --nm-gold-border: #E8D8B5;
+      --nm-ivory: #FAF9F6;
+    }
+
+    body {
+      background-color: var(--nm-ivory) !important;
+      color: var(--nm-obsidian) !important;
+    }
+
+    .bg-slate-900 {
+      background-color: var(--nm-obsidian) !important;
+    }
+    .hover\:bg-slate-800:hover {
+      background-color: #232329 !important;
+    }
+    .from-slate-900 {
+      --tw-gradient-from: #0B0B0E var(--tw-gradient-from-position) !important;
+      --tw-gradient-to: rgb(11 11 14 / 0) var(--tw-gradient-to-position) !important;
+      --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+    }
+    .via-indigo-950 {
+      --tw-gradient-to: rgb(28 24 18 / 0) var(--tw-gradient-to-position) !important;
+      --tw-gradient-stops: var(--tw-gradient-from), #1E1A12 var(--tw-gradient-via-position), var(--tw-gradient-to) !important;
+    }
+    .to-slate-900 {
+      --tw-gradient-to: #0B0B0E var(--tw-gradient-to-position) !important;
+    }
+
+    .bg-indigo-600 {
+      background-color: var(--nm-gold) !important;
+      color: #0B0B0E !important;
+    }
+    .hover\:bg-indigo-500:hover,
+    .hover\:bg-indigo-600:hover {
+      background-color: var(--nm-gold-bright) !important;
+      color: #0B0B0E !important;
+    }
+    .bg-indigo-500 {
+      background-color: var(--nm-gold-bright) !important;
+      color: #0B0B0E !important;
+    }
+    .bg-indigo-50,
+    .bg-indigo-50\/70 {
+      background-color: var(--nm-gold-soft) !important;
+    }
+    .hover\:bg-indigo-100:hover {
+      background-color: #F4E9D2 !important;
+    }
+    .text-indigo-600,
+    .text-indigo-700,
+    .hover\:text-indigo-600:hover {
+      color: var(--nm-gold-dark) !important;
+    }
+    .text-sky-300 {
+      color: #F3E5AB !important;
+    }
+    .border-indigo-600,
+    .focus\:border-indigo-500:focus,
+    .focus\:outline-none:focus {
+      border-color: var(--nm-gold) !important;
+    }
+    .border-indigo-200,
+    .border-indigo-200\/80 {
+      border-color: var(--nm-gold-border) !important;
+    }
+    .hover\:border-indigo-400:hover {
+      border-color: var(--nm-gold) !important;
+    }
+
+    header {
+      background-color: rgba(255, 255, 255, 0.97) !important;
+      border-bottom-color: var(--nm-gold-border) !important;
+    }
+    footer {
+      border-top-color: var(--nm-gold-border) !important;
+    }
+    .border-slate-200,
+    .border-slate-200\/80,
+    .border-slate-200\/90 {
+      border-color: #E7E2D8 !important;
+    }
+    .bg-slate-50 {
+      background-color: var(--nm-ivory) !important;
+    }
+    .bg-slate-100 {
+      background-color: #F3EFE6 !important;
+    }
+
+    ::selection {
+      background-color: var(--nm-gold) !important;
+      color: #0B0B0E !important;
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-indigo-600 selection:text-white min-h-screen flex flex-col">
 
   <!-- TOP ANNOUNCEMENT BAR -->
-  <div class="bg-slate-900 text-white text-xs py-2 px-4 text-center font-medium tracking-wide">
-    <span class="inline-flex flex-wrap items-center justify-center gap-2">
-      <span class="bg-indigo-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Cash on Delivery</span>
-      <span id="announcementDeliveryText">Cash on Delivery Nationwide • Dhaka Delivery ৳60 | Outside Dhaka ৳120</span>
-    </span>
+  <div class="bg-[#0B0B0E] text-white text-[11px] sm:text-xs py-2 px-4 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 truncate">
+        <i class="fa-solid fa-truck-fast text-[#E7C266]"></i>
+        <span class="font-medium truncate">Cash on Delivery Nationwide • Fast Dispatch Across Bangladesh</span>
+      </div>
+      <div class="flex items-center gap-3 sm:gap-4 shrink-0">
+        <span class="hidden md:inline-flex items-center gap-1.5 text-slate-200">
+          <i class="fa-solid fa-location-dot text-[#E7C266]"></i>
+          <span id="announcementDeliveryText">Dhaka: ৳60 | Outside Dhaka: ৳120</span>
+        </span>
+        <span class="hidden md:inline text-white/25">|</span>
+        <button
+          type="button"
+          onclick="nmOpenTrackModal()"
+          class="inline-flex items-center gap-1.5 text-white hover:text-[#E7C266] font-semibold transition cursor-pointer"
+        >
+          <i class="fa-solid fa-truck text-[#E7C266]"></i>
+          <span>Track Order</span>
+        </button>
+      </div>
+    </div>
   </div>
 
   <!-- STICKY NAVIGATION HEADER -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+  <header class="sticky top-0 z-40 bg-white/98 backdrop-blur-md border-b border-[#EAE4D7] shadow-[0_2px_16px_rgba(11,11,14,0.04)]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
+      <!-- Primary Header Row -->
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-3 sm:gap-6">
 
-        <!-- NextMart Logo 01 (Header) -->
-        <a href="#" onclick="switchView('store'); return false;" class="flex items-center gap-2.5 shrink-0 group">
-          <svg class="w-10 h-10 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect width="48" height="48" rx="14" fill="url(#nextmart_header_grad)"/>
-            <path d="M14 33V15L25 28V15" stroke="white" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M29 19L35 24L29 29" stroke="#38BDF8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Champagne Gold Shopping Bag Logo + NextMart Wordmark -->
+        <a href="#" onclick="switchView('store'); resetFilters(); return false;" class="flex items-center gap-2.5 shrink-0 group">
+          <svg class="w-9 h-9 sm:w-10 sm:h-10 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17 17V13C17 9.13401 20.134 6 24 6C27.866 6 31 9.13401 31 13V17" stroke="#C59B43" stroke-width="3.2" stroke-linecap="round"/>
+            <rect x="9" y="15" width="30" height="27" rx="6" fill="url(#nextmart_header_grad)"/>
+            <path d="M18 33V22L24 30L30 22V33" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
             <defs>
-              <linearGradient id="nextmart_header_grad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#0F172A"/>
-                <stop offset="1" stop-color="#312E81"/>
+              <linearGradient id="nextmart_header_grad" x1="9" y1="15" x2="39" y2="42" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#E7C266"/>
+                <stop offset="1" stop-color="#B88A34"/>
               </linearGradient>
             </defs>
           </svg>
           <div class="leading-none">
-            <span class="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">Next<span class="text-indigo-600">Mart</span></span>
-            <span class="block text-[10px] font-semibold tracking-[0.18em] text-slate-400 uppercase mt-0.5">Fashion &amp; Lifestyle</span>
+            <span class="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-[#0B0B0E]">Next<span class="text-[#C59B43]">Mart</span></span>
           </div>
         </a>
 
-        <!-- Desktop Search Bar -->
-        <div class="hidden md:flex flex-1 max-w-md mx-4">
-          <div class="relative w-full">
-            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+        <!-- Desktop Pill Search Bar with Black Right Icon Button -->
+        <div class="hidden md:flex flex-1 max-w-xl mx-2">
+          <div class="relative flex items-center w-full rounded-full bg-[#F5F4F0] border border-[#E6DFD1] focus-within:border-[#C59B43] focus-within:bg-white transition overflow-hidden">
             <input
               type="text"
               id="desktopSearchInput"
               oninput="handleSearch(this.value)"
-              placeholder="Search shirts, dresses, watches, gadgets..."
-              class="w-full pl-10 pr-4 py-2.5 bg-slate-100 border border-transparent focus:border-indigo-500 focus:bg-white rounded-xl text-sm outline-none transition"
+              placeholder="Search for fashion, gadgets and more..."
+              class="w-full pl-5 pr-4 py-2.5 bg-transparent text-sm text-[#0B0B0E] placeholder-slate-400 outline-none"
             />
+            <button
+              type="button"
+              onclick="document.getElementById('catalogSection')?.scrollIntoView({ behavior: 'smooth' })"
+              aria-label="Search"
+              class="w-11 h-10 m-0.5 rounded-full bg-[#0B0B0E] hover:bg-[#C59B43] text-white hover:text-[#0B0B0E] flex items-center justify-center transition shrink-0 cursor-pointer"
+            >
+              <i class="fa-solid fa-magnifying-glass text-sm"></i>
+            </button>
           </div>
         </div>
 
-        <!-- Track Order & Customer Cart Buttons -->
-        <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Right Icons: Track/Account, Wishlist (with red badge), Cart (with red badge) -->
+        <div class="flex items-center gap-2 sm:gap-4 shrink-0">
           <button
             type="button"
             onclick="nmOpenTrackModal()"
-            class="px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 cursor-pointer"
+            title="Track Your Order"
+            aria-label="Track Your Order"
+            class="w-10 h-10 rounded-full hover:bg-[#F7F3EA] text-[#0B0B0E] flex items-center justify-center transition cursor-pointer"
           >
-            <i class="fa-solid fa-box-open text-indigo-600"></i>
-            <span>Track Order</span>
+            <i class="fa-regular fa-user text-lg"></i>
           </button>
 
           <button
-            onclick="toggleCartDrawer(true)"
-            class="relative p-2.5 sm:px-4 sm:py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition flex items-center gap-2 cursor-pointer"
-            aria-label="Open Cart"
+            type="button"
+            onclick="toggleWishlistFilter()"
+            id="wishlistHeaderBtn"
+            title="Saved Wishlist"
+            aria-label="Saved Wishlist"
+            class="relative w-10 h-10 rounded-full hover:bg-[#F7F3EA] text-[#0B0B0E] flex items-center justify-center transition cursor-pointer"
           >
-            <i class="fa-solid fa-bag-shopping"></i>
-            <span class="hidden sm:inline">Cart</span>
+            <i class="fa-regular fa-heart text-lg"></i>
+            <span
+              id="wishlistBadge"
+              class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-bold bg-[#E11D48] text-white rounded-full shadow-xs"
+            >0</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="toggleCartDrawer(true)"
+            aria-label="Open Cart"
+            class="relative w-10 h-10 rounded-full hover:bg-[#F7F3EA] text-[#0B0B0E] flex items-center justify-center transition cursor-pointer"
+          >
+            <i class="fa-solid fa-cart-shopping text-lg"></i>
             <span
               id="cartBadge"
-              class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-[11px] font-bold bg-indigo-500 text-white rounded-full"
+              class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-bold bg-[#E11D48] text-white rounded-full shadow-xs"
             >0</span>
           </button>
         </div>
@@ -133,17 +289,50 @@
 
       <!-- Mobile Search Bar -->
       <div class="pb-3 md:hidden">
-        <div class="relative w-full">
-          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+        <div class="relative flex items-center w-full rounded-full bg-[#F5F4F0] border border-[#E6DFD1] focus-within:border-[#C59B43] focus-within:bg-white overflow-hidden">
           <input
             type="text"
             id="mobileSearchInput"
             oninput="handleSearch(this.value)"
-            placeholder="Search fashion &amp; lifestyle..."
-            class="w-full pl-10 pr-4 py-2 bg-slate-100 focus:bg-white border border-transparent focus:border-indigo-500 rounded-xl text-sm outline-none transition"
+            placeholder="Search for fashion, gadgets and more..."
+            class="w-full pl-4 pr-3 py-2 bg-transparent text-sm text-[#0B0B0E] outline-none"
           />
+          <button
+            type="button"
+            onclick="document.getElementById('catalogSection')?.scrollIntoView({ behavior: 'smooth' })"
+            class="w-9 h-8 m-0.5 rounded-full bg-[#0B0B0E] text-white flex items-center justify-center shrink-0"
+          >
+            <i class="fa-solid fa-magnifying-glass text-xs"></i>
+          </button>
         </div>
       </div>
+
+      <!-- Secondary Dynamic Category Navigation Bar -->
+      <nav class="flex items-center gap-3 sm:gap-5 py-2.5 border-t border-[#F1ECE1] overflow-x-auto no-scrollbar text-xs sm:text-[13px] font-semibold">
+        <button
+          type="button"
+          onclick="switchView('store'); resetFilters();"
+          class="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-[#0B0B0E] hover:bg-[#1E1E24] text-white shrink-0 transition cursor-pointer"
+        >
+          <i class="fa-solid fa-table-cells-large text-[#E7C266]"></i>
+          <span>All Categories</span>
+          <i class="fa-solid fa-chevron-right text-[10px] text-white/70 ml-1"></i>
+        </button>
+
+        <div id="topDynamicNavLinks" class="flex items-center gap-4 sm:gap-5 shrink-0">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <div class="ml-auto pl-3 border-l border-slate-200 shrink-0">
+          <button
+            type="button"
+            onclick="switchView('store'); showSaleDeals();"
+            class="px-3 py-1 rounded-full bg-[#E11D48] hover:bg-[#BE123C] text-white text-[11px] font-bold tracking-wide transition cursor-pointer"
+          >
+            Sale
+          </button>
+        </div>
+      </nav>
     </div>
   </header>
 
@@ -153,72 +342,265 @@
     <!-- =================================================================== -->
     <!-- VIEW 1: CUSTOMER STOREFRONT                                         -->
     <!-- =================================================================== -->
-    <div id="storefrontView" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8">
+    <div id="storefrontView" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-7">
 
-      <!-- Hero Banner -->
-      <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-6 sm:p-10 lg:p-12">
-        <div class="max-w-2xl relative z-10 space-y-4">
-          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-sky-300">
-            <i class="fa-solid fa-sparkles"></i> Curated Fashion Now • Smart Gadgets Next
-          </span>
-          <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
-            Elevated Everyday Style, Delivered to Your Door.
-          </h1>
-          <p class="text-sm sm:text-base text-slate-300 max-w-xl leading-relaxed">
-            Shop handpicked outfits, footwear, accessories, and upcoming tech drops across Bangladesh with nationwide Cash on Delivery.
-          </p>
-          <div class="pt-2 flex flex-wrap items-center gap-3">
-            <a href="#catalogSection" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold transition shadow-lg">
-              Shop Collection
-            </a>
-            <button onclick="selectCategory('Gadgets')" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white text-sm font-semibold transition cursor-pointer">
-              Explore Gadgets
-            </button>
+      <!-- CINEMATIC BLACK & CHAMPAGNE GOLD HERO BANNER -->
+      <section class="relative overflow-hidden rounded-3xl bg-[#0B0B0E] text-white min-h-[300px] sm:min-h-[370px] flex items-center shadow-xl border border-[#2A2317]">
+        <div class="pointer-events-none absolute inset-0">
+          <div class="absolute inset-0 bg-[radial-gradient(circle_at_68%_45%,rgba(231,194,102,0.28),transparent_55%)]"></div>
+          <div class="absolute -top-20 right-1/4 w-[2px] h-[520px] bg-gradient-to-b from-transparent via-[#E7C266]/55 to-transparent rotate-[24deg]"></div>
+          <div class="absolute -top-20 right-[12%] w-[3px] h-[520px] bg-gradient-to-b from-transparent via-[#E7C266]/70 to-transparent rotate-[24deg]"></div>
+          <div class="absolute inset-0 bg-gradient-to-r from-[#0B0B0E] via-[#0B0B0E]/90 to-[#0B0B0E]/35"></div>
+        </div>
+
+        <div class="relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 items-center gap-6 px-6 py-8 sm:px-12 sm:py-11">
+          <div class="lg:col-span-7 space-y-3 sm:space-y-4">
+            <p class="text-[11px] sm:text-xs font-bold tracking-[0.26em] text-[#E7C266] uppercase">
+              NEXTMART COLLECTION
+            </p>
+            <h1 class="font-display text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.03] uppercase">
+              <span class="block text-white">STYLE MEETS</span>
+              <span class="block bg-gradient-to-r from-[#F3D991] via-[#E2B857] to-[#C59638] bg-clip-text text-transparent">TECHNOLOGY</span>
+            </h1>
+            <p class="text-xs sm:text-base text-slate-200 max-w-md font-medium">
+              Upgrade your lifestyle with the latest fashion &amp; gadgets.
+            </p>
+            <div class="pt-2">
+              <a
+                href="#catalogSection"
+                class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gradient-to-r from-[#E9C66B] to-[#CFA042] hover:from-[#F2D483] hover:to-[#DCAD4D] text-black text-xs sm:text-sm font-extrabold transition shadow-none"
+              >
+                <span class="text-black">Shop Now</span>
+                <i class="fa-solid fa-arrow-right text-xs text-black"></i>
+              </a>
+            </div>
           </div>
+
+          <div class="lg:col-span-5 flex items-center justify-center lg:justify-end">
+            <div class="relative flex items-end gap-3 sm:gap-4">
+              <div class="relative w-36 h-44 sm:w-44 sm:h-56 rounded-2xl overflow-hidden border border-[#E7C266]/35 shadow-2xl bg-[#16161C]">
+                <img
+                  src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80"
+                  alt="Clothing & Fashion"
+                  class="w-full h-full object-cover"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+                <span class="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded bg-black/65 text-[10px] font-bold uppercase tracking-wider text-[#F3D991]">Clothing</span>
+              </div>
+              <div class="space-y-3">
+                <div class="relative w-28 h-24 sm:w-36 sm:h-28 rounded-2xl overflow-hidden border border-white/15 shadow-xl bg-[#16161C]">
+                  <img
+                    src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=500&q=80"
+                    alt="Gadgets"
+                    class="w-full h-full object-cover"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+                  <span class="absolute bottom-1.5 left-2 px-1.5 py-0.5 rounded bg-black/65 text-[9px] font-bold uppercase tracking-wider text-[#F3D991]">Gadgets</span>
+                </div>
+                <div class="relative w-28 h-20 sm:w-36 sm:h-24 rounded-2xl overflow-hidden border border-[#E7C266]/30 shadow-xl bg-[#16161C]">
+                  <img
+                    src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80"
+                    alt="Sneakers"
+                    class="w-full h-full object-cover"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+                  <span class="absolute bottom-1.5 left-2 px-1.5 py-0.5 rounded bg-black/65 text-[9px] font-bold uppercase tracking-wider text-[#F3D991]">Sneakers</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="absolute bottom-3.5 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#E7C266]"></span>
+          <span class="w-2 h-2 rounded-full bg-white/35"></span>
+          <span class="w-2 h-2 rounded-full bg-white/35"></span>
+          <span class="w-2 h-2 rounded-full bg-white/35"></span>
         </div>
       </section>
 
-      <!-- Category Filter Tabs & Sort Bar -->
-      <section id="catalogSection" class="space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-            <!-- Populated by JS -->
+      <!-- VISUAL CATEGORY STRIP -->
+      <section aria-label="Shop by Category" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-3.5">
+        <button
+          type="button"
+          onclick="selectCategory('Fashion')"
+          class="group bg-white hover:bg-[#FBF8F1] rounded-2xl border border-[#EAE4D7] hover:border-[#C59B43] p-3 flex items-center gap-3 text-left shadow-xs hover:shadow-md transition cursor-pointer"
+        >
+          <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=200&q=80" alt="Fashion" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-cover bg-[#F5F4F0] shrink-0 group-hover:scale-105 transition" />
+          <div class="min-w-0">
+            <p class="font-display font-bold text-xs sm:text-sm text-[#0B0B0E] truncate">Fashion</p>
+            <span class="text-[11px] font-medium text-slate-500 group-hover:text-[#B88A34] inline-flex items-center gap-1 mt-0.5">Shop Now <i class="fa-solid fa-arrow-right text-[9px]"></i></span>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          onclick="quickFilterKeyword('sneaker', 'Fashion')"
+          class="group bg-white hover:bg-[#FBF8F1] rounded-2xl border border-[#EAE4D7] hover:border-[#C59B43] p-3 flex items-center gap-3 text-left shadow-xs hover:shadow-md transition cursor-pointer"
+        >
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=200&q=80" alt="Sneakers" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-cover bg-[#F5F4F0] shrink-0 group-hover:scale-105 transition" />
+          <div class="min-w-0">
+            <p class="font-display font-bold text-xs sm:text-sm text-[#0B0B0E] truncate">Sneakers</p>
+            <span class="text-[11px] font-medium text-slate-500 group-hover:text-[#B88A34] inline-flex items-center gap-1 mt-0.5">Shop Now <i class="fa-solid fa-arrow-right text-[9px]"></i></span>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          onclick="selectCategory('Gadgets')"
+          class="group bg-white hover:bg-[#FBF8F1] rounded-2xl border border-[#EAE4D7] hover:border-[#C59B43] p-3 flex items-center gap-3 text-left shadow-xs hover:shadow-md transition cursor-pointer"
+        >
+          <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=200&q=80" alt="Gadgets" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-cover bg-[#F5F4F0] shrink-0 group-hover:scale-105 transition" />
+          <div class="min-w-0">
+            <p class="font-display font-bold text-xs sm:text-sm text-[#0B0B0E] truncate">Gadgets</p>
+            <span class="text-[11px] font-medium text-slate-500 group-hover:text-[#B88A34] inline-flex items-center gap-1 mt-0.5">Shop Now <i class="fa-solid fa-arrow-right text-[9px]"></i></span>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          onclick="quickFilterKeyword('earbuds', 'Gadgets')"
+          class="group bg-white hover:bg-[#FBF8F1] rounded-2xl border border-[#EAE4D7] hover:border-[#C59B43] p-3 flex items-center gap-3 text-left shadow-xs hover:shadow-md transition cursor-pointer"
+        >
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=200&q=80" alt="Headphones" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-cover bg-[#F5F4F0] shrink-0 group-hover:scale-105 transition" />
+          <div class="min-w-0">
+            <p class="font-display font-bold text-xs sm:text-sm text-[#0B0B0E] truncate">Headphones</p>
+            <span class="text-[11px] font-medium text-slate-500 group-hover:text-[#B88A34] inline-flex items-center gap-1 mt-0.5">Shop Now <i class="fa-solid fa-arrow-right text-[9px]"></i></span>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          onclick="quickFilterKeyword('smart', 'Gadgets')"
+          class="group bg-white hover:bg-[#FBF8F1] rounded-2xl border border-[#EAE4D7] hover:border-[#C59B43] p-3 flex items-center gap-3 text-left shadow-xs hover:shadow-md transition cursor-pointer"
+        >
+          <img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=200&q=80" alt="Smartwatch" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-cover bg-[#F5F4F0] shrink-0 group-hover:scale-105 transition" />
+          <div class="min-w-0">
+            <p class="font-display font-bold text-xs sm:text-sm text-[#0B0B0E] truncate">Smartwatch</p>
+            <span class="text-[11px] font-medium text-slate-500 group-hover:text-[#B88A34] inline-flex items-center gap-1 mt-0.5">Shop Now <i class="fa-solid fa-arrow-right text-[9px]"></i></span>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          onclick="quickFilterKeyword('watch', 'All')"
+          class="group bg-white hover:bg-[#FBF8F1] rounded-2xl border border-[#EAE4D7] hover:border-[#C59B43] p-3 flex items-center gap-3 text-left shadow-xs hover:shadow-md transition cursor-pointer"
+        >
+          <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=200&q=80" alt="Accessories" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-cover bg-[#F5F4F0] shrink-0 group-hover:scale-105 transition" />
+          <div class="min-w-0">
+            <p class="font-display font-bold text-xs sm:text-sm text-[#0B0B0E] truncate">Accessories</p>
+            <span class="text-[11px] font-medium text-slate-500 group-hover:text-[#B88A34] inline-flex items-center gap-1 mt-0.5">Shop Now <i class="fa-solid fa-arrow-right text-[9px]"></i></span>
+          </div>
+        </button>
+      </section>
+
+      <!-- FEATURED PRODUCTS / CATALOG SECTION -->
+      <section id="catalogSection" class="space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-1.5 h-7 rounded-full bg-gradient-to-b from-[#E7C266] to-[#B88A34]"></span>
+            <h2 id="catalogHeading" class="font-display text-xl sm:text-2xl font-extrabold text-[#0B0B0E]">Featured Products</h2>
+            <span id="productCountLabel" class="text-xs font-semibold text-slate-400">0 items</span>
           </div>
 
-          <div class="flex items-center justify-between sm:justify-end gap-3">
-            <span id="productCountLabel" class="text-xs font-semibold text-slate-500">0 items</span>
+          <div class="flex items-center gap-2.5">
             <select
               id="sortSelect"
               onchange="renderStoreProducts()"
-              class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 outline-none focus:border-indigo-500"
+              class="px-3.5 py-2 rounded-full bg-white border border-[#E5DEC9] text-xs font-semibold text-slate-700 outline-none focus:border-[#C59B43]"
             >
               <option value="featured">Sort: Featured</option>
               <option value="price-low">Price: Low to High</option>
               <option value="price-high">Price: High to Low</option>
               <option value="discount">Biggest Discount</option>
             </select>
+
+            <button
+              type="button"
+              onclick="resetFilters()"
+              class="px-4 py-2 rounded-full bg-[#0B0B0E] hover:bg-[#C59B43] text-white hover:text-[#0B0B0E] text-xs font-bold transition inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <span>View All Products</span>
+              <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </button>
           </div>
         </div>
 
-        <div class="flex items-center justify-between">
-          <h2 id="catalogHeading" class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">All Products</h2>
+        <!-- Dynamic Category Filter Pills -->
+        <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <!-- Populated by JS -->
         </div>
 
-        <!-- Product Grid -->
-        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+        <!-- 5-Column Desktop / 2-Column Mobile Product Grid -->
+        <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-5">
           <!-- Populated by JS -->
         </div>
 
         <!-- Empty Search/Filter State -->
-        <div id="emptyStoreState" class="hidden bg-white rounded-3xl border border-slate-200 p-12 text-center space-y-3">
-          <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto text-xl">
+        <div id="emptyStoreState" class="hidden bg-white rounded-3xl border border-[#EAE4D7] p-12 text-center space-y-3">
+          <div class="w-14 h-14 rounded-2xl bg-[#F5F4F0] text-slate-400 flex items-center justify-center mx-auto text-xl">
             <i class="fa-solid fa-box-open"></i>
           </div>
-          <h3 class="font-display text-lg font-bold text-slate-800">No matching products found</h3>
+          <h3 class="font-display text-lg font-bold text-[#0B0B0E]">No matching products found</h3>
           <p class="text-xs sm:text-sm text-slate-500">Try clearing your search or switching categories.</p>
-          <button onclick="resetFilters()" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold cursor-pointer">
+          <button onclick="resetFilters()" class="px-5 py-2.5 rounded-full bg-[#0B0B0E] text-white text-xs font-bold cursor-pointer">
             Reset Filters
           </button>
+        </div>
+      </section>
+
+      <!-- BOTTOM TRUST GUARANTEES & DYNAMIC ADMIN COUPON BANNER (HIDDEN WHEN NO ACTIVE COUPONS EXIST) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-2">
+        <div id="trustGuaranteesCard" class="lg:col-span-12 bg-white rounded-2xl border border-[#EAE4D7] p-4 sm:p-5 grid grid-cols-2 sm:grid-cols-4 gap-4 items-center transition-all">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-[#FAF6EC] text-[#0B0B0E] flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-shield-halved text-base"></i>
+            </div>
+            <div>
+              <p class="text-xs font-extrabold text-[#0B0B0E]">Secure Payment</p>
+              <p class="text-[11px] text-slate-500">100% Cash on Delivery</p>
+            </div>
+          </div>
+
+          <a
+            href="https://wa.me/8801750318350"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center gap-2.5 sm:border-l sm:border-slate-100 sm:pl-3 group cursor-pointer rounded-xl hover:bg-[#FAF6EC]/70 p-1 -m-1 transition"
+          >
+            <div class="w-9 h-9 rounded-xl bg-[#FAF6EC] group-hover:bg-emerald-50 text-[#0B0B0E] group-hover:text-emerald-600 flex items-center justify-center shrink-0 transition">
+              <i class="fa-brands fa-whatsapp text-lg"></i>
+            </div>
+            <div>
+              <p class="text-xs font-extrabold text-[#0B0B0E] group-hover:text-emerald-700 transition">24/7 Support</p>
+              <p class="text-[11px] text-slate-500">WhatsApp: 01750318350</p>
+            </div>
+          </a>
+
+          <div class="flex items-center gap-2.5 sm:border-l sm:border-slate-100 sm:pl-3">
+            <div class="w-9 h-9 rounded-xl bg-[#FAF6EC] text-[#0B0B0E] flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-rotate text-base"></i>
+            </div>
+            <div>
+              <p class="text-xs font-extrabold text-[#0B0B0E]">Easy Return</p>
+              <p class="text-[11px] text-slate-500">7 Days Return</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 sm:border-l sm:border-slate-100 sm:pl-3">
+            <div class="w-9 h-9 rounded-xl bg-[#FAF6EC] text-[#0B0B0E] flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-trophy text-base"></i>
+            </div>
+            <div>
+              <p class="text-xs font-extrabold text-[#0B0B0E]">Best Quality</p>
+              <p class="text-[11px] text-slate-500">Premium Products</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Coupon Card Slot (Strictly hidden unless admin adds at least 1 active coupon) -->
+        <div id="storefrontCouponCardSlot" class="hidden lg:col-span-5">
+          <!-- Populated dynamically when active coupons exist -->
         </div>
       </section>
     </div>
@@ -265,10 +647,10 @@
         </form>
 
         <div id="demoLoginBox" class="mt-4 pt-4 border-t border-slate-100 text-center space-y-2">
-          <button onclick="instantDemoLogin()" class="w-full py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold text-xs transition cursor-pointer">
+          <button type="button" onclick="instantDemoLogin()" class="w-full py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold text-xs transition cursor-pointer">
             <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Preview Mode Login (Local Testing)
           </button>
-          <button onclick="exitStaffLogin()" class="text-xs text-slate-400 hover:text-slate-600 cursor-pointer">
+          <button type="button" onclick="exitStaffLogin()" class="text-xs text-slate-400 hover:text-slate-600 cursor-pointer">
             &larr; Return to Customer Storefront
           </button>
         </div>
@@ -283,7 +665,7 @@
               <span id="cloudStatusBadge" class="text-xs font-bold uppercase tracking-wider text-emerald-700">Local Preview Mode</span>
             </div>
             <h1 class="font-display text-2xl font-extrabold text-slate-900 mt-1">NextMart Owner Dashboard</h1>
-            <p class="text-xs text-slate-500 mt-0.5">Add products, upload photos, edit live stock quantities, adjust % discounts, and manage COD orders.</p>
+            <p class="text-xs text-slate-500 mt-0.5">Manage products, categories, coupons with max ৳ cap, delivery fees, and COD orders.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button onclick="switchView('store')" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition cursor-pointer">
@@ -320,13 +702,16 @@
 
         <!-- Admin Tabs -->
         <div class="flex items-center gap-2 border-b border-slate-200 pb-3 overflow-x-auto">
-          <button id="adminTabProductsBtn" onclick="switchAdminTab('products')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white cursor-pointer">
+          <button id="adminTabProductsBtn" onclick="switchAdminTab('products')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white cursor-pointer shrink-0">
             <i class="fa-solid fa-boxes-stacked mr-1.5"></i> Products &amp; Stock
           </button>
-          <button id="adminTabOrdersBtn" onclick="switchAdminTab('orders')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">
+          <button id="adminTabCouponsBtn" onclick="switchAdminTab('coupons')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer shrink-0">
+            <i class="fa-solid fa-ticket mr-1.5 text-amber-600"></i> Coupons &amp; Categories
+          </button>
+          <button id="adminTabOrdersBtn" onclick="switchAdminTab('orders')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer shrink-0">
             <i class="fa-solid fa-receipt mr-1.5"></i> Orders (<span id="orderTabBadge">0</span>)
           </button>
-          <button id="adminTabCloudBtn" onclick="switchAdminTab('cloud')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">
+          <button id="adminTabCloudBtn" onclick="switchAdminTab('cloud')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer shrink-0">
             <i class="fa-solid fa-cloud-arrow-up mr-1.5 text-indigo-600"></i> Free Cloud Setup
           </button>
         </div>
@@ -334,134 +719,133 @@
         <!-- Admin Tab 1: Products & Stock -->
         <div id="adminProductsSection" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-4 space-y-6 h-fit">
-          <div class="bg-white p-6 rounded-3xl border border-slate-200">
-            <h3 class="font-display text-lg font-bold text-slate-900 mb-1">Add New Product</h3>
-            <p class="text-xs text-slate-500 mb-5">Publish a product with a photo upload, stock quantity &amp; discount.</p>
+            <div class="bg-white p-6 rounded-3xl border border-slate-200">
+              <h3 class="font-display text-lg font-bold text-slate-900 mb-1">Add New Product</h3>
+              <p class="text-xs text-slate-500 mb-5">Publish a product with a photo upload, category, stock &amp; discount.</p>
 
-            <form onsubmit="handleAddProduct(event)" class="space-y-4">
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Product Name *</label>
-                <input type="text" id="newProdName" required placeholder="e.g., Premium Linen Panjabi" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 outline-none" />
-              </div>
-
-              <div class="grid grid-cols-2 gap-3">
+              <form onsubmit="handleAddProduct(event)" class="space-y-4">
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Category *</label>
-                  <select id="newProdCategory" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 outline-none bg-white">
-                    <option value="Fashion">Fashion</option>
-                    <option value="Gadgets">Gadgets</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Price (৳ BDT) *</label>
-                  <input type="number" id="newProdPrice" min="1" required placeholder="1850" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 outline-none" />
-                </div>
-              </div>
-
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Discount (%)</label>
-                  <input type="number" id="newProdDiscount" min="0" max="90" value="0" placeholder="20" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 outline-none" />
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Stock Amount *</label>
-                  <input type="number" id="newProdStock" min="0" required placeholder="25" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 outline-none" />
-                </div>
-              </div>
-
-              <label class="flex items-center gap-2.5 p-3 rounded-xl bg-emerald-50/70 border border-emerald-200/80 cursor-pointer">
-                <input type="checkbox" id="newProdFreeDelivery" class="w-4 h-4 accent-emerald-600 rounded" />
-                <span class="text-xs font-bold text-emerald-800">Free Delivery on this product</span>
-              </label>
-
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Available Sizes (Optional)</label>
-                <input type="text" id="newProdSizes" placeholder="e.g., S, M, L, XL or 40, 41, 42" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 outline-none" />
-                <p class="text-[11px] text-slate-400 mt-1">Separate multiple sizes with commas (leave blank if no size needed).</p>
-              </div>
-
-              <!-- Upload Photo Option + Optional Image URL -->
-              <div class="space-y-2.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
-                <div class="flex items-center justify-between">
-                  <label class="block text-xs font-semibold text-slate-700">Upload Product Photo</label>
-                  <button
-                    type="button"
-                    id="clearUploadedPhotoBtn"
-                    onclick="clearUploadedPhoto()"
-                    class="hidden text-[11px] font-semibold text-rose-600 hover:underline cursor-pointer"
-                  >
-                    Remove photo
-                  </button>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Product Name *</label>
+                  <input type="text" id="newProdName" required placeholder="e.g., Premium Linen Panjabi" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 outline-none" />
                 </div>
 
-                <label
-                  for="newProdPhotoFile"
-                  class="flex flex-col items-center justify-center gap-1.5 px-3 py-4 rounded-xl border-2 border-dashed border-slate-300 hover:border-indigo-500 bg-white text-center cursor-pointer transition"
-                >
-                  <i class="fa-solid fa-cloud-arrow-up text-lg text-indigo-600"></i>
-                  <span id="photoUploadLabel" class="text-xs font-semibold text-slate-700">Tap to choose photo from device</span>
-                  <span class="text-[11px] text-slate-400">JPG, PNG, WEBP • Auto-compressed for fast loading</span>
-                  <input
-                    type="file"
-                    id="newProdPhotoFile"
-                    accept="image/*"
-                    onchange="handlePhotoFileSelect(event)"
-                    class="hidden"
-                  />
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Category *</label>
+                    <select id="newProdCategory" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 outline-none bg-white">
+                      <!-- Populated dynamically from Admin Categories -->
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Price (৳ BDT) *</label>
+                    <input type="number" id="newProdPrice" min="1" required placeholder="1850" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 outline-none" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Discount (%)</label>
+                    <input type="number" id="newProdDiscount" min="0" max="90" value="0" placeholder="20" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 outline-none" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Stock Amount *</label>
+                    <input type="number" id="newProdStock" min="0" required placeholder="25" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 outline-none" />
+                  </div>
+                </div>
+
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-emerald-50/70 border border-emerald-200/80 cursor-pointer">
+                  <input type="checkbox" id="newProdFreeDelivery" class="w-4 h-4 accent-emerald-600 rounded" />
+                  <span class="text-xs font-bold text-emerald-800">Free Delivery on this product</span>
                 </label>
 
-                <div id="newProdPhotoPreviewWrap" class="hidden flex items-center gap-3 pt-1">
-                  <img
-                    id="newProdPhotoPreview"
-                    src=""
-                    alt="Selected product preview"
-                    class="w-14 h-14 rounded-xl object-cover border border-slate-200 bg-white shrink-0"
-                  />
-                  <span class="text-[11px] text-emerald-700 font-semibold">Photo ready to publish</span>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Available Sizes (Optional)</label>
+                  <input type="text" id="newProdSizes" placeholder="e.g., S, M, L, XL or 40, 41, 42" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 outline-none" />
+                  <p class="text-[11px] text-slate-400 mt-1">Separate multiple sizes with commas (leave blank if no size needed).</p>
+                </div>
+
+                <!-- Upload Photo Option + Optional Image URL -->
+                <div class="space-y-2.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                  <div class="flex items-center justify-between">
+                    <label class="block text-xs font-semibold text-slate-700">Upload Product Photo</label>
+                    <button
+                      type="button"
+                      id="clearUploadedPhotoBtn"
+                      onclick="clearUploadedPhoto()"
+                      class="hidden text-[11px] font-semibold text-rose-600 hover:underline cursor-pointer"
+                    >
+                      Remove photo
+                    </button>
+                  </div>
+
+                  <label
+                    for="newProdPhotoFile"
+                    class="flex flex-col items-center justify-center gap-1.5 px-3 py-4 rounded-xl border-2 border-dashed border-slate-300 hover:border-indigo-500 bg-white text-center cursor-pointer transition"
+                  >
+                    <i class="fa-solid fa-cloud-arrow-up text-lg text-indigo-600"></i>
+                    <span id="photoUploadLabel" class="text-xs font-semibold text-slate-700">Tap to choose photo from device</span>
+                    <span class="text-[11px] text-slate-400">JPG, PNG, WEBP • Auto-compressed for fast loading</span>
+                    <input
+                      type="file"
+                      id="newProdPhotoFile"
+                      accept="image/*"
+                      onchange="handlePhotoFileSelect(event)"
+                      class="hidden"
+                    />
+                  </label>
+
+                  <div id="newProdPhotoPreviewWrap" class="hidden flex items-center gap-3 pt-1">
+                    <img
+                      id="newProdPhotoPreview"
+                      src=""
+                      alt="Selected product preview"
+                      class="w-14 h-14 rounded-xl object-cover border border-slate-200 bg-white shrink-0"
+                    />
+                    <span class="text-[11px] text-emerald-700 font-semibold">Photo ready to publish</span>
+                  </div>
+
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-500 mb-1">Or paste Image URL (optional)</label>
+                    <input type="url" id="newProdImage" oninput="handleImageUrlInput(this.value)" placeholder="https://images.unsplash.com/..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:border-indigo-500 outline-none" />
+                  </div>
                 </div>
 
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-500 mb-1">Or paste Image URL (optional)</label>
-                  <input type="url" id="newProdImage" oninput="handleImageUrlInput(this.value)" placeholder="https://images.unsplash.com/..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:border-indigo-500 outline-none" />
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Short Description</label>
+                  <textarea id="newProdDesc" rows="2" placeholder="Fabric or specs details..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 outline-none"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition cursor-pointer">
+                  <i class="fa-solid fa-plus mr-1.5"></i> Publish Product
+                </button>
+              </form>
+            </div>
+
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 h-fit space-y-4">
+              <div>
+                <h3 class="font-display text-base font-bold text-slate-900">Delivery Charges</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Update Dhaka &amp; Outside Dhaka shipping fees.</p>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Inside Dhaka (৳)</label>
+                  <input type="number" id="adminDeliveryDhaka" min="0" value="60" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-semibold focus:border-indigo-500 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Outside Dhaka (৳)</label>
+                  <input type="number" id="adminDeliveryOutside" min="0" value="120" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-semibold focus:border-indigo-500 outline-none" />
                 </div>
               </div>
-
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Short Description</label>
-                <textarea id="newProdDesc" rows="2" placeholder="Fabric or specs details..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 outline-none"></textarea>
-              </div>
-
-              <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition cursor-pointer">
-                <i class="fa-solid fa-plus mr-1.5"></i> Publish Product
+              <button type="button" onclick="saveDeliverySettings()" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white font-semibold text-xs sm:text-sm transition cursor-pointer">
+                <i class="fa-solid fa-truck-fast mr-1.5"></i> Save Delivery Charges
               </button>
-            </form>
-          </div>
-
-          <div class="bg-white p-6 rounded-3xl border border-slate-200 h-fit space-y-4">
-            <div>
-              <h3 class="font-display text-base font-bold text-slate-900">Delivery Charges</h3>
-              <p class="text-xs text-slate-500 mt-0.5">Update Dhaka &amp; Outside Dhaka shipping fees. Individual products can also be set to Free Delivery in the table.</p>
             </div>
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Inside Dhaka (৳)</label>
-                <input type="number" id="adminDeliveryDhaka" min="0" value="60" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-semibold focus:border-indigo-500 outline-none" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Outside Dhaka (৳)</label>
-                <input type="number" id="adminDeliveryOutside" min="0" value="120" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-semibold focus:border-indigo-500 outline-none" />
-              </div>
-            </div>
-            <button type="button" onclick="saveDeliverySettings()" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white font-semibold text-xs sm:text-sm transition cursor-pointer">
-              <i class="fa-solid fa-truck-fast mr-1.5"></i> Save Delivery Charges
-            </button>
-          </div>
           </div>
 
           <div class="lg:col-span-8 bg-white rounded-3xl border border-slate-200 overflow-hidden">
             <div class="p-6 border-b border-slate-100">
               <h3 class="font-display text-lg font-bold text-slate-900">Inventory &amp; Pricing Control</h3>
-              <p class="text-xs text-slate-500">Edit base price, discount %, or stock directly—changes save automatically.</p>
+              <p class="text-xs text-slate-500">Edit category, base price, discount %, or stock directly—changes save automatically.</p>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse">
@@ -485,18 +869,109 @@
           </div>
         </div>
 
-        <!-- Admin Tab 2: Orders -->
+        <!-- Admin Tab 2: Coupons & Product Categories Management -->
+        <div id="adminCouponsSection" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left: Coupon Creator & Editor -->
+          <div class="lg:col-span-7 bg-white p-6 rounded-3xl border border-slate-200 space-y-5">
+            <div>
+              <h3 class="font-display text-lg font-bold text-slate-900">Storefront Promo Coupons</h3>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Add or edit coupons (e.g., <strong>NEXT10</strong> — 10% OFF up to maximum ৳80). Active coupons appear on the storefront; if none are active, the coupon banner stays hidden from customers.
+              </p>
+            </div>
+
+            <form onsubmit="handleSaveCoupon(event)" class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
+              <input type="hidden" id="editingCouponId" value="" />
+              <div class="flex items-center justify-between">
+                <span id="couponFormTitle" class="text-xs font-extrabold uppercase tracking-wider text-slate-800">Create New Coupon</span>
+                <button
+                  type="button"
+                  id="cancelEditCouponBtn"
+                  onclick="resetCouponForm()"
+                  class="hidden text-xs font-semibold text-rose-600 hover:underline cursor-pointer"
+                >
+                  Cancel Edit
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Coupon Code *</label>
+                  <input type="text" id="couponCodeInput" required placeholder="e.g., NEXT10" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm uppercase font-bold focus:border-indigo-500 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Discount (%) *</label>
+                  <input type="number" id="couponPercentInput" min="1" max="100" required placeholder="10" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm font-semibold focus:border-indigo-500 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Max Discount Cap (৳)</label>
+                  <input type="number" id="couponMaxTkInput" min="0" placeholder="80 (0 = no cap)" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm font-semibold focus:border-indigo-500 outline-none" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Subtitle / Note (Optional)</label>
+                  <input type="text" id="couponNoteInput" placeholder="e.g., 10% OFF up to ৳80 on your order" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:border-indigo-500 outline-none" />
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-4 pt-3 sm:pt-5">
+                  <label class="inline-flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" id="couponActiveInput" checked class="w-4 h-4 accent-emerald-600 rounded" />
+                    <span class="text-xs font-bold text-slate-700">Visible to Customers</span>
+                  </label>
+                  <button type="submit" id="saveCouponSubmitBtn" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold transition cursor-pointer">
+                    <i class="fa-solid fa-plus mr-1"></i> Add Coupon
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <!-- Saved Coupons List -->
+            <div id="adminCouponsList" class="space-y-2.5">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+
+          <!-- Right: All Product Categories Manager -->
+          <div class="lg:col-span-5 bg-white p-6 rounded-3xl border border-slate-200 space-y-5 h-fit">
+            <div>
+              <h3 class="font-display text-lg font-bold text-slate-900">Product Categories</h3>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Add, rename, or remove categories. Changes immediately update the Add Product dropdown, Inventory table, and Customer Storefront tabs.
+              </p>
+            </div>
+
+            <form onsubmit="handleAddCategory(event)" class="flex gap-2">
+              <input
+                type="text"
+                id="newCategoryNameInput"
+                required
+                placeholder="e.g., Watches, Sneakers, Beauty..."
+                class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 outline-none"
+              />
+              <button type="submit" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition cursor-pointer shrink-0">
+                <i class="fa-solid fa-plus mr-1"></i> Add
+              </button>
+            </form>
+
+            <div id="adminCategoriesList" class="divide-y divide-slate-100 border border-slate-200/80 rounded-2xl overflow-hidden">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Tab 3: Orders -->
         <div id="adminOrdersSection" class="hidden bg-white rounded-3xl border border-slate-200 overflow-hidden">
           <div class="p-6 border-b border-slate-100">
             <h3 class="font-display text-lg font-bold text-slate-900">Customer Orders (Cash on Delivery)</h3>
-            <p class="text-xs text-slate-500">Customer COD orders appear here, deduct stock automatically, and sync status updates.</p>
+            <p class="text-xs text-slate-500">Customer COD orders appear here, deduct stock automatically, and show applied coupon discounts.</p>
           </div>
           <div id="adminOrdersList" class="divide-y divide-slate-100">
             <!-- Populated by JS -->
           </div>
         </div>
 
-        <!-- Admin Tab 3: Firebase Setup Guide -->
+        <!-- Admin Tab 4: Firebase Setup Guide -->
         <div id="adminCloudSection" class="hidden bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-6">
           <div>
             <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase">Zero Monthly Cost ($0/mo)</span>
@@ -506,13 +981,13 @@
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
               <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white font-bold text-sm flex items-center justify-center mb-3">1</span>
-              <h4 class="font-bold text-slate-900 text-sm">Enable Auth &amp; Firestore</h4>
-              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">In Firebase Console (Spark Free Plan), enable <strong>Email/Password Auth</strong> with your admin account and create a <strong>Firestore Database</strong>.</p>
+              <h4 class="font-bold text-slate-900 text-sm">Collections Used</h4>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Uses <code class="bg-white px-1 rounded border">products</code>, <code class="bg-white px-1 rounded border">orders</code>, <code class="bg-white px-1 rounded border">coupons</code>, <code class="bg-white px-1 rounded border">categories</code>, and <code class="bg-white px-1 rounded border">settings/delivery</code>.</p>
             </div>
             <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
               <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white font-bold text-sm flex items-center justify-center mb-3">2</span>
               <h4 class="font-bold text-slate-900 text-sm">Lock Firestore Rules</h4>
-              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Allow public read on <code class="bg-white px-1 rounded border">products</code> and <code class="bg-white px-1 rounded border">orders</code> (or <code class="bg-white px-1 rounded border">get</code>), while restricting product writes &amp; order updates to your Admin UID.</p>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Allow public read on <code class="bg-white px-1 rounded border">products</code>, <code class="bg-white px-1 rounded border">coupons</code>, <code class="bg-white px-1 rounded border">categories</code>, and <code class="bg-white px-1 rounded border">orders</code>, while restricting admin writes to your Admin UID.</p>
             </div>
             <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
               <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white font-bold text-sm flex items-center justify-center mb-3">3</span>
@@ -612,19 +1087,44 @@
           <textarea id="custAddress" rows="2" required placeholder="House, Road, Area, Thana, District..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 outline-none"></textarea>
         </div>
 
+        <!-- Promo Coupon Box (Only shown if Admin has active coupons) -->
+        <div id="checkoutCouponSection" class="hidden space-y-1.5">
+          <label class="block text-xs font-semibold text-slate-700">Promo Coupon Code</label>
+          <div class="flex gap-2">
+            <input
+              type="text"
+              id="checkoutCouponInput"
+              placeholder="Enter coupon code"
+              class="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm uppercase font-bold focus:border-indigo-500 outline-none"
+            />
+            <button
+              type="button"
+              onclick="applyCheckoutCoupon()"
+              class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold transition cursor-pointer shrink-0"
+            >
+              Apply
+            </button>
+          </div>
+          <p id="checkoutCouponFeedback" class="text-[11px] font-semibold"></p>
+        </div>
+
         <div id="nmLiveCustomerPreview" class="rounded-2xl p-3.5 bg-indigo-50/70 border border-indigo-200/80 space-y-1 text-xs text-slate-800">
           <div class="flex items-center justify-between gap-2">
             <span class="font-bold uppercase tracking-wider text-[10px] text-indigo-700">Customer &amp; Address Preview</span>
           </div>
           <p class="leading-snug"><span class="text-slate-500 font-medium">Name:</span> <span id="nmPreviewName" class="font-bold text-slate-900">—</span></p>
           <p class="leading-snug"><span class="text-slate-500 font-medium">Phone &amp; Zone:</span> <span id="nmPreviewMeta" class="font-semibold text-slate-800">—</span></p>
-          <p class="leading-snug"><span class="text-slate-500 font-medium">Address:</span> <span id="nmPreviewAddress" class="font-bold text-slate-900 break-words">—</span></p>
+          <p class="leading-relaxed"><span class="text-slate-500 font-medium">Address:</span> <span id="nmPreviewAddress" class="font-bold text-slate-900 break-words whitespace-pre-line">—</span></p>
         </div>
 
         <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2 text-sm">
           <div class="flex justify-between text-slate-600">
             <span>Items Subtotal</span>
             <span id="checkoutSubtotal" class="font-semibold">৳0</span>
+          </div>
+          <div id="checkoutCouponDiscountRow" class="hidden flex justify-between text-emerald-700 font-semibold">
+            <span id="checkoutCouponDiscountLabel">Coupon Discount</span>
+            <span id="checkoutCouponDiscountAmt">-৳0</span>
           </div>
           <div class="flex justify-between text-slate-600">
             <span>Delivery Charge</span>
@@ -689,18 +1189,18 @@
   <!-- TOAST NOTIFICATION CONTAINER -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- SINGLE PAGE FOOTER (WITH LOGO 01 & SECRET 5-CLICK COPYRIGHT TRIGGER) -->
+  <!-- SINGLE PAGE FOOTER -->
   <footer class="bg-white border-t border-slate-200 text-slate-600 text-sm mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-3">
         <svg class="w-8 h-8 shrink-0" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect width="48" height="48" rx="14" fill="url(#nextmart_footer_grad)"/>
-          <path d="M14 33V15L25 28V15" stroke="white" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M29 19L35 24L29 29" stroke="#38BDF8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M17 17V13C17 9.13401 20.134 6 24 6C27.866 6 31 9.13401 31 13V17" stroke="#C59B43" stroke-width="3.2" stroke-linecap="round"/>
+          <rect x="9" y="15" width="30" height="27" rx="6" fill="url(#nextmart_footer_grad)"/>
+          <path d="M18 33V22L24 30L30 22V33" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
           <defs>
-            <linearGradient id="nextmart_footer_grad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#0F172A"/>
-              <stop offset="1" stop-color="#312E81"/>
+            <linearGradient id="nextmart_footer_grad" x1="9" y1="15" x2="39" y2="42" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#E7C266"/>
+              <stop offset="1" stop-color="#B88A34"/>
             </linearGradient>
           </defs>
         </svg>
@@ -713,10 +1213,8 @@
           >© 2026 NextMart. All rights reserved.</span>
         </div>
       </div>
-      <div class="flex items-center gap-6 text-xs font-medium">
-        <button onclick="switchView('store'); selectCategory('All');" class="hover:text-indigo-600 cursor-pointer">All Products</button>
-        <button onclick="switchView('store'); selectCategory('Fashion');" class="hover:text-indigo-600 cursor-pointer">Fashion</button>
-        <button onclick="switchView('store'); selectCategory('Gadgets');" class="hover:text-indigo-600 cursor-pointer">Gadgets</button>
+      <div id="footerCategoryLinks" class="flex flex-wrap items-center gap-5 text-xs font-medium">
+        <!-- Populated dynamically by JS -->
       </div>
     </div>
   </footer>
@@ -739,15 +1237,21 @@
 
     const NM_ADDR_KEY = "nextmart_saved_address_v1";
     const NM_LAST_ORDER_KEY = "nextmart_last_order_id";
-    const NM_FORMSPREE_URL = ""; // Optional: "https://formspree.io/f/xxxxxxxx"
+    const NM_FORMSPREE_URL = "";
     const NM_DELIVERY_KEY = "nextmart_delivery_settings_v1";
+    const NM_COUPONS_KEY = "nextmart_coupons_v1";
+    const NM_CATEGORIES_KEY = "nextmart_categories_v1";
     const DEFAULT_DELIVERY_SETTINGS = { dhaka: 60, outside: 120 };
+    const DEFAULT_CATEGORIES = ['Fashion', 'Gadgets', 'Sneakers', 'Headphones', 'Smartwatch', 'Accessories'];
 
     const isFirebaseConfigured = FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.apiKey !== "YOUR_API_KEY";
     let firebaseAuth = null;
     let firebaseDb = null;
     let uploadedProductPhotoDataUrl = "";
     let deliverySettings = JSON.parse(localStorage.getItem(NM_DELIVERY_KEY)) || { ...DEFAULT_DELIVERY_SETTINGS };
+    let coupons = JSON.parse(localStorage.getItem(NM_COUPONS_KEY)) || [];
+    let storeCategories = JSON.parse(localStorage.getItem(NM_CATEGORIES_KEY)) || [...DEFAULT_CATEGORIES];
+    let appliedCoupon = null;
 
     const DEFAULT_PRODUCTS = [
       {
@@ -775,7 +1279,7 @@
       {
         id: 'nm-103',
         name: 'Urban CloudWalk Knit Sneakers',
-        category: 'Fashion',
+        category: 'Sneakers',
         price: 3200,
         discount: 15,
         stock: 9,
@@ -786,7 +1290,7 @@
       {
         id: 'nm-104',
         name: 'Minimalist Chronograph Leather Watch',
-        category: 'Fashion',
+        category: 'Accessories',
         price: 2850,
         discount: 30,
         stock: 6,
@@ -797,7 +1301,7 @@
       {
         id: 'nm-105',
         name: 'NextPods ANC Wireless Earbuds',
-        category: 'Gadgets',
+        category: 'Headphones',
         price: 2990,
         discount: 10,
         stock: 8,
@@ -808,7 +1312,7 @@
       {
         id: 'nm-106',
         name: 'AMOLED Smart Fitness Band',
-        category: 'Gadgets',
+        category: 'Smartwatch',
         price: 2650,
         discount: 15,
         stock: 10,
@@ -818,14 +1322,22 @@
       }
     ];
 
-    const CATEGORIES = ['All', 'Fashion', 'Gadgets'];
-
     let products = JSON.parse(localStorage.getItem('nextmart_products')) || [...DEFAULT_PRODUCTS];
     let orders = JSON.parse(localStorage.getItem('nextmart_orders')) || [];
     let cart = JSON.parse(localStorage.getItem('nextmart_cart')) || [];
     let activeCategory = 'All';
     let searchQuery = '';
     let isAdminLoggedIn = !isFirebaseConfigured && sessionStorage.getItem('nextmart_admin_auth') === 'true';
+
+    function getAllCategoriesList() {
+      const merged = [...storeCategories];
+      products.forEach(p => {
+        if (p.category && !merged.includes(p.category)) {
+          merged.push(p.category);
+        }
+      });
+      return merged;
+    }
 
     if (isFirebaseConfigured) {
       try {
@@ -845,10 +1357,30 @@
           }
         }, (err) => console.error('Firestore delivery settings read error:', err));
 
+        onSnapshot(collection(firebaseDb, 'coupons'), (snapshot) => {
+          coupons = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+          localStorage.setItem(NM_COUPONS_KEY, JSON.stringify(coupons));
+          renderStorefrontCouponBanner();
+          if (isAdminLoggedIn) renderAdminCoupons();
+        }, (err) => console.error('Firestore coupons read error:', err));
+
+        onSnapshot(collection(firebaseDb, 'categories'), (snapshot) => {
+          if (!snapshot.empty) {
+            storeCategories = snapshot.docs
+              .map(d => ({ id: d.id, ...d.data() }))
+              .sort((a, b) => (a.order ?? 999) - (b.order ?? 999))
+              .map(c => c.name)
+              .filter(Boolean);
+            localStorage.setItem(NM_CATEGORIES_KEY, JSON.stringify(storeCategories));
+          }
+          syncCategoryUI();
+        }, (err) => console.error('Firestore categories read error:', err));
+
         onSnapshot(collection(firebaseDb, 'products'), (snapshot) => {
           if (!snapshot.empty) {
             products = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
           }
+          syncCategoryUI();
           renderStoreProducts();
           if (isAdminLoggedIn) {
             updateAdminKPIs();
@@ -880,9 +1412,16 @@
     function saveOrdersLocal() {
       localStorage.setItem('nextmart_orders', JSON.stringify(orders));
     }
+    function saveCouponsLocal() {
+      localStorage.setItem(NM_COUPONS_KEY, JSON.stringify(coupons));
+    }
+    function saveCategoriesLocal() {
+      localStorage.setItem(NM_CATEGORIES_KEY, JSON.stringify(storeCategories));
+    }
     function saveCart() {
       localStorage.setItem('nextmart_cart', JSON.stringify(cart));
       updateCartBadge();
+      updateWishlistBadge();
     }
 
     function formatBDT(amount) {
@@ -938,7 +1477,454 @@
       }, 2800);
     }
 
-    // Compress uploaded image into a compact JPEG data URL so it fits cleanly in Firestore/localStorage
+    // =========================================================================
+    // COUPONS (STOREFRONT BANNER + ADMIN CRUD + CHECKOUT CALCULATION)
+    // =========================================================================
+    function getActiveCoupons() {
+      return coupons.filter(c => c && c.active !== false && String(c.code || '').trim() !== '');
+    }
+
+    function calculateCouponDiscount(subtotal, coupon) {
+      if (!coupon || subtotal <= 0) return 0;
+      const pct = Math.max(0, Math.min(100, Number(coupon.percent || 0)));
+      const rawDiscount = Math.round((subtotal * pct) / 100);
+      const maxTk = Math.max(0, Number(coupon.maxTk || 0));
+      if (maxTk > 0) {
+        return Math.min(rawDiscount, maxTk, subtotal);
+      }
+      return Math.min(rawDiscount, subtotal);
+    }
+
+    function renderStorefrontCouponBanner() {
+      const slot = document.getElementById('storefrontCouponCardSlot');
+      const trustCard = document.getElementById('trustGuaranteesCard');
+      const checkoutCouponSec = document.getElementById('checkoutCouponSection');
+      if (!slot || !trustCard) return;
+
+      const activeList = getActiveCoupons();
+
+      if (activeList.length === 0) {
+        slot.classList.add('hidden');
+        slot.innerHTML = '';
+        trustCard.classList.remove('lg:col-span-7');
+        trustCard.classList.add('lg:col-span-12');
+        if (checkoutCouponSec) checkoutCouponSec.classList.add('hidden');
+        appliedCoupon = null;
+        return;
+      }
+
+      trustCard.classList.remove('lg:col-span-12');
+      trustCard.classList.add('lg:col-span-7');
+      slot.classList.remove('hidden');
+      if (checkoutCouponSec) checkoutCouponSec.classList.remove('hidden');
+
+      const primary = activeList[0];
+      const maxText = Number(primary.maxTk || 0) > 0 ? ` (Max ${formatBDT(primary.maxTk)})` : '';
+      const subNote = primary.note && primary.note.trim()
+        ? primary.note.trim()
+        : `Use code ${primary.code} at checkout${maxText}`;
+
+      const extraBadges = activeList.length > 1
+        ? `<div class="mt-1.5 flex flex-wrap gap-1.5">
+            ${activeList.slice(1).map(c => {
+              const cap = Number(c.maxTk || 0) > 0 ? ` • Max ৳${c.maxTk}` : '';
+              return `<button type="button" onclick="copyCouponCode('${c.code}')" class="px-2 py-0.5 rounded-md bg-white/10 hover:bg-white/20 text-[10px] font-bold text-[#F3D991] cursor-pointer">${c.code} (${c.percent}% OFF${cap})</button>`;
+            }).join('')}
+          </div>`
+        : '';
+
+      slot.innerHTML = `
+        <div class="h-full relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0B0B0E] via-[#1B1710] to-[#0B0B0E] text-white p-5 flex items-center justify-between gap-4 border border-[#2D2518]">
+          <div class="flex items-center gap-3.5 relative z-10 min-w-0">
+            <div class="w-11 h-11 rounded-2xl bg-[#E7C266]/15 border border-[#E7C266]/40 text-[#E7C266] flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-ticket text-lg"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="font-display text-base sm:text-lg font-extrabold leading-tight truncate">
+                Get <span class="text-[#E7C266]">${primary.percent}% OFF</span>${maxText}
+              </p>
+              <p class="text-xs text-slate-300 truncate">${subNote}</p>
+              ${extraBadges}
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="copyCouponCode('${primary.code}')"
+            class="relative z-10 px-4 py-2.5 rounded-full bg-gradient-to-r from-[#E9C66B] to-[#CFA042] hover:from-[#F2D483] hover:to-[#DCAD4D] text-[#0B0B0E] text-xs font-extrabold inline-flex items-center gap-1.5 shrink-0 transition cursor-pointer"
+            title="Copy Coupon Code"
+          >
+            <span>${primary.code}</span>
+            <i class="fa-regular fa-copy text-[11px]"></i>
+          </button>
+        </div>
+      `;
+    }
+
+    async function copyCouponCode(code) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(code);
+        }
+      } catch (e) {}
+      const input = document.getElementById('checkoutCouponInput');
+      if (input) input.value = code;
+      showToast(`Coupon "${code}" copied! Apply at checkout.`);
+    }
+
+    function applyCheckoutCoupon() {
+      const code = (document.getElementById('checkoutCouponInput')?.value || '').trim().toUpperCase();
+      const feedback = document.getElementById('checkoutCouponFeedback');
+      if (!code) {
+        appliedCoupon = null;
+        if (feedback) {
+          feedback.textContent = 'Please enter a coupon code.';
+          feedback.className = 'text-[11px] font-semibold text-rose-600';
+        }
+        updateCheckoutTotals();
+        return;
+      }
+
+      const found = getActiveCoupons().find(c => String(c.code).toUpperCase() === code);
+      if (!found) {
+        appliedCoupon = null;
+        if (feedback) {
+          feedback.textContent = 'Invalid or inactive coupon code.';
+          feedback.className = 'text-[11px] font-semibold text-rose-600';
+        }
+        updateCheckoutTotals();
+        return;
+      }
+
+      appliedCoupon = found;
+      const savedAmt = calculateCouponDiscount(getCartSubtotal(), found);
+      const maxLabel = Number(found.maxTk || 0) > 0 ? ` (max ${formatBDT(found.maxTk)})` : '';
+      if (feedback) {
+        feedback.textContent = `Applied ${found.code}: ${found.percent}% OFF${maxLabel} — You save ${formatBDT(savedAmt)}!`;
+        feedback.className = 'text-[11px] font-semibold text-emerald-700';
+      }
+      updateCheckoutTotals();
+      showToast(`Coupon "${found.code}" applied!`);
+    }
+
+    async function handleSaveCoupon(e) {
+      e.preventDefault();
+      const editingId = document.getElementById('editingCouponId').value.trim();
+      const code = document.getElementById('couponCodeInput').value.trim().toUpperCase().replace(/\s+/g, '');
+      const percent = Math.min(100, Math.max(1, parseInt(document.getElementById('couponPercentInput').value, 10) || 0));
+      const maxTk = Math.max(0, parseInt(document.getElementById('couponMaxTkInput').value, 10) || 0);
+      const note = document.getElementById('couponNoteInput').value.trim();
+      const active = Boolean(document.getElementById('couponActiveInput').checked);
+
+      if (!code || percent <= 0) return;
+
+      const id = editingId || ('cpn-' + Date.now());
+      const couponObj = { id, code, percent, maxTk, note, active };
+
+      if (isFirebaseConfigured && firebaseDb) {
+        try {
+          await setDoc(doc(firebaseDb, 'coupons', id), couponObj, { merge: true });
+        } catch (err) {
+          showToast('Failed to save coupon in Firebase', 'error');
+          return;
+        }
+      } else {
+        const idx = coupons.findIndex(c => c.id === id);
+        if (idx >= 0) coupons[idx] = couponObj;
+        else coupons.unshift(couponObj);
+        saveCouponsLocal();
+        renderStorefrontCouponBanner();
+        renderAdminCoupons();
+      }
+
+      resetCouponForm();
+      showToast(editingId ? `Updated coupon "${code}"` : `Added coupon "${code}"`);
+    }
+
+    function editCoupon(couponId) {
+      const c = coupons.find(item => item.id === couponId);
+      if (!c) return;
+      document.getElementById('editingCouponId').value = c.id;
+      document.getElementById('couponCodeInput').value = c.code;
+      document.getElementById('couponPercentInput').value = c.percent;
+      document.getElementById('couponMaxTkInput').value = c.maxTk || 0;
+      document.getElementById('couponNoteInput').value = c.note || '';
+      document.getElementById('couponActiveInput').checked = c.active !== false;
+      document.getElementById('couponFormTitle').textContent = `Editing Coupon: ${c.code}`;
+      document.getElementById('saveCouponSubmitBtn').innerHTML = `<i class="fa-solid fa-check mr-1"></i> Update Coupon`;
+      document.getElementById('cancelEditCouponBtn').classList.remove('hidden');
+    }
+
+    function resetCouponForm() {
+      document.getElementById('editingCouponId').value = '';
+      document.getElementById('couponCodeInput').value = '';
+      document.getElementById('couponPercentInput').value = '';
+      document.getElementById('couponMaxTkInput').value = '';
+      document.getElementById('couponNoteInput').value = '';
+      document.getElementById('couponActiveInput').checked = true;
+      document.getElementById('couponFormTitle').textContent = 'Create New Coupon';
+      document.getElementById('saveCouponSubmitBtn').innerHTML = `<i class="fa-solid fa-plus mr-1"></i> Add Coupon`;
+      document.getElementById('cancelEditCouponBtn').classList.add('hidden');
+    }
+
+    async function toggleCouponActive(couponId, isActive) {
+      const c = coupons.find(item => item.id === couponId);
+      if (!c) return;
+      c.active = Boolean(isActive);
+
+      if (isFirebaseConfigured && firebaseDb) {
+        try {
+          await updateDoc(doc(firebaseDb, 'coupons', couponId), { active: c.active });
+        } catch (err) {
+          showToast('Failed to update coupon status', 'error');
+          return;
+        }
+      } else {
+        saveCouponsLocal();
+        renderStorefrontCouponBanner();
+        renderAdminCoupons();
+      }
+      showToast(`${c.code} is now ${c.active ? 'visible to customers' : 'hidden'}`);
+    }
+
+    async function deleteCoupon(couponId) {
+      const c = coupons.find(item => item.id === couponId);
+      if (!c) return;
+
+      if (isFirebaseConfigured && firebaseDb) {
+        try {
+          await deleteDoc(doc(firebaseDb, 'coupons', couponId));
+        } catch (err) {
+          showToast('Failed to delete coupon', 'error');
+          return;
+        }
+      } else {
+        coupons = coupons.filter(item => item.id !== couponId);
+        saveCouponsLocal();
+        renderStorefrontCouponBanner();
+        renderAdminCoupons();
+      }
+      if (document.getElementById('editingCouponId').value === couponId) resetCouponForm();
+      showToast(`Deleted coupon "${c.code}"`);
+    }
+
+    function renderAdminCoupons() {
+      const list = document.getElementById('adminCouponsList');
+      if (!list) return;
+
+      if (coupons.length === 0) {
+        list.innerHTML = `
+          <div class="p-6 rounded-2xl border border-dashed border-slate-200 text-center text-xs text-slate-500">
+            No coupons created yet. The coupon card is currently hidden on the customer storefront.
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = coupons.map(c => {
+        const capText = Number(c.maxTk || 0) > 0 ? `Max ${formatBDT(c.maxTk)}` : 'No max cap';
+        return `
+          <div class="p-3.5 rounded-2xl border border-slate-200 bg-white flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-0.5">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-[#0B0B0E] text-[#E7C266] font-mono text-xs font-extrabold">${c.code}</span>
+                <span class="text-xs font-extrabold text-slate-900">${c.percent}% OFF</span>
+                <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 text-[11px] font-bold">${capText}</span>
+              </div>
+              ${c.note ? `<p class="text-[11px] text-slate-500">${c.note}</p>` : ''}
+            </div>
+
+            <div class="flex items-center gap-2">
+              <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 cursor-pointer">
+                <input type="checkbox" ${c.active !== false ? 'checked' : ''} onchange="toggleCouponActive('${c.id}', this.checked)" class="w-3.5 h-3.5 accent-emerald-600" />
+                <span class="text-[11px] font-bold ${c.active !== false ? 'text-emerald-700' : 'text-slate-400'}">${c.active !== false ? 'Active' : 'Hidden'}</span>
+              </label>
+              <button type="button" onclick="editCoupon('${c.id}')" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold cursor-pointer" title="Edit Coupon">
+                <i class="fa-solid fa-pen-to-square"></i> Edit
+              </button>
+              <button type="button" onclick="deleteCoupon('${c.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer" title="Delete Coupon">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // PRODUCT CATEGORIES (ADMIN CRUD + STOREFRONT & PRODUCT FORM SYNC)
+    // =========================================================================
+    function syncCategoryUI() {
+      const allCats = getAllCategoriesList();
+
+      // 1. Add Product Category Dropdown
+      const addProdCatSelect = document.getElementById('newProdCategory');
+      if (addProdCatSelect) {
+        const prev = addProdCatSelect.value;
+        addProdCatSelect.innerHTML = allCats.map(cat => `<option value="${cat}">${cat}</option>`).join('');
+        if (allCats.includes(prev)) addProdCatSelect.value = prev;
+      }
+
+      // 2. Storefront Filter Pills
+      renderCategoryTabs();
+
+      // 3. Top Header Category Links
+      const topNav = document.getElementById('topDynamicNavLinks');
+      if (topNav) {
+        const navItems = ['All', ...allCats];
+        topNav.innerHTML = navItems.map(cat => {
+          const isMatch = activeCategory === cat && !saleOnlyMode && !wishlistOnlyMode;
+          const label = cat === 'All' ? 'Home' : cat;
+          const icon = cat === 'All' ? '<i class="fa-solid fa-house text-xs"></i>' : '';
+          return `
+            <button
+              type="button"
+              data-nav-cat="${cat}"
+              onclick="switchView('store'); selectCategory('${cat.replace(/'/g, "\'")}');"
+              class="${
+                isMatch
+                  ? 'nm-top-nav-link inline-flex items-center gap-1.5 py-1.5 px-1 text-[#B88A34] border-b-2 border-[#C59B43] whitespace-nowrap shrink-0 transition cursor-pointer'
+                  : 'nm-top-nav-link inline-flex items-center gap-1.5 py-1.5 px-1 text-slate-700 hover:text-[#0B0B0E] whitespace-nowrap shrink-0 transition cursor-pointer'
+              }"
+            >
+              ${icon}
+              <span>${label}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      // 4. Footer Category Links
+      const footerLinks = document.getElementById('footerCategoryLinks');
+      if (footerLinks) {
+        footerLinks.innerHTML = `
+          <button onclick="switchView('store'); selectCategory('All');" class="hover:text-indigo-600 cursor-pointer">All Products</button>
+          ${allCats.map(cat => `<button onclick="switchView('store'); selectCategory('${cat.replace(/'/g, "\'")}');" class="hover:text-indigo-600 cursor-pointer">${cat}</button>`).join('')}
+        `;
+      }
+
+      // 5. Admin Categories Manager List
+      renderAdminCategoriesList();
+    }
+
+    async function handleAddCategory(e) {
+      e.preventDefault();
+      const input = document.getElementById('newCategoryNameInput');
+      const rawName = (input?.value || '').trim();
+      if (!rawName) return;
+
+      const exists = getAllCategoriesList().some(c => c.toLowerCase() === rawName.toLowerCase());
+      if (exists) {
+        showToast(`Category "${rawName}" already exists`, 'error');
+        return;
+      }
+
+      storeCategories.push(rawName);
+      saveCategoriesLocal();
+
+      if (isFirebaseConfigured && firebaseDb) {
+        try {
+          const docId = 'cat-' + rawName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+          await setDoc(doc(firebaseDb, 'categories', docId), { name: rawName, order: storeCategories.length });
+        } catch (err) {
+          showToast('Saved locally; check Firestore categories rule', 'error');
+        }
+      }
+
+      input.value = '';
+      syncCategoryUI();
+      if (isAdminLoggedIn) renderAdminInventory();
+      showToast(`Added category "${rawName}"`);
+    }
+
+    async function renameCategory(oldName) {
+      const updatedName = prompt(`Rename category "${oldName}" to:`, oldName);
+      if (!updatedName) return;
+      const cleanName = updatedName.trim();
+      if (!cleanName || cleanName === oldName) return;
+
+      storeCategories = storeCategories.map(c => (c === oldName ? cleanName : c));
+      if (!storeCategories.includes(cleanName)) storeCategories.push(cleanName);
+      saveCategoriesLocal();
+
+      products.forEach(p => {
+        if (p.category === oldName) p.category = cleanName;
+      });
+      saveProductsLocal();
+
+      if (isFirebaseConfigured && firebaseDb) {
+        try {
+          const oldDocId = 'cat-' + oldName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+          const newDocId = 'cat-' + cleanName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+          await deleteDoc(doc(firebaseDb, 'categories', oldDocId));
+          await setDoc(doc(firebaseDb, 'categories', newDocId), { name: cleanName, order: storeCategories.indexOf(cleanName) + 1 });
+          for (const p of products.filter(item => item.category === cleanName)) {
+            await updateDoc(doc(firebaseDb, 'products', p.id), { category: cleanName });
+          }
+        } catch (err) {
+          console.error(err);
+        }
+      }
+
+      if (activeCategory === oldName) activeCategory = cleanName;
+      syncCategoryUI();
+      renderStoreProducts();
+      if (isAdminLoggedIn) renderAdminInventory();
+      showToast(`Renamed "${oldName}" to "${cleanName}"`);
+    }
+
+    async function deleteCategory(catName) {
+      if (storeCategories.length <= 1) {
+        showToast('Keep at least one category in the store', 'error');
+        return;
+      }
+      storeCategories = storeCategories.filter(c => c !== catName);
+      saveCategoriesLocal();
+
+      if (isFirebaseConfigured && firebaseDb) {
+        try {
+          const docId = 'cat-' + catName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+          await deleteDoc(doc(firebaseDb, 'categories', docId));
+        } catch (err) {
+          console.error(err);
+        }
+      }
+
+      if (activeCategory === catName) activeCategory = 'All';
+      syncCategoryUI();
+      renderStoreProducts();
+      if (isAdminLoggedIn) renderAdminInventory();
+      showToast(`Removed category "${catName}"`);
+    }
+
+    function renderAdminCategoriesList() {
+      const container = document.getElementById('adminCategoriesList');
+      if (!container) return;
+      const allCats = getAllCategoriesList();
+
+      container.innerHTML = allCats.map(cat => {
+        const count = products.filter(p => p.category === cat).length;
+        const safeCat = cat.replace(/'/g, "\'");
+        return `
+          <div class="px-4 py-3 flex items-center justify-between gap-2 bg-white hover:bg-slate-50">
+            <div>
+              <span class="font-bold text-xs sm:text-sm text-slate-900">${cat}</span>
+              <span class="ml-2 text-[11px] text-slate-400">(${count} ${count === 1 ? 'product' : 'products'})</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="renameCategory('${safeCat}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-[11px] font-bold cursor-pointer" title="Rename Category">
+                Edit
+              </button>
+              <button type="button" onclick="deleteCategory('${safeCat}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer" title="Delete Category">
+                <i class="fa-solid fa-trash-can text-xs"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Compress uploaded image into a compact JPEG data URL
     function compressImageFile(file, maxWidth = 800, quality = 0.78) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -1027,7 +2013,7 @@
       updatePhotoPreviewUI('', 'Tap to choose photo from device');
     }
 
-    // Secret Admin Access: URL hash #nm-staff-login or 5 taps on footer copyright
+    // Secret Admin Access
     let secretTapCount = 0;
     let secretTapTimer = null;
 
@@ -1131,11 +2117,13 @@
 
     function renderCategoryTabs() {
       const container = document.getElementById('categoryTabs');
-      container.innerHTML = CATEGORIES.map(cat => {
+      if (!container) return;
+      const allCats = ['All', ...getAllCategoriesList()];
+      container.innerHTML = allCats.map(cat => {
         const isActive = activeCategory === cat;
         return `
           <button
-            onclick="selectCategory('${cat}')"
+            onclick="selectCategory('${cat.replace(/'/g, "\'")}')"
             class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer ${
               isActive
                 ? 'bg-slate-900 text-white'
@@ -1149,8 +2137,10 @@
     }
 
     function selectCategory(category) {
+      saleOnlyMode = false;
+      wishlistOnlyMode = false;
       activeCategory = category;
-      renderCategoryTabs();
+      syncCategoryUI();
       renderStoreProducts();
       const catalog = document.getElementById('catalogSection');
       if (catalog && !document.getElementById('storefrontView').classList.contains('hidden')) {
@@ -1168,11 +2158,80 @@
     function resetFilters() {
       activeCategory = 'All';
       searchQuery = '';
+      wishlistOnlyMode = false;
+      saleOnlyMode = false;
+      const wBtn = document.getElementById('wishlistHeaderBtn');
+      if (wBtn) wBtn.classList.remove('bg-[#FAF3E3]', 'text-[#B88A34]');
       document.getElementById('desktopSearchInput').value = '';
       document.getElementById('mobileSearchInput').value = '';
       document.getElementById('sortSelect').value = 'featured';
-      renderCategoryTabs();
+      syncCategoryUI();
       renderStoreProducts();
+    }
+
+    let wishlistIds = JSON.parse(localStorage.getItem('nextmart_wishlist_v1') || '[]');
+    let wishlistOnlyMode = false;
+    let saleOnlyMode = false;
+
+    function updateWishlistBadge() {
+      const badge = document.getElementById('wishlistBadge');
+      if (badge) badge.textContent = wishlistIds.length;
+    }
+
+    function toggleWishlist(productId) {
+      const idx = wishlistIds.indexOf(productId);
+      if (idx === -1) {
+        wishlistIds.push(productId);
+        showToast('Saved to your wishlist');
+      } else {
+        wishlistIds.splice(idx, 1);
+        showToast('Removed from wishlist');
+      }
+      localStorage.setItem('nextmart_wishlist_v1', JSON.stringify(wishlistIds));
+      updateWishlistBadge();
+      renderStoreProducts();
+    }
+
+    function toggleWishlistFilter() {
+      wishlistOnlyMode = !wishlistOnlyMode;
+      saleOnlyMode = false;
+      const btn = document.getElementById('wishlistHeaderBtn');
+      if (btn) {
+        btn.classList.toggle('bg-[#FAF3E3]', wishlistOnlyMode);
+        btn.classList.toggle('text-[#B88A34]', wishlistOnlyMode);
+      }
+      renderStoreProducts();
+      document.getElementById('catalogSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function showSaleDeals() {
+      saleOnlyMode = true;
+      wishlistOnlyMode = false;
+      activeCategory = 'All';
+      syncCategoryUI();
+      renderStoreProducts();
+      document.getElementById('catalogSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function quickFilterKeyword(keyword, category = 'All') {
+      saleOnlyMode = false;
+      wishlistOnlyMode = false;
+      const allCats = getAllCategoriesList();
+      const exactCatMatch = allCats.find(c => c.toLowerCase() === keyword.toLowerCase());
+      if (exactCatMatch) {
+        activeCategory = exactCatMatch;
+        searchQuery = '';
+      } else {
+        activeCategory = allCats.includes(category) ? category : 'All';
+        searchQuery = keyword.toLowerCase();
+      }
+      const dInput = document.getElementById('desktopSearchInput');
+      const mInput = document.getElementById('mobileSearchInput');
+      if (dInput) dInput.value = searchQuery;
+      if (mInput) mInput.value = searchQuery;
+      syncCategoryUI();
+      renderStoreProducts();
+      document.getElementById('catalogSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function renderStoreProducts() {
@@ -1182,17 +2241,30 @@
       const countLabel = document.getElementById('productCountLabel');
       const sortBy = document.getElementById('sortSelect').value;
 
+      document.querySelectorAll('.nm-top-nav-link').forEach(btn => {
+        const isMatch = btn.getAttribute('data-nav-cat') === activeCategory && !saleOnlyMode && !wishlistOnlyMode;
+        btn.className = isMatch
+          ? 'nm-top-nav-link inline-flex items-center gap-1.5 py-1.5 px-1 text-[#B88A34] border-b-2 border-[#C59B43] whitespace-nowrap shrink-0 transition cursor-pointer'
+          : 'nm-top-nav-link inline-flex items-center gap-1.5 py-1.5 px-1 text-slate-700 hover:text-[#0B0B0E] whitespace-nowrap shrink-0 transition cursor-pointer';
+      });
+
       let filtered = products.filter(p => {
         const matchesCat = activeCategory === 'All' || p.category === activeCategory;
         const matchesSearch = !searchQuery || p.name.toLowerCase().includes(searchQuery) || p.category.toLowerCase().includes(searchQuery);
-        return matchesCat && matchesSearch;
+        const matchesWishlist = !wishlistOnlyMode || wishlistIds.includes(p.id);
+        const matchesSale = !saleOnlyMode || Number(p.discount || 0) > 0;
+        return matchesCat && matchesSearch && matchesWishlist && matchesSale;
       });
 
       if (sortBy === 'price-low') filtered.sort((a, b) => getFinalPrice(a) - getFinalPrice(b));
       else if (sortBy === 'price-high') filtered.sort((a, b) => getFinalPrice(b) - getFinalPrice(a));
       else if (sortBy === 'discount') filtered.sort((a, b) => (b.discount || 0) - (a.discount || 0));
 
-      heading.textContent = activeCategory === 'All' ? 'All Products' : activeCategory;
+      if (wishlistOnlyMode) heading.textContent = 'My Wishlist';
+      else if (saleOnlyMode) heading.textContent = 'Hot Sale Deals';
+      else if (activeCategory === 'All' && !searchQuery) heading.textContent = 'Featured Products';
+      else heading.textContent = activeCategory === 'All' ? `Results for "${searchQuery}"` : activeCategory;
+
       countLabel.textContent = `${filtered.length} ${filtered.length === 1 ? 'item' : 'items'}`;
 
       if (filtered.length === 0) {
@@ -1208,109 +2280,120 @@
         const stockQty = Number(product.stock || 0);
         const inStock = stockQty > 0;
         const isLowStock = stockQty === 1 || stockQty === 2;
+        const isSaved = wishlistIds.includes(product.id);
         const sizes = parseSizes(product.sizes);
         const currentSize = sizes.length > 0
           ? (sizes.includes(selectedProductSizes[product.id]) ? selectedProductSizes[product.id] : sizes[0])
           : '';
         if (sizes.length > 0) selectedProductSizes[product.id] = currentSize;
-        const fallbackImg = `https://placehold.co/600x600/e2e8f0/475569?text=${encodeURIComponent(product.name)}`;
+        const fallbackImg = `https://placehold.co/600x600/f5f4f0/475569?text=${encodeURIComponent(product.name)}`;
+
+        const topBadgeHtml = hasDiscount
+          ? `<span class="px-2.5 py-0.5 rounded-full bg-[#E11D48] text-white text-[10px] font-extrabold tracking-wide shadow-xs">${product.discount}% OFF</span>`
+          : product.freeDelivery
+          ? `<span class="px-2.5 py-0.5 rounded-full bg-[#16A34A] text-white text-[10px] font-extrabold tracking-wide shadow-xs">FREE DELIVERY</span>`
+          : `<span class="px-2.5 py-0.5 rounded-full bg-[#16A34A] text-white text-[10px] font-extrabold tracking-wide shadow-xs">NEW</span>`;
 
         const sizeSelectorHtml = sizes.length > 0
-          ? `<div class="mt-2.5">
-               <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Size</span>
-               <div class="flex flex-wrap gap-1.5">
-                 ${sizes.map(sz => {
-                   const active = sz === currentSize;
-                   return `<button
-                     type="button"
-                     data-prod-id="${product.id}"
-                     data-size="${sz.replace(/"/g, '&quot;')}"
-                     onclick="event.stopPropagation(); selectCardSize(this.dataset.prodId, this.dataset.size)"
-                     class="px-2 py-0.5 rounded-md text-[11px] font-bold border transition cursor-pointer ${
-                       active
-                         ? 'border-indigo-600 bg-indigo-600 text-white'
-                         : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-indigo-400'
-                     }"
-                   >${sz}</button>`;
-                 }).join('')}
-               </div>
+          ? `<div class="mt-2 flex flex-wrap gap-1">
+               ${sizes.map(sz => {
+                 const active = sz === currentSize;
+                 return `<button
+                   type="button"
+                   data-prod-id="${product.id}"
+                   data-size="${sz.replace(/"/g, '&quot;')}"
+                   onclick="event.stopPropagation(); selectCardSize(this.dataset.prodId, this.dataset.size)"
+                   class="px-1.5 py-0.5 rounded text-[10px] font-bold border transition cursor-pointer ${
+                     active
+                       ? 'border-[#0B0B0E] bg-[#0B0B0E] text-white'
+                       : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-[#C59B43]'
+                   }"
+                 >${sz}</button>`;
+               }).join('')}
              </div>`
           : '';
 
         return `
-          <article class="group bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 flex flex-col">
-            <div class="relative aspect-square bg-slate-100 overflow-hidden cursor-pointer" onclick="openQuickView('${product.id}')">
+          <article class="group bg-white rounded-2xl border border-[#EAE4D7] hover:border-[#C59B43] overflow-hidden shadow-[0_4px_18px_rgba(11,11,14,0.04)] hover:shadow-[0_12px_28px_rgba(11,11,14,0.1)] hover:-translate-y-0.5 transition-all duration-300 flex flex-col">
+            <div class="relative aspect-square bg-[#F7F6F2] overflow-hidden cursor-pointer" onclick="openQuickView('${product.id}')">
               <img
                 src="${product.image || fallbackImg}"
                 alt="${product.name}"
                 onerror="this.onerror=null;this.src='${fallbackImg}';"
-                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ${!inStock ? 'opacity-60 grayscale' : ''}"
+                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ${!inStock ? 'opacity-55 grayscale' : ''}"
               />
-              <div class="absolute top-3 left-3 flex flex-col gap-1.5">
-                ${hasDiscount ? `<span class="px-2.5 py-1 rounded-full bg-rose-600 text-white text-[11px] font-extrabold shadow-xs">${product.discount}% OFF</span>` : ''}
-                ${product.freeDelivery ? `<span class="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold shadow-xs">FREE DELIVERY</span>` : ''}
+
+              <div class="absolute top-2.5 left-2.5 flex flex-col gap-1">
+                ${topBadgeHtml}
               </div>
-              <div class="absolute bottom-3 right-3 flex items-center gap-1.5 opacity-95 sm:opacity-0 sm:group-hover:opacity-100 transition">
+
+              <div class="absolute top-2.5 right-2.5 flex flex-col gap-1.5">
+                <button
+                  type="button"
+                  onclick="event.stopPropagation(); toggleWishlist('${product.id}')"
+                  aria-label="Save to Wishlist"
+                  title="Save to Wishlist"
+                  class="w-8 h-8 rounded-full bg-white/95 hover:bg-white shadow-xs flex items-center justify-center transition cursor-pointer ${isSaved ? 'text-[#E11D48]' : 'text-slate-700 hover:text-[#E11D48]'}"
+                >
+                  <i class="${isSaved ? 'fa-solid' : 'fa-regular'} fa-heart text-xs"></i>
+                </button>
                 <button
                   type="button"
                   data-prod-id="${product.id}"
                   onclick="event.stopPropagation(); shareProductLink(this.dataset.prodId)"
-                  class="w-9 h-9 rounded-full bg-white/95 text-slate-800 hover:bg-emerald-600 hover:text-white flex items-center justify-center shadow-md transition cursor-pointer"
-                  title="Share Product Link"
                   aria-label="Share Product Link"
+                  title="Share Product Link"
+                  class="w-8 h-8 rounded-full bg-white/95 hover:bg-white text-slate-700 hover:text-[#B88A34] shadow-xs flex items-center justify-center opacity-95 sm:opacity-0 sm:group-hover:opacity-100 transition cursor-pointer"
                 >
                   <i class="fa-solid fa-share-nodes text-xs"></i>
-                </button>
-                <button
-                  type="button"
-                  onclick="event.stopPropagation(); openQuickView('${product.id}')"
-                  class="w-9 h-9 rounded-full bg-white/95 text-slate-800 hover:bg-indigo-600 hover:text-white flex items-center justify-center shadow-md transition cursor-pointer"
-                  title="Quick View"
-                  aria-label="Quick View"
-                >
-                  <i class="fa-solid fa-eye text-xs"></i>
                 </button>
               </div>
             </div>
 
-            <div class="p-5 flex-1 flex flex-col justify-between">
+            <div class="p-3.5 sm:p-4 flex-1 flex flex-col justify-between">
               <div>
-                <div class="flex items-center justify-between gap-2 mb-1">
-                  <span class="text-[11px] font-semibold uppercase tracking-wider text-indigo-600">${product.category}</span>
-                  ${
-                    !inStock
-                      ? `<span class="text-[11px] font-semibold text-rose-600">Out of Stock</span>`
-                      : isLowStock
-                      ? `<span class="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-[10px] font-bold">Only ${stockQty} left in stock!</span>`
-                      : ''
-                  }
-                </div>
                 <h3
                   onclick="openQuickView('${product.id}')"
-                  class="font-display font-bold text-slate-900 text-base leading-snug line-clamp-2 hover:text-indigo-600 transition cursor-pointer"
+                  class="font-display font-bold text-[#0B0B0E] text-xs sm:text-sm leading-snug line-clamp-1 hover:text-[#B88A34] transition cursor-pointer"
                 >
                   ${product.name}
                 </h3>
+
+                <div class="flex items-center justify-between gap-1 mt-1">
+                  <span class="text-[11px] text-slate-500 font-medium">
+                    <i class="fa-solid fa-star text-[#F59E0B] text-[10px]"></i> ${product.category}
+                  </span>
+                  ${
+                    !inStock
+                      ? `<span class="text-[10px] font-bold text-[#E11D48]">Out of Stock</span>`
+                      : isLowStock
+                      ? `<span class="text-[10px] font-bold text-amber-600">Only ${stockQty} left</span>`
+                      : ''
+                  }
+                </div>
+
                 ${sizeSelectorHtml}
               </div>
 
-              <div class="mt-4 pt-3 border-t border-slate-100">
-                <div class="flex items-baseline gap-2 mb-3">
-                  <span class="font-display text-lg font-extrabold text-slate-900">${formatBDT(finalPrice)}</span>
-                  ${hasDiscount ? `<span class="text-xs font-medium text-slate-400 line-through">${formatBDT(product.price)}</span>` : ''}
+              <div class="mt-3 pt-2 flex items-center justify-between gap-2">
+                <div class="flex flex-wrap items-baseline gap-1.5 min-w-0">
+                  <span class="font-display text-sm sm:text-base font-extrabold text-[#E11D48]">${formatBDT(finalPrice)}</span>
+                  ${hasDiscount ? `<span class="text-[11px] font-medium text-slate-400 line-through">${formatBDT(product.price)}</span>` : ''}
                 </div>
 
                 <button
+                  type="button"
                   onclick="addToCart('${product.id}')"
                   ${!inStock ? 'disabled' : ''}
-                  class="w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 ${
+                  aria-label="${inStock ? 'Add to Cart' : 'Out of Stock'}"
+                  title="${inStock ? 'Add to Cart' : 'Out of Stock'}"
+                  class="w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition shadow-xs ${
                     inStock
-                      ? 'bg-slate-900 hover:bg-indigo-600 text-white cursor-pointer'
+                      ? 'bg-[#0B0B0E] hover:bg-[#C59B43] text-white hover:text-[#0B0B0E] cursor-pointer'
                       : 'bg-slate-100 text-slate-400 cursor-not-allowed'
                   }"
                 >
-                  <i class="fa-solid ${inStock ? 'fa-cart-plus' : 'fa-ban'}"></i>
-                  <span>${inStock ? 'Add to Cart' : 'Out of Stock'}</span>
+                  <i class="fa-solid ${inStock ? 'fa-cart-shopping' : 'fa-ban'} text-xs"></i>
                 </button>
               </div>
             </div>
@@ -1578,7 +2661,7 @@
       document.getElementById('cartSubtotal').textContent = formatBDT(getCartSubtotal());
     }
 
-    // SAVED CUSTOMER ADDRESS (localStorage)
+    // SAVED CUSTOMER ADDRESS
     function nmSaveAddress() {
       const payload = {
         name: document.getElementById("custName")?.value.trim() || "",
@@ -1730,6 +2813,10 @@
         .map(i => `<li>${i.name}${i.size ? ` <span class="font-semibold text-indigo-700">[Size: ${i.size}]</span>` : ''} &times; ${i.qty} (${formatBDT((i.unitPrice || i.price || 0) * i.qty)})</li>`)
         .join("");
 
+      const couponLine = order.couponCode && Number(order.couponDiscount || 0) > 0
+        ? `<div class="flex justify-between text-xs font-semibold text-emerald-700"><span>Coupon (${order.couponCode})</span><span>-${formatBDT(order.couponDiscount)}</span></div>`
+        : '';
+
       resultEl.innerHTML = `
         <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50 space-y-2.5 text-xs sm:text-sm">
           <div class="flex justify-between items-center">
@@ -1742,6 +2829,7 @@
             ${order.createdAt ? `<p class="text-xs text-slate-400">Placed: ${order.createdAt}</p>` : ''}
           </div>
           <ul class="list-disc pl-5 text-slate-700 space-y-0.5">${itemsList}</ul>
+          ${couponLine}
           <div class="border-t border-slate-200 pt-2 flex justify-between font-bold text-slate-900">
             <span>Total Payable (COD)</span>
             <span class="text-indigo-600">${formatBDT(order.total ?? 0)}</span>
@@ -1753,6 +2841,9 @@
     function openCheckoutModal() {
       if (cart.length === 0) return;
       toggleCartDrawer(false);
+      renderStorefrontCouponBanner();
+      const feedback = document.getElementById('checkoutCouponFeedback');
+      if (feedback && !appliedCoupon) feedback.textContent = '';
       updateCheckoutTotals();
       nmAutofillAddress();
       nmUpdateCustomerPreview();
@@ -1781,7 +2872,7 @@
       const dhakaAmt = Number(deliverySettings.dhaka ?? 60);
       const outsideAmt = Number(deliverySettings.outside ?? 120);
       const annEl = document.getElementById('announcementDeliveryText');
-      if (annEl) annEl.textContent = `Cash on Delivery Nationwide • Dhaka Delivery ${formatBDT(dhakaAmt)} | Outside Dhaka ${formatBDT(outsideAmt)}`;
+      if (annEl) annEl.textContent = `Dhaka: ${formatBDT(dhakaAmt)} | Outside Dhaka: ${formatBDT(outsideAmt)}`;
       const rangeEl = document.getElementById('cartDeliveryRange');
       if (rangeEl) rangeEl.textContent = `${formatBDT(dhakaAmt)} / ${formatBDT(outsideAmt)}`;
       const optDhaka = document.getElementById('zoneOptDhaka');
@@ -1817,9 +2908,24 @@
       const subtotal = getCartSubtotal();
       const zone = document.getElementById('custZone').value;
       const delivery = getCartDeliveryCharge(zone);
+
+      let couponDiscount = 0;
+      const discountRow = document.getElementById('checkoutCouponDiscountRow');
+      if (appliedCoupon && getActiveCoupons().some(c => c.id === appliedCoupon.id)) {
+        couponDiscount = calculateCouponDiscount(subtotal, appliedCoupon);
+        if (discountRow) {
+          discountRow.classList.remove('hidden');
+          document.getElementById('checkoutCouponDiscountLabel').textContent = `Coupon (${appliedCoupon.code})`;
+          document.getElementById('checkoutCouponDiscountAmt').textContent = `-${formatBDT(couponDiscount)}`;
+        }
+      } else {
+        appliedCoupon = null;
+        if (discountRow) discountRow.classList.add('hidden');
+      }
+
       document.getElementById('checkoutSubtotal').textContent = formatBDT(subtotal);
       document.getElementById('checkoutDelivery').textContent = delivery === 0 ? 'FREE' : formatBDT(delivery);
-      document.getElementById('checkoutGrandTotal').textContent = formatBDT(subtotal + delivery);
+      document.getElementById('checkoutGrandTotal').textContent = formatBDT(Math.max(0, subtotal - couponDiscount) + delivery);
     }
 
     async function sendAdminTelegramOrderAlert(order) {
@@ -1830,6 +2936,10 @@
         .map(i => `  - ${i.qty}x ${i.name}${i.size ? ` (Size: ${i.size})` : ''} — ৳${(i.unitPrice || 0) * i.qty}`)
         .join("\n");
 
+      const couponText = order.couponCode && Number(order.couponDiscount || 0) > 0
+        ? `\n• *Coupon:* ${order.couponCode} (-৳${order.couponDiscount})`
+        : '';
+
       const text = [
         `🛍️ *New NextMart Order!*`,
         `• *Order ID:* #${order.id || "N/A"}`,
@@ -1837,7 +2947,7 @@
         `• *Zone:* ${order.zone || "N/A"}`,
         `• *Address:* ${order.address || "N/A"}`,
         `• *Items:*`,
-        itemsSummary || "  - N/A",
+        (itemsSummary || "  - N/A") + couponText,
         `• *Total (COD):* ৳${order.total || 0}`,
         `• *Status:* ${order.status || "Pending"}`
       ].join("\n");
@@ -1845,15 +2955,19 @@
       const url = `https://api.telegram.org/bot${botToken}/sendMessage`;
 
       try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 5000);
         const response = await fetch(url, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
+          signal: controller.signal,
           body: JSON.stringify({
             chat_id: chatId,
             text: text,
             parse_mode: "Markdown"
           })
         });
+        clearTimeout(timeoutId);
 
         if (!response.ok) {
           console.error("Telegram alert failed:", await response.text());
@@ -1863,14 +2977,31 @@
       }
     }
 
+    let isSubmittingOrder = false;
+
     async function submitOrder(e) {
       e.preventDefault();
+      if (isSubmittingOrder) return;
+      isSubmittingOrder = true;
+
+      const form = e.target;
+      const submitBtn = form ? form.querySelector('button[type="submit"]') : null;
+      const origBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-60', 'cursor-not-allowed');
+        submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Confirming Order...';
+      }
+
+      try {
       const name = document.getElementById('custName').value.trim();
       const phone = document.getElementById('custPhone').value.trim();
       const zone = document.getElementById('custZone').value;
       const address = document.getElementById('custAddress').value.trim();
       const delivery = getCartDeliveryCharge(zone);
       const subtotal = getCartSubtotal();
+      const couponDiscount = appliedCoupon ? calculateCouponDiscount(subtotal, appliedCoupon) : 0;
+      const couponCode = appliedCoupon ? appliedCoupon.code : '';
 
       const orderedItems = [];
       for (const item of cart) {
@@ -1899,7 +3030,9 @@
         zone: zone === 'dhaka' ? 'Inside Dhaka' : 'Outside Dhaka',
         address,
         items: orderedItems.map(({ name, size, qty, unitPrice }) => ({ name, size, qty, unitPrice })),
-        total: subtotal + delivery,
+        couponCode,
+        couponDiscount,
+        total: Math.max(0, subtotal - couponDiscount) + delivery,
         status: 'Pending',
         timestamp: Date.now(),
         createdAt: new Date().toLocaleString()
@@ -1925,6 +3058,7 @@
       await sendAdminTelegramOrderAlert(newOrder);
       nmOnOrderCreated(newOrder);
       cart = [];
+      appliedCoupon = null;
       saveCart();
       closeCheckoutModal();
       e.target.reset();
@@ -1934,6 +3068,14 @@
       document.getElementById('nmTrackPhoneInput').value = phone;
       nmOpenTrackModal();
       nmLookupOrder();
+      } finally {
+        isSubmittingOrder = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+          submitBtn.innerHTML = origBtnHtml || 'Confirm Order';
+        }
+      }
     }
 
     async function handleAdminLogin(e) {
@@ -1998,32 +3140,44 @@
 
       loginCard.classList.add('hidden');
       dashboard.classList.remove('hidden');
+      syncCategoryUI();
       updateAdminKPIs();
       renderAdminInventory();
+      renderAdminCoupons();
       renderAdminOrders();
       applyDeliveryLabelsAndTotals();
     }
 
     function switchAdminTab(tab) {
       const prodSec = document.getElementById('adminProductsSection');
+      const cpnSec = document.getElementById('adminCouponsSection');
       const ordSec = document.getElementById('adminOrdersSection');
       const cloudSec = document.getElementById('adminCloudSection');
 
       const btnProd = document.getElementById('adminTabProductsBtn');
+      const btnCpn = document.getElementById('adminTabCouponsBtn');
       const btnOrd = document.getElementById('adminTabOrdersBtn');
       const btnCloud = document.getElementById('adminTabCloudBtn');
 
-      const activeBtnClass = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white cursor-pointer';
-      const inactiveBtnClass = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer';
+      const activeBtnClass = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white cursor-pointer shrink-0';
+      const inactiveBtnClass = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer shrink-0';
 
       prodSec.classList.add('hidden');
+      cpnSec.classList.add('hidden');
       ordSec.classList.add('hidden');
       cloudSec.classList.add('hidden');
+
       btnProd.className = inactiveBtnClass;
+      btnCpn.className = inactiveBtnClass;
       btnOrd.className = inactiveBtnClass;
       btnCloud.className = inactiveBtnClass;
 
-      if (tab === 'orders') {
+      if (tab === 'coupons') {
+        cpnSec.classList.remove('hidden');
+        btnCpn.className = activeBtnClass;
+        renderAdminCoupons();
+        renderAdminCategoriesList();
+      } else if (tab === 'orders') {
         ordSec.classList.remove('hidden');
         btnOrd.className = activeBtnClass;
       } else if (tab === 'cloud') {
@@ -2072,6 +3226,7 @@
       } else {
         products.unshift(newProduct);
         saveProductsLocal();
+        syncCategoryUI();
         updateAdminKPIs();
         renderAdminInventory();
       }
@@ -2089,6 +3244,8 @@
       let updatedVal;
       if (field === 'freeDelivery') {
         updatedVal = Boolean(value);
+      } else if (field === 'category') {
+        updatedVal = String(value).trim();
       } else if (field === 'sizes') {
         updatedVal = parseSizes(value);
       } else {
@@ -2140,17 +3297,24 @@
 
     function renderAdminInventory() {
       const tbody = document.getElementById('adminInventoryTable');
+      const allCats = getAllCategoriesList();
       tbody.innerHTML = products.map(p => {
         const finalPrice = getFinalPrice(p);
         const fallbackImg = `https://placehold.co/100x100/e2e8f0/475569?text=NM`;
+        const catOptions = allCats.map(c => `<option value="${c}" ${p.category === c ? 'selected' : ''}>${c}</option>`).join('');
         return `
           <tr class="hover:bg-slate-50/80 transition">
             <td class="py-3.5 px-4">
               <div class="flex items-center gap-3">
                 <img src="${p.image || fallbackImg}" onerror="this.onerror=null;this.src='${fallbackImg}';" class="w-11 h-11 rounded-xl object-cover bg-slate-100 shrink-0" />
-                <div class="min-w-0">
+                <div class="min-w-0 space-y-1">
                   <p class="font-bold text-slate-900 text-xs sm:text-sm truncate max-w-[180px]">${p.name}</p>
-                  <span class="text-[11px] text-slate-400">${p.category}</span>
+                  <select
+                    onchange="updateProductField('${p.id}', 'category', this.value)"
+                    class="px-2 py-0.5 rounded-md border border-slate-200 bg-slate-50 text-[11px] font-semibold text-slate-600 outline-none focus:border-indigo-500"
+                  >
+                    ${catOptions}
+                  </select>
                 </div>
               </div>
             </td>
@@ -2267,6 +3431,10 @@
             ? 'bg-indigo-50 text-indigo-700'
             : 'bg-amber-50 text-amber-700';
 
+        const couponBadge = order.couponCode && Number(order.couponDiscount || 0) > 0
+          ? `<span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[11px] font-bold">Coupon ${order.couponCode}: -${formatBDT(order.couponDiscount)}</span>`
+          : '';
+
         return `
           <div class="p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div class="space-y-1">
@@ -2279,6 +3447,7 @@
               <p class="text-xs text-slate-500">${order.address} (${order.zone})</p>
               <div class="pt-1 flex flex-wrap gap-1.5">
                 ${order.items.map(i => `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-medium">${i.qty}× ${i.name}${i.size ? ` (Size: ${i.size})` : ''}</span>`).join('')}
+                ${couponBadge}
               </div>
             </div>
 
@@ -2304,11 +3473,16 @@
 
     function resetDemoData() {
       products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+      storeCategories = [...DEFAULT_CATEGORIES];
+      coupons = [];
       orders = [];
       cart = [];
       saveProductsLocal();
+      saveCategoriesLocal();
+      saveCouponsLocal();
       saveOrdersLocal();
       saveCart();
+      renderStorefrontCouponBanner();
       renderAdminState();
       renderStoreProducts();
       showToast('Demo data reset to defaults');
@@ -2323,6 +3497,10 @@
       openQuickView,
       closeQuickView,
       shareProductLink,
+      toggleWishlist,
+      toggleWishlistFilter,
+      showSaleDeals,
+      quickFilterKeyword,
       selectCardSize,
       selectQuickViewSize,
       addToCart,
@@ -2331,6 +3509,8 @@
       openCheckoutModal,
       closeCheckoutModal,
       updateCheckoutTotals,
+      applyCheckoutCoupon,
+      copyCouponCode,
       submitOrder,
       handleAdminLogin,
       instantDemoLogin,
@@ -2339,6 +3519,14 @@
       handleAddProduct,
       updateProductField,
       deleteProduct,
+      handleSaveCoupon,
+      editCoupon,
+      resetCouponForm,
+      toggleCouponActive,
+      deleteCoupon,
+      handleAddCategory,
+      renameCategory,
+      deleteCategory,
       updateOrderStatus,
       saveDeliverySettings,
       resetDemoData,
@@ -2380,9 +3568,11 @@
       }
     });
 
-    renderCategoryTabs();
+    syncCategoryUI();
+    renderStorefrontCouponBanner();
     renderStoreProducts();
     updateCartBadge();
+    updateWishlistBadge();
     applyDeliveryLabelsAndTotals();
     nmUpdateCustomerPreview();
     checkSecretHashRoute();
