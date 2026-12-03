@@ -171,6 +171,39 @@
       background-color: var(--nm-gold) !important;
       color: #0B0B0E !important;
     }
+
+    /* === PRINT STYLES FOR 1-CLICK ADMIN INVOICE === */
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #nmInvoiceModal,
+      #nmInvoicePrintArea,
+      #nmInvoicePrintArea * {
+        visibility: visible !important;
+      }
+      #nmInvoiceModal {
+        position: static !important;
+        background: transparent !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      #nmInvoicePrintArea {
+        display: block !important;
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 24px !important;
+        background: #ffffff !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      .nm-no-print {
+        display: none !important;
+      }
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-indigo-600 selection:text-white min-h-screen flex flex-col">
@@ -665,7 +698,7 @@
               <span id="cloudStatusBadge" class="text-xs font-bold uppercase tracking-wider text-emerald-700">Local Preview Mode</span>
             </div>
             <h1 class="font-display text-2xl font-extrabold text-slate-900 mt-1">NextMart Owner Dashboard</h1>
-            <p class="text-xs text-slate-500 mt-0.5">Manage products, categories, coupons with max ৳ cap, delivery fees, and COD orders.</p>
+            <p class="text-xs text-slate-500 mt-0.5">Manage products, categories, coupons with max ৳ cap, delivery fees, invoices, and COD orders.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button onclick="switchView('store')" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition cursor-pointer">
@@ -964,7 +997,7 @@
         <div id="adminOrdersSection" class="hidden bg-white rounded-3xl border border-slate-200 overflow-hidden">
           <div class="p-6 border-b border-slate-100">
             <h3 class="font-display text-lg font-bold text-slate-900">Customer Orders (Cash on Delivery)</h3>
-            <p class="text-xs text-slate-500">Customer COD orders appear here, deduct stock automatically, and show applied coupon discounts.</p>
+            <p class="text-xs text-slate-500">Customer COD orders appear here, deduct stock automatically, show applied coupon discounts, and print in 1 click.</p>
           </div>
           <div id="adminOrdersList" class="divide-y divide-slate-100">
             <!-- Populated by JS -->
@@ -1186,8 +1219,38 @@
     </div>
   </div>
 
+  <!-- PRINTABLE 1-CLICK ADMIN INVOICE MODAL -->
+  <div id="nmInvoiceModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto space-y-5">
+      <div class="flex items-center justify-between gap-3 border-b border-slate-100 pb-4 nm-no-print">
+        <h3 class="font-display text-lg font-extrabold text-slate-900">Order Invoice</h3>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="window.print()"
+            class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold transition cursor-pointer inline-flex items-center gap-1.5"
+          >
+            <i class="fa-solid fa-print"></i>
+            <span>Print Now</span>
+          </button>
+          <button
+            type="button"
+            onclick="closeInvoiceModal()"
+            class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="nmInvoicePrintArea" class="bg-white text-slate-900 space-y-6 text-xs sm:text-sm">
+        <!-- Populated dynamically by printOrderInvoice(orderId) -->
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST NOTIFICATION CONTAINER -->
-  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none nm-no-print"></div>
 
   <!-- SINGLE PAGE FOOTER -->
   <footer class="bg-white border-t border-slate-200 text-slate-600 text-sm mt-auto">
@@ -1234,6 +1297,13 @@
       appId: "1:360372054760:web:54b29b2cba5c440268375d",
       measurementId: "G-P4TT0QXK8K"
     };
+
+    // === INVOICE BRANDING & SUPPORT CONFIGURATION ===
+    // Paste your custom logo URL (or compressed data:image/png;base64,... string) below.
+    // If left empty, the invoice automatically displays the NextMart champagne-gold bag emblem beside the NextMart title.
+    const INVOICE_LOGO_URL = "";
+    const INVOICE_SUPPORT_PHONE = "+880 1750-318350";
+    const INVOICE_THANK_YOU_NOTE = "Thank you for your order with NextMart! Hope you love your purchase.";
 
     const NM_ADDR_KEY = "nextmart_saved_address_v1";
     const NM_LAST_ORDER_KEY = "nextmart_last_order_id";
@@ -2929,8 +2999,8 @@
     }
 
     async function sendAdminTelegramOrderAlert(order) {
-      const botToken = "9140437436:AAGP9Lsrk3jOv3aEkSQv9UJk4wLFiGDwmxA";
-      const chatId = "8823016959";
+      const botToken = "9189492882:AAGwBacR0qWmabdOYsSIb9EIWPLZtXGIZy0";
+      const chatId = "-1005817316079";
 
       const itemsSummary = (order.items || [])
         .map(i => `  - ${i.qty}x ${i.name}${i.size ? ` (Size: ${i.size})` : ''} — ৳${(i.unitPrice || 0) * i.qty}`)
@@ -3409,6 +3479,155 @@
       showToast(`Order ${orderId} marked as ${newStatus}`);
     }
 
+    function printOrderInvoice(orderId) {
+      const order = orders.find(o => o.id === orderId);
+      const container = document.getElementById('nmInvoicePrintArea');
+      const modal = document.getElementById('nmInvoiceModal');
+      if (!order || !container || !modal) return;
+
+      const items = order.items || [];
+      const itemsSubtotal = items.reduce((sum, i) => sum + Number(i.unitPrice || i.price || 0) * Number(i.qty || 1), 0);
+      const discountAmt = Number(order.couponDiscount || 0);
+      const grandTotal = Number(order.total ?? Math.max(0, itemsSubtotal - discountAmt));
+      const deliveryAmt = Math.max(0, grandTotal - Math.max(0, itemsSubtotal - discountAmt));
+
+      const rowsHtml = items.map((item, idx) => {
+        const unit = Number(item.unitPrice || item.price || 0);
+        const qty = Number(item.qty || 1);
+        return `
+          <tr class="border-b border-slate-100">
+            <td class="py-2.5 pr-2 text-slate-500">${idx + 1}</td>
+            <td class="py-2.5 px-2 font-semibold text-slate-900">
+              ${item.name}${item.size ? ` <span class="text-xs font-bold text-indigo-700">(Size: ${item.size})</span>` : ''}
+            </td>
+            <td class="py-2.5 px-2 text-center font-semibold">${qty}</td>
+            <td class="py-2.5 px-2 text-right">${formatBDT(unit)}</td>
+            <td class="py-2.5 pl-2 text-right font-bold text-slate-900">${formatBDT(unit * qty)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const invoiceBrandLogoHtml = INVOICE_LOGO_URL
+        ? `<img
+            src="${INVOICE_LOGO_URL}"
+            alt="NextMart Logo"
+            class="h-12 w-12 rounded-xl object-contain border border-slate-200 bg-white p-1 shrink-0"
+          />`
+        : `<svg class="w-11 h-11 shrink-0" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17 17V13C17 9.13401 20.134 6 24 6C27.866 6 31 9.13401 31 13V17" stroke="#C59B43" stroke-width="3.2" stroke-linecap="round"/>
+            <rect x="9" y="15" width="30" height="27" rx="6" fill="#C59B43"/>
+            <path d="M18 33V22L24 30L30 22V33" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>`;
+
+      container.innerHTML = `
+        <!-- TOP HEADER: LOGO + NEXTMART TEXT + SUPPORT PHONE -->
+        <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-4">
+          <div class="flex items-center gap-3.5">
+            ${invoiceBrandLogoHtml}
+            <div>
+              <div class="font-display text-2xl font-extrabold tracking-tight text-slate-900 leading-none">
+                Next<span class="text-amber-600">Mart</span>
+              </div>
+              <p class="text-xs text-slate-700 font-semibold mt-1">
+                Support / WhatsApp: ${INVOICE_SUPPORT_PHONE}
+              </p>
+              <p class="text-[11px] text-slate-500">Cash on Delivery • Official Order Invoice</p>
+            </div>
+          </div>
+
+          <div class="text-left sm:text-right">
+            <p class="font-display text-base font-extrabold text-slate-900">${order.id}</p>
+            <p class="text-xs text-slate-500">${order.createdAt || ''}</p>
+            <p class="text-xs font-bold text-slate-700 mt-0.5">Status: ${order.status || 'Pending'}</p>
+          </div>
+        </div>
+
+        <!-- CUSTOMER & DELIVERY INFO -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200/80 text-xs">
+          <div class="space-y-1">
+            <p class="font-bold uppercase tracking-wider text-[10px] text-slate-400">Billed &amp; Shipped To</p>
+            <p class="font-bold text-slate-900 text-sm">${order.customerName || ''}</p>
+            <p class="text-slate-700 font-semibold">${order.phone || ''}</p>
+            <p class="text-slate-600 whitespace-pre-line">${order.address || ''}</p>
+          </div>
+          <div class="space-y-1 sm:text-right">
+            <p class="font-bold uppercase tracking-wider text-[10px] text-slate-400">Delivery Details</p>
+            <p class="font-semibold text-slate-800">Zone: ${order.zone || 'N/A'}</p>
+            <p class="text-slate-600">Payment: Cash on Delivery (COD)</p>
+          </div>
+        </div>
+
+        <!-- ITEMIZED TABLE -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                <th class="py-2 pr-2">#</th>
+                <th class="py-2 px-2">Item</th>
+                <th class="py-2 px-2 text-center">Qty</th>
+                <th class="py-2 px-2 text-right">Unit Price</th>
+                <th class="py-2 pl-2 text-right">Total</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+
+        <!-- TOTALS SUMMARY -->
+        <div class="flex justify-end">
+          <div class="w-full sm:w-72 space-y-2 text-xs sm:text-sm bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
+            <div class="flex justify-between text-slate-600">
+              <span>Items Subtotal</span>
+              <span class="font-semibold">${formatBDT(itemsSubtotal)}</span>
+            </div>
+            ${discountAmt > 0 ? `
+              <div class="flex justify-between text-emerald-700 font-semibold">
+                <span>Coupon (${order.couponCode || 'DISCOUNT'})</span>
+                <span>-${formatBDT(discountAmt)}</span>
+              </div>
+            ` : ''}
+            <div class="flex justify-between text-slate-600">
+              <span>Delivery Charge</span>
+              <span class="font-semibold">${deliveryAmt === 0 ? 'FREE' : formatBDT(deliveryAmt)}</span>
+            </div>
+            <div class="h-px bg-slate-200 my-1"></div>
+            <div class="flex justify-between text-base font-extrabold text-slate-900">
+              <span>Total Payable</span>
+              <span>${formatBDT(grandTotal)}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTTOM THANK-YOU WISH FOOTER -->
+        <div class="border-t border-dashed border-slate-300 pt-4 text-center space-y-1">
+          <p class="font-display font-bold text-xs sm:text-sm text-slate-900">
+            ${INVOICE_THANK_YOU_NOTE}
+          </p>
+          <p class="text-[11px] text-slate-500">
+            Support / WhatsApp: ${INVOICE_SUPPORT_PHONE}
+          </p>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      const logoImg = container.querySelector('img');
+      if (logoImg && !logoImg.complete) {
+        logoImg.onload = () => window.print();
+        logoImg.onerror = () => window.print();
+      } else {
+        window.print();
+      }
+    }
+
+    function closeInvoiceModal() {
+      const modal = document.getElementById('nmInvoiceModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
     function renderAdminOrders() {
       const container = document.getElementById('adminOrdersList');
       if (orders.length === 0) {
@@ -3451,11 +3670,20 @@
               </div>
             </div>
 
-            <div class="flex items-center justify-between md:justify-end gap-4 pt-3 md:pt-0 border-t md:border-t-0 border-slate-100">
-              <div class="text-left md:text-right">
+            <div class="flex flex-wrap items-center justify-between md:justify-end gap-3 pt-3 md:pt-0 border-t md:border-t-0 border-slate-100">
+              <div class="text-left md:text-right mr-1">
                 <span class="block text-[11px] text-slate-400">COD Total</span>
                 <span class="font-display text-lg font-extrabold text-slate-900">${formatBDT(order.total)}</span>
               </div>
+              <button
+                type="button"
+                onclick="printOrderInvoice('${order.id}')"
+                class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold transition cursor-pointer inline-flex items-center gap-1.5"
+                title="Print Order Invoice"
+              >
+                <i class="fa-solid fa-file-invoice"></i>
+                <span>Invoice</span>
+              </button>
               <select
                 onchange="updateOrderStatus('${order.id}', this.value)"
                 class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold bg-white outline-none focus:border-indigo-500"
@@ -3528,6 +3756,8 @@
       renameCategory,
       deleteCategory,
       updateOrderStatus,
+      printOrderInvoice,
+      closeInvoiceModal,
       saveDeliverySettings,
       resetDemoData,
       handleFooterSecretTap,
