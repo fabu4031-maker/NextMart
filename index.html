@@ -204,23 +204,97 @@
         display: none !important;
       }
     }
+
+    /* === SMOOTH RIGHT-TO-LEFT HERO BANNER TRANSITION === */
+    @keyframes nmSlideOutLeft {
+      0% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      100% {
+        opacity: 0.15;
+        transform: translateX(-28px);
+      }
+    }
+
+    @keyframes nmSlideInFromRight {
+      0% {
+        opacity: 0.15;
+        transform: translateX(36px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .nm-hero-slide-leave {
+      animation: nmSlideOutLeft 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      will-change: transform, opacity;
+    }
+
+    .nm-hero-slide-enter {
+      animation: nmSlideInFromRight 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: transform, opacity;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nm-hero-slide-leave,
+      .nm-hero-slide-enter {
+        animation: none !important;
+      }
+    }
+
+    /* Smooth horizontal marquee for top announcement text on narrow screens */
+    @keyframes nmTickerScroll {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .nm-ticker-track {
+      display: inline-flex;
+      width: max-content;
+      animation: nmTickerScroll 16s linear infinite;
+      will-change: transform;
+    }
+
+    .nm-ticker-wrap:hover .nm-ticker-track {
+      animation-play-state: paused;
+    }
+
+    @media (min-width: 768px) {
+      .nm-ticker-track {
+        animation: none;
+        width: auto;
+      }
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-indigo-600 selection:text-white min-h-screen flex flex-col">
 
   <!-- TOP ANNOUNCEMENT BAR -->
   <div class="bg-[#0B0B0E] text-white text-[11px] sm:text-xs py-2 px-4 border-b border-white/10">
-    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2 truncate">
-        <i class="fa-solid fa-truck-fast text-[#E7C266]"></i>
-        <span class="font-medium truncate">Cash on Delivery Nationwide • Fast Dispatch Across Bangladesh</span>
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+      <div class="nm-ticker-wrap flex items-center gap-2 min-w-0 flex-1 overflow-hidden">
+        <i class="fa-solid fa-truck-fast text-[#E7C266] shrink-0"></i>
+        <div class="nm-ticker-track items-center gap-8 whitespace-nowrap">
+          <span class="font-medium inline-flex items-center gap-2">
+            <span>Cash on Delivery Nationwide • Fast Dispatch Across Bangladesh</span>
+            <span class="text-[#E7C266]/70">•</span>
+            <span id="announcementDeliveryText">Dhaka: ৳60 | Outside Dhaka: ৳120</span>
+          </span>
+          <span aria-hidden="true" class="md:hidden font-medium inline-flex items-center gap-2">
+            <span>Cash on Delivery Nationwide • Fast Dispatch Across Bangladesh</span>
+            <span class="text-[#E7C266]/70">•</span>
+            <span id="announcementDeliveryTextDup">Dhaka: ৳60 | Outside Dhaka: ৳120</span>
+          </span>
+        </div>
       </div>
       <div class="flex items-center gap-3 sm:gap-4 shrink-0">
-        <span class="hidden md:inline-flex items-center gap-1.5 text-slate-200">
-          <i class="fa-solid fa-location-dot text-[#E7C266]"></i>
-          <span id="announcementDeliveryText">Dhaka: ৳60 | Outside Dhaka: ৳120</span>
-        </span>
-        <span class="hidden md:inline text-white/25">|</span>
         <button
           type="button"
           onclick="nmOpenTrackModal()"
@@ -239,26 +313,71 @@
       <!-- Primary Header Row -->
       <div class="flex items-center justify-between h-16 sm:h-20 gap-3 sm:gap-6">
 
-        <!-- Champagne Gold Shopping Bag Logo + NextMart Wordmark -->
-        <a href="#" onclick="switchView('store'); resetFilters(); return false;" class="flex items-center gap-2.5 shrink-0 group">
-          <svg class="w-9 h-9 sm:w-10 sm:h-10 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M17 17V13C17 9.13401 20.134 6 24 6C27.866 6 31 9.13401 31 13V17" stroke="#C59B43" stroke-width="3.2" stroke-linecap="round"/>
-            <rect x="9" y="15" width="30" height="27" rx="6" fill="url(#nextmart_header_grad)"/>
-            <path d="M18 33V22L24 30L30 22V33" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <defs>
-              <linearGradient id="nextmart_header_grad" x1="9" y1="15" x2="39" y2="42" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#E7C266"/>
-                <stop offset="1" stop-color="#B88A34"/>
-              </linearGradient>
-            </defs>
-          </svg>
-          <div class="leading-none">
-            <span class="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-[#0B0B0E]">Next<span class="text-[#C59B43]">Mart</span></span>
+        <!-- NextMart Shopping Bag + N Emblem + Speed Cart Logo -->
+        <a href="#" onclick="switchView('store'); resetFilters(); return false;" class="flex items-center gap-2 sm:gap-2.5 shrink-0 group">
+          <div class="relative flex items-center transition-transform duration-200 group-hover:scale-[1.03]">
+            <!-- Golden Shopping Bag with Bold 'N' & Swoop Arc -->
+            <svg class="w-10 h-10 sm:w-11 sm:h-11 shrink-0" viewBox="0 0 64 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Back bag layer -->
+              <path d="M23 14C23 9.58172 26.5817 6 31 6H36C40.4183 6 44 9.58172 44 14V18H23V14Z" stroke="#EAB308" stroke-width="3.2"/>
+              <path d="M18 17C18 15.3431 19.3431 14 21 14H46C47.6569 14 49 15.3431 49 17L51 44H16L18 17Z" fill="#B45309" opacity="0.65"/>
+              <!-- Front bag handle -->
+              <path d="M20 15C20 10.0294 24.0294 6 29 6C33.9706 6 38 10.0294 38 15V19H20V15Z" stroke="#FACC15" stroke-width="3.4" stroke-linecap="round"/>
+              <!-- Front golden shopping bag body -->
+              <path d="M12 19C12 17.3431 13.3431 16 15 16H43C44.6569 16 46 17.3431 46 19L48.5 47.5C48.6458 49.1566 47.3389 50.58 45.675 50.58H12.325C10.6611 50.58 9.35423 49.1566 9.5 47.5L12 19Z" fill="url(#nm_bag_gold_grad)"/>
+              <!-- Handle eyelets -->
+              <circle cx="20" cy="20.5" r="1.6" fill="#0B0B0E"/>
+              <circle cx="38" cy="20.5" r="1.6" fill="#0B0B0E"/>
+              <!-- Bold Dark 'N' inside the Bag -->
+              <path d="M19.5 43V25.5L36.5 43V25.5" stroke="#0B0B0E" stroke-width="5.6" stroke-linecap="square" stroke-linejoin="miter"/>
+              <!-- Golden Swoosh Arc across bottom-left of bag -->
+              <path d="M4.5 44.5C11.5 52.5 29.5 54.5 51.5 41.5C33.5 49.5 16.5 48.5 9.5 41.5L4.5 44.5Z" fill="url(#nm_swoosh_grad)"/>
+              <defs>
+                <linearGradient id="nm_bag_gold_grad" x1="12" y1="16" x2="46" y2="50.58" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FDE047"/>
+                  <stop offset="0.55" stop-color="#EAB308"/>
+                  <stop offset="1" stop-color="#CA8A04"/>
+                </linearGradient>
+                <linearGradient id="nm_swoosh_grad" x1="4.5" y1="41.5" x2="51.5" y2="52" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FACC15"/>
+                  <stop offset="1" stop-color="#D97706"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <!-- NextMart Wordmark with Overhead Gold Arc & Speed Cart -->
+          <div class="relative leading-none pt-1 pr-1.5 overflow-visible">
+            <svg class="hidden sm:block w-36 h-4 -mb-1.5 ml-1 pointer-events-none" viewBox="0 0 180 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 18C52 3 128 3 158 17" stroke="url(#nm_arch_grad)" stroke-width="2.6" stroke-linecap="round"/>
+              <!-- Speed lines -->
+              <line x1="138" y1="7" x2="152" y2="7" stroke="#FACC15" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="141" y1="10.5" x2="153" y2="10.5" stroke="#EAB308" stroke-width="1.6" stroke-linecap="round"/>
+              <!-- Mini cart icon -->
+              <path d="M155 4.5H158L160.2 12.2H167.5L169.5 6.8H159.2" stroke="#0B0B0E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="161.2" cy="14.8" r="1.3" fill="#0B0B0E"/>
+              <circle cx="166.8" cy="14.8" r="1.3" fill="#0B0B0E"/>
+              <defs>
+                <linearGradient id="nm_arch_grad" x1="10" y1="18" x2="158" y2="17" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#EAB308"/>
+                  <stop offset="0.6" stop-color="#FACC15"/>
+                  <stop offset="1" stop-color="#B45309"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <span class="block font-display italic text-xl sm:text-2xl font-extrabold tracking-normal pr-1.5 leading-none text-[#0B0B0E]">Next<span class="bg-gradient-to-b from-[#FDE047] via-[#EAB308] to-[#CA8A04] bg-clip-text text-transparent pr-0.5">Mart</span></span>
+            <span class="inline-flex items-center gap-1 text-[8.5px] sm:text-[9px] font-semibold italic tracking-wide leading-none -mt-0.5 whitespace-nowrap">
+              <span class="hidden sm:inline-block w-2.5 h-[1.5px] bg-[#EAB308] rounded-full"></span>
+              <span class="text-[#0B0B0E]">Shop Smart</span>
+              <span class="text-[#CA8A04] not-italic text-[8px]">&bull;</span>
+              <span class="text-[#CA8A04]">Live Better</span>
+              <span class="hidden sm:inline-block w-2.5 h-[1.5px] bg-[#EAB308] rounded-full"></span>
+            </span>
           </div>
         </a>
 
-        <!-- Desktop Pill Search Bar with Black Right Icon Button -->
-        <div class="hidden md:flex flex-1 max-w-xl mx-2">
+        <!-- Desktop Pill Search Bar (Always hidden in top bar; search lives cleanly in dedicated search bar below) -->
+        <div id="desktopSearchBarWrap" class="hidden">
           <div class="relative flex items-center w-full rounded-full bg-[#F5F4F0] border border-[#E6DFD1] focus-within:border-[#C59B43] focus-within:bg-white transition overflow-hidden">
             <input
               type="text"
@@ -321,7 +440,7 @@
       </div>
 
       <!-- Mobile Search Bar -->
-      <div class="pb-3 md:hidden">
+      <div id="mobileSearchBarWrap" class="pb-3 md:hidden">
         <div class="relative flex items-center w-full rounded-full bg-[#F5F4F0] border border-[#E6DFD1] focus-within:border-[#C59B43] focus-within:bg-white overflow-hidden">
           <input
             type="text"
@@ -341,7 +460,7 @@
       </div>
 
       <!-- Secondary Dynamic Category Navigation Bar -->
-      <nav class="flex items-center gap-3 sm:gap-5 py-2.5 border-t border-[#F1ECE1] overflow-x-auto no-scrollbar text-xs sm:text-[13px] font-semibold">
+      <nav id="secondaryCategoryNav" class="flex items-center gap-3 sm:gap-5 py-2.5 border-t border-[#F1ECE1] overflow-x-auto no-scrollbar text-xs sm:text-[13px] font-semibold">
         <button
           type="button"
           onclick="switchView('store'); resetFilters();"
@@ -377,8 +496,21 @@
     <!-- =================================================================== -->
     <div id="storefrontView" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-7">
 
-      <!-- CINEMATIC BLACK & CHAMPAGNE GOLD HERO BANNER -->
-      <section class="relative overflow-hidden rounded-3xl bg-[#0B0B0E] text-white min-h-[300px] sm:min-h-[370px] flex items-center shadow-xl border border-[#2A2317]">
+      <!-- CINEMATIC BLACK & CHAMPAGNE GOLD HERO SLIDESHOW BANNER -->
+      <section
+        id="heroBannerSection"
+        onmouseenter="pauseHeroSlideshow()"
+        onmouseleave="resumeHeroSlideshow()"
+        class="relative overflow-hidden rounded-3xl bg-[#0B0B0E] text-white h-[430px] sm:h-[400px] lg:h-[385px] flex items-center shadow-xl border border-[#2A2317]"
+      >
+        <!-- Optional Full-Banner Background Image Overlay -->
+        <img
+          id="heroBgImage"
+          src=""
+          alt=""
+          class="hidden pointer-events-none absolute inset-0 w-full h-full object-cover opacity-30"
+        />
+
         <div class="pointer-events-none absolute inset-0">
           <div class="absolute inset-0 bg-[radial-gradient(circle_at_68%_45%,rgba(231,194,102,0.28),transparent_55%)]"></div>
           <div class="absolute -top-20 right-1/4 w-[2px] h-[520px] bg-gradient-to-b from-transparent via-[#E7C266]/55 to-transparent rotate-[24deg]"></div>
@@ -386,24 +518,43 @@
           <div class="absolute inset-0 bg-gradient-to-r from-[#0B0B0E] via-[#0B0B0E]/90 to-[#0B0B0E]/35"></div>
         </div>
 
-        <div class="relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 items-center gap-6 px-6 py-8 sm:px-12 sm:py-11">
-          <div class="lg:col-span-7 space-y-3 sm:space-y-4">
-            <p class="text-[11px] sm:text-xs font-bold tracking-[0.26em] text-[#E7C266] uppercase">
+        <!-- Prev / Next Slide Arrows -->
+        <button
+          type="button"
+          onclick="prevHeroSlide()"
+          aria-label="Previous Banner Slide"
+          class="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-black/50 hover:bg-[#E7C266] text-white hover:text-[#0B0B0E] border border-white/15 items-center justify-center transition cursor-pointer"
+        >
+          <i class="fa-solid fa-chevron-left text-xs"></i>
+        </button>
+        <button
+          type="button"
+          onclick="nextHeroSlide()"
+          aria-label="Next Banner Slide"
+          class="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-black/50 hover:bg-[#E7C266] text-white hover:text-[#0B0B0E] border border-white/15 items-center justify-center transition cursor-pointer"
+        >
+          <i class="fa-solid fa-chevron-right text-xs"></i>
+        </button>
+
+        <div id="heroSlideStage" class="relative z-10 w-full h-full grid grid-cols-1 lg:grid-cols-12 items-center gap-4 sm:gap-6 px-6 py-6 sm:px-12 sm:py-9">
+          <div class="lg:col-span-7 space-y-2.5 sm:space-y-4">
+            <p id="heroKicker" class="text-[11px] sm:text-xs font-bold tracking-[0.26em] text-[#E7C266] uppercase">
               NEXTMART COLLECTION
             </p>
-            <h1 class="font-display text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.03] uppercase">
-              <span class="block text-white">STYLE MEETS</span>
-              <span class="block bg-gradient-to-r from-[#F3D991] via-[#E2B857] to-[#C59638] bg-clip-text text-transparent">TECHNOLOGY</span>
+            <h1 class="font-display text-2xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight leading-[1.03] uppercase">
+              <span id="heroTitleLine1" class="block text-white truncate">STYLE MEETS</span>
+              <span id="heroTitleLine2" class="block bg-gradient-to-r from-[#F3D991] via-[#E2B857] to-[#C59638] bg-clip-text text-transparent truncate">TECHNOLOGY</span>
             </h1>
-            <p class="text-xs sm:text-base text-slate-200 max-w-md font-medium">
+            <p id="heroSubtitle" class="text-xs sm:text-base text-slate-200 max-w-md font-medium line-clamp-2">
               Upgrade your lifestyle with the latest fashion &amp; gadgets.
             </p>
-            <div class="pt-2">
+            <div class="pt-1 sm:pt-2">
               <a
+                id="heroCtaBtn"
                 href="#catalogSection"
-                class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gradient-to-r from-[#E9C66B] to-[#CFA042] hover:from-[#F2D483] hover:to-[#DCAD4D] text-black text-xs sm:text-sm font-extrabold transition shadow-none"
+                class="inline-flex items-center gap-2.5 px-6 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-[#E9C66B] to-[#CFA042] hover:from-[#F2D483] hover:to-[#DCAD4D] text-black text-xs sm:text-sm font-extrabold transition shadow-none"
               >
-                <span class="text-black">Shop Now</span>
+                <span id="heroCtaText" class="text-black">Shop Now</span>
                 <i class="fa-solid fa-arrow-right text-xs text-black"></i>
               </a>
             </div>
@@ -411,51 +562,53 @@
 
           <div class="lg:col-span-5 flex items-center justify-center lg:justify-end">
             <div class="relative flex items-end gap-3 sm:gap-4">
-              <div class="relative w-36 h-44 sm:w-44 sm:h-56 rounded-2xl overflow-hidden border border-[#E7C266]/35 shadow-2xl bg-[#16161C]">
+              <div class="relative w-32 h-36 sm:w-44 sm:h-56 rounded-2xl overflow-hidden border border-[#E7C266]/35 shadow-2xl bg-[#16161C]">
                 <img
+                  id="heroCard1Img"
                   src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80"
-                  alt="Clothing & Fashion"
+                  alt="Clothing"
                   class="w-full h-full object-cover"
                 />
                 <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
-                <span class="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded bg-black/65 text-[10px] font-bold uppercase tracking-wider text-[#F3D991]">Clothing</span>
+                <span id="heroCard1Label" class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/65 text-[10px] font-bold uppercase tracking-wider text-[#F3D991]">Clothing</span>
               </div>
-              <div class="space-y-3">
-                <div class="relative w-28 h-24 sm:w-36 sm:h-28 rounded-2xl overflow-hidden border border-white/15 shadow-xl bg-[#16161C]">
+              <div class="space-y-2.5 sm:space-y-3">
+                <div class="relative w-24 h-20 sm:w-36 sm:h-28 rounded-2xl overflow-hidden border border-white/15 shadow-xl bg-[#16161C]">
                   <img
+                    id="heroCard2Img"
                     src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=500&q=80"
                     alt="Gadgets"
                     class="w-full h-full object-cover"
                   />
                   <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
-                  <span class="absolute bottom-1.5 left-2 px-1.5 py-0.5 rounded bg-black/65 text-[9px] font-bold uppercase tracking-wider text-[#F3D991]">Gadgets</span>
+                  <span id="heroCard2Label" class="absolute bottom-1.5 left-2 px-1.5 py-0.5 rounded bg-black/65 text-[9px] font-bold uppercase tracking-wider text-[#F3D991]">Gadgets</span>
                 </div>
-                <div class="relative w-28 h-20 sm:w-36 sm:h-24 rounded-2xl overflow-hidden border border-[#E7C266]/30 shadow-xl bg-[#16161C]">
+                <div class="relative w-24 h-16 sm:w-36 sm:h-24 rounded-2xl overflow-hidden border border-[#E7C266]/30 shadow-xl bg-[#16161C]">
                   <img
+                    id="heroCard3Img"
                     src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80"
                     alt="Sneakers"
                     class="w-full h-full object-cover"
                   />
                   <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
-                  <span class="absolute bottom-1.5 left-2 px-1.5 py-0.5 rounded bg-black/65 text-[9px] font-bold uppercase tracking-wider text-[#F3D991]">Sneakers</span>
+                  <span id="heroCard3Label" class="absolute bottom-1.5 left-2 px-1.5 py-0.5 rounded bg-black/65 text-[9px] font-bold uppercase tracking-wider text-[#F3D991]">Sneakers</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="absolute bottom-3.5 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10">
-          <span class="w-2.5 h-2.5 rounded-full bg-[#E7C266]"></span>
-          <span class="w-2 h-2 rounded-full bg-white/35"></span>
-          <span class="w-2 h-2 rounded-full bg-white/35"></span>
-          <span class="w-2 h-2 rounded-full bg-white/35"></span>
+        <!-- Dynamic Slide Indicator Dots -->
+        <div id="heroSlideDots" class="absolute bottom-3.5 left-1/2 -translate-x-1/2 flex items-center gap-2 z-20">
+          <!-- Populated dynamically by JS -->
         </div>
       </section>
 
       <!-- VISUAL CATEGORY STRIP -->
-      <section aria-label="Shop by Category" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-3.5">
+      <section id="visualCategoryStrip" aria-label="Shop by Category" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-3.5">
         <button
           type="button"
+          data-visual-card="Fashion"
           onclick="selectCategory('Fashion')"
           class="group bg-white hover:bg-[#FBF8F1] rounded-2xl border border-[#EAE4D7] hover:border-[#C59B43] p-3 flex items-center gap-3 text-left shadow-xs hover:shadow-md transition cursor-pointer"
         >
@@ -468,6 +621,7 @@
 
         <button
           type="button"
+          data-visual-card="Sneakers"
           onclick="quickFilterKeyword('sneaker', 'Fashion')"
           class="group bg-white hover:bg-[#FBF8F1] rounded-2xl border border-[#EAE4D7] hover:border-[#C59B43] p-3 flex items-center gap-3 text-left shadow-xs hover:shadow-md transition cursor-pointer"
         >
@@ -480,6 +634,7 @@
 
         <button
           type="button"
+          data-visual-card="Gadgets"
           onclick="selectCategory('Gadgets')"
           class="group bg-white hover:bg-[#FBF8F1] rounded-2xl border border-[#EAE4D7] hover:border-[#C59B43] p-3 flex items-center gap-3 text-left shadow-xs hover:shadow-md transition cursor-pointer"
         >
@@ -492,6 +647,7 @@
 
         <button
           type="button"
+          data-visual-card="Headphones"
           onclick="quickFilterKeyword('earbuds', 'Gadgets')"
           class="group bg-white hover:bg-[#FBF8F1] rounded-2xl border border-[#EAE4D7] hover:border-[#C59B43] p-3 flex items-center gap-3 text-left shadow-xs hover:shadow-md transition cursor-pointer"
         >
@@ -504,6 +660,7 @@
 
         <button
           type="button"
+          data-visual-card="Smartwatch"
           onclick="quickFilterKeyword('smart', 'Gadgets')"
           class="group bg-white hover:bg-[#FBF8F1] rounded-2xl border border-[#EAE4D7] hover:border-[#C59B43] p-3 flex items-center gap-3 text-left shadow-xs hover:shadow-md transition cursor-pointer"
         >
@@ -516,6 +673,7 @@
 
         <button
           type="button"
+          data-visual-card="Accessories"
           onclick="quickFilterKeyword('watch', 'All')"
           class="group bg-white hover:bg-[#FBF8F1] rounded-2xl border border-[#EAE4D7] hover:border-[#C59B43] p-3 flex items-center gap-3 text-left shadow-xs hover:shadow-md transition cursor-pointer"
         >
@@ -698,7 +856,7 @@
               <span id="cloudStatusBadge" class="text-xs font-bold uppercase tracking-wider text-emerald-700">Local Preview Mode</span>
             </div>
             <h1 class="font-display text-2xl font-extrabold text-slate-900 mt-1">NextMart Owner Dashboard</h1>
-            <p class="text-xs text-slate-500 mt-0.5">Manage products, categories, coupons with max ৳ cap, delivery fees, invoices, and COD orders.</p>
+            <p class="text-xs text-slate-500 mt-0.5">Manage products, hero slideshow banners, categories, coupons with max ৳ cap, delivery fees, invoices, and COD orders.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button onclick="switchView('store')" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition cursor-pointer">
@@ -737,6 +895,9 @@
         <div class="flex items-center gap-2 border-b border-slate-200 pb-3 overflow-x-auto">
           <button id="adminTabProductsBtn" onclick="switchAdminTab('products')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white cursor-pointer shrink-0">
             <i class="fa-solid fa-boxes-stacked mr-1.5"></i> Products &amp; Stock
+          </button>
+          <button id="adminTabBannersBtn" onclick="switchAdminTab('banners')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer shrink-0">
+            <i class="fa-solid fa-images mr-1.5 text-amber-600"></i> Hero Slideshow
           </button>
           <button id="adminTabCouponsBtn" onclick="switchAdminTab('coupons')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer shrink-0">
             <i class="fa-solid fa-ticket mr-1.5 text-amber-600"></i> Coupons &amp; Categories
@@ -902,7 +1063,153 @@
           </div>
         </div>
 
-        <!-- Admin Tab 2: Coupons & Product Categories Management -->
+        <!-- Admin Tab 2: Editable Hero Slideshow Manager -->
+        <div id="adminBannersSection" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left: Slide Editor & Auto-Play Speed -->
+          <div class="lg:col-span-6 bg-white p-6 rounded-3xl border border-slate-200 space-y-5 h-fit">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+              <div>
+                <h3 class="font-display text-lg font-bold text-slate-900">Hero Banner Slideshow</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Edit banner text, background photo, and the 3 showcase images.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <label for="slideshowIntervalSelect" class="text-xs font-bold text-slate-700">Auto Change:</label>
+                <select
+                  id="slideshowIntervalSelect"
+                  onchange="updateSlideshowInterval(this.value)"
+                  class="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-900 outline-none focus:border-indigo-500"
+                >
+                  <option value="3000">Every 3 sec</option>
+                  <option value="4000" selected>Every 4 sec (Ideal)</option>
+                  <option value="5000">Every 5 sec</option>
+                  <option value="7000">Every 7 sec</option>
+                </select>
+              </div>
+            </div>
+
+            <form onsubmit="handleSaveHeroSlide(event)" class="space-y-4">
+              <input type="hidden" id="editingSlideId" value="" />
+              <div class="flex items-center justify-between">
+                <span id="slideFormTitle" class="text-xs font-extrabold uppercase tracking-wider text-slate-800">Add New Banner Slide</span>
+                <button
+                  type="button"
+                  id="cancelEditSlideBtn"
+                  onclick="resetSlideForm()"
+                  class="hidden text-xs font-semibold text-rose-600 hover:underline cursor-pointer"
+                >
+                  Cancel Edit
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Top Kicker Label</label>
+                  <input type="text" id="slideKickerInput" placeholder="NEXTMART COLLECTION" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:border-indigo-500 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Button Text</label>
+                  <input type="text" id="slideCtaTextInput" placeholder="Shop Now" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:border-indigo-500 outline-none" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Headline Line 1 *</label>
+                  <input type="text" id="slideTitle1Input" required placeholder="STYLE MEETS" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold focus:border-indigo-500 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Headline Line 2 (Gold) *</label>
+                  <input type="text" id="slideTitle2Input" required placeholder="TECHNOLOGY" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold focus:border-indigo-500 outline-none" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Subtitle Text</label>
+                  <input type="text" id="slideSubtitleInput" placeholder="Upgrade your lifestyle with the latest fashion & gadgets." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:border-indigo-500 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Button Link</label>
+                  <input type="text" id="slideCtaLinkInput" placeholder="#catalogSection" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:border-indigo-500 outline-none" />
+                </div>
+              </div>
+
+              <!-- Banner Background Image (Upload or URL) -->
+              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <label class="block text-xs font-semibold text-slate-700">Banner Background Image (Optional)</label>
+                  <label class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-indigo-500 text-[11px] font-bold text-slate-700 cursor-pointer">
+                    <i class="fa-solid fa-upload mr-1 text-indigo-600"></i> Upload Photo
+                    <input type="file" accept="image/*" onchange="handleSlideImageUpload(event, 'bg')" class="hidden" />
+                  </label>
+                </div>
+                <input type="text" id="slideBgImageInput" placeholder="https://... or uploaded image" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:border-indigo-500 outline-none" />
+              </div>
+
+              <!-- 3 Right-Side Showcase Cards -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-bold text-slate-700">Card 1</span>
+                    <label class="text-[10px] font-bold text-indigo-700 cursor-pointer hover:underline">
+                      Upload
+                      <input type="file" accept="image/*" onchange="handleSlideImageUpload(event, 'card1')" class="hidden" />
+                    </label>
+                  </div>
+                  <input type="text" id="slideCard1LabelInput" placeholder="Clothing" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold outline-none" />
+                  <input type="text" id="slideCard1ImgInput" placeholder="Image URL" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-[11px] outline-none" />
+                </div>
+
+                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-bold text-slate-700">Card 2</span>
+                    <label class="text-[10px] font-bold text-indigo-700 cursor-pointer hover:underline">
+                      Upload
+                      <input type="file" accept="image/*" onchange="handleSlideImageUpload(event, 'card2')" class="hidden" />
+                    </label>
+                  </div>
+                  <input type="text" id="slideCard2LabelInput" placeholder="Gadgets" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold outline-none" />
+                  <input type="text" id="slideCard2ImgInput" placeholder="Image URL" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-[11px] outline-none" />
+                </div>
+
+                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-bold text-slate-700">Card 3</span>
+                    <label class="text-[10px] font-bold text-indigo-700 cursor-pointer hover:underline">
+                      Upload
+                      <input type="file" accept="image/*" onchange="handleSlideImageUpload(event, 'card3')" class="hidden" />
+                    </label>
+                  </div>
+                  <input type="text" id="slideCard3LabelInput" placeholder="Sneakers" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold outline-none" />
+                  <input type="text" id="slideCard3ImgInput" placeholder="Image URL" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-[11px] outline-none" />
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between pt-1">
+                <label class="inline-flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" id="slideActiveInput" checked class="w-4 h-4 accent-emerald-600 rounded" />
+                  <span class="text-xs font-bold text-slate-700">Show in Storefront Slideshow</span>
+                </label>
+                <button type="submit" id="saveSlideSubmitBtn" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold transition cursor-pointer">
+                  <i class="fa-solid fa-plus mr-1"></i> Save Slide
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right: All Slides List -->
+          <div class="lg:col-span-6 bg-white p-6 rounded-3xl border border-slate-200 space-y-4 h-fit">
+            <div>
+              <h3 class="font-display text-lg font-bold text-slate-900">Active &amp; Saved Slides</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Slides rotate automatically at your chosen interval on the storefront hero.</p>
+            </div>
+            <div id="adminSlidesList" class="space-y-3">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Tab 3: Coupons & Product Categories Management -->
         <div id="adminCouponsSection" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
           <!-- Left: Coupon Creator & Editor -->
           <div class="lg:col-span-7 bg-white p-6 rounded-3xl border border-slate-200 space-y-5">
@@ -965,7 +1272,7 @@
             </div>
           </div>
 
-          <!-- Right: All Product Categories Manager -->
+          <!-- Right: All Product Categories & Visual Cards Manager -->
           <div class="lg:col-span-5 bg-white p-6 rounded-3xl border border-slate-200 space-y-5 h-fit">
             <div>
               <h3 class="font-display text-lg font-bold text-slate-900">Product Categories</h3>
@@ -989,6 +1296,17 @@
 
             <div id="adminCategoriesList" class="divide-y divide-slate-100 border border-slate-200/80 rounded-2xl overflow-hidden">
               <!-- Populated dynamically by JS -->
+            </div>
+
+            <!-- Individual Storefront Category Shortcut Cards Visibility -->
+            <div class="pt-3 border-t border-slate-100 space-y-2.5">
+              <div>
+                <h4 class="font-display text-sm font-bold text-slate-900">Storefront Shortcut Cards</h4>
+                <p class="text-[11px] text-slate-500">Choose individually which category cards show below the banner for customers.</p>
+              </div>
+              <div id="adminVisualCardsList" class="grid grid-cols-2 gap-2">
+                <!-- Populated dynamically by JS -->
+              </div>
             </div>
           </div>
         </div>
@@ -1015,12 +1333,12 @@
             <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
               <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white font-bold text-sm flex items-center justify-center mb-3">1</span>
               <h4 class="font-bold text-slate-900 text-sm">Collections Used</h4>
-              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Uses <code class="bg-white px-1 rounded border">products</code>, <code class="bg-white px-1 rounded border">orders</code>, <code class="bg-white px-1 rounded border">coupons</code>, <code class="bg-white px-1 rounded border">categories</code>, and <code class="bg-white px-1 rounded border">settings/delivery</code>.</p>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Uses <code class="bg-white px-1 rounded border">products</code>, <code class="bg-white px-1 rounded border">orders</code>, <code class="bg-white px-1 rounded border">coupons</code>, <code class="bg-white px-1 rounded border">categories</code>, <code class="bg-white px-1 rounded border">hero_slides</code>, and <code class="bg-white px-1 rounded border">settings/delivery</code>.</p>
             </div>
             <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
               <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white font-bold text-sm flex items-center justify-center mb-3">2</span>
               <h4 class="font-bold text-slate-900 text-sm">Lock Firestore Rules</h4>
-              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Allow public read on <code class="bg-white px-1 rounded border">products</code>, <code class="bg-white px-1 rounded border">coupons</code>, <code class="bg-white px-1 rounded border">categories</code>, and <code class="bg-white px-1 rounded border">orders</code>, while restricting admin writes to your Admin UID.</p>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Allow public read on <code class="bg-white px-1 rounded border">products</code>, <code class="bg-white px-1 rounded border">coupons</code>, <code class="bg-white px-1 rounded border">categories</code>, <code class="bg-white px-1 rounded border">hero_slides</code>, and <code class="bg-white px-1 rounded border">orders</code>, while restricting admin writes to your Admin UID.</p>
             </div>
             <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
               <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white font-bold text-sm flex items-center justify-center mb-3">3</span>
@@ -1035,12 +1353,12 @@
   </main>
 
   <!-- QUICK VIEW PRODUCT MODAL -->
-  <div id="quickViewModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 relative">
-      <button onclick="closeQuickView()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-slate-100 text-slate-700 flex items-center justify-center shadow-sm cursor-pointer">
+  <div id="quickViewModal" onclick="if (event.target === this) closeQuickView()" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 relative my-auto">
+      <button type="button" onclick="closeQuickView()" aria-label="Close Quick View" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/95 hover:bg-slate-100 text-slate-700 flex items-center justify-center shadow-sm cursor-pointer">
         <i class="fa-solid fa-xmark"></i>
       </button>
-      <div id="quickViewContent" class="grid grid-cols-1 md:grid-cols-2">
+      <div id="quickViewContent" class="grid grid-cols-1 md:grid-cols-2 max-h-[88vh] overflow-y-auto">
         <!-- Populated dynamically -->
       </div>
     </div>
@@ -1117,7 +1435,7 @@
 
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">Full Delivery Address *</label>
-          <textarea id="custAddress" rows="2" required placeholder="House, Road, Area, Thana, District..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 outline-none"></textarea>
+          <textarea id="custAddress" rows="1" required placeholder="House, Road, Area, Thana, District..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 outline-none resize-none"></textarea>
         </div>
 
         <!-- Promo Coupon Box (Only shown if Admin has active coupons) -->
@@ -1249,6 +1567,42 @@
     </div>
   </div>
 
+  <!-- FALLBACK SHARE LINK MODAL (WHEN AUTO-COPY IS BLOCKED) -->
+  <div id="nmShareFallbackModal" onclick="if (event.target === this) closeShareFallbackModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 relative space-y-4">
+      <button
+        type="button"
+        onclick="closeShareFallbackModal()"
+        aria-label="Close Share Modal"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div>
+        <h3 class="font-display text-lg font-extrabold text-slate-900">Share Product Link</h3>
+        <p id="nmShareProductName" class="text-xs text-slate-500 mt-0.5">Copy or share this link with others.</p>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <input
+          id="nmShareLinkInput"
+          type="text"
+          readonly
+          onclick="this.select()"
+          class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800 outline-none focus:border-indigo-500"
+        />
+        <button
+          type="button"
+          onclick="copyShareFallbackInput()"
+          class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold transition cursor-pointer shrink-0"
+        >
+          Copy
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST NOTIFICATION CONTAINER -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none nm-no-print"></div>
 
@@ -1256,23 +1610,27 @@
   <footer class="bg-white border-t border-slate-200 text-slate-600 text-sm mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-3">
-        <svg class="w-8 h-8 shrink-0" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M17 17V13C17 9.13401 20.134 6 24 6C27.866 6 31 9.13401 31 13V17" stroke="#C59B43" stroke-width="3.2" stroke-linecap="round"/>
-          <rect x="9" y="15" width="30" height="27" rx="6" fill="url(#nextmart_footer_grad)"/>
-          <path d="M18 33V22L24 30L30 22V33" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Matching NextMart Shopping Bag + N Emblem -->
+        <svg class="w-9 h-9 shrink-0" viewBox="0 0 64 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 15C20 10.0294 24.0294 6 29 6C33.9706 6 38 10.0294 38 15V19H20V15Z" stroke="#EAB308" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M12 19C12 17.3431 13.3431 16 15 16H43C44.6569 16 46 17.3431 46 19L48.5 47.5C48.6458 49.1566 47.3389 50.58 45.675 50.58H12.325C10.6611 50.58 9.35423 49.1566 9.5 47.5L12 19Z" fill="url(#nm_footer_bag_grad)"/>
+          <path d="M19.5 43V25.5L36.5 43V25.5" stroke="#0B0B0E" stroke-width="5.6" stroke-linecap="square" stroke-linejoin="miter"/>
+          <path d="M4.5 44.5C11.5 52.5 29.5 54.5 51.5 41.5C33.5 49.5 16.5 48.5 9.5 41.5L4.5 44.5Z" fill="#EAB308"/>
           <defs>
-            <linearGradient id="nextmart_footer_grad" x1="9" y1="15" x2="39" y2="42" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#E7C266"/>
-              <stop offset="1" stop-color="#B88A34"/>
+            <linearGradient id="nm_footer_bag_grad" x1="12" y1="16" x2="46" y2="50.58" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#FDE047"/>
+              <stop offset="0.55" stop-color="#EAB308"/>
+              <stop offset="1" stop-color="#CA8A04"/>
             </linearGradient>
           </defs>
         </svg>
         <div>
-          <span class="font-display text-lg font-extrabold text-slate-900">Next<span class="text-indigo-600">Mart</span></span>
+          <span class="block font-display italic text-lg font-extrabold leading-none text-slate-900">Next<span class="text-[#CA8A04]">Mart</span></span>
+          <span class="block text-[10px] font-semibold italic text-slate-600 leading-none mt-1">Shop Smart &bull; Live Better</span>
           <span
             id="secretCopyrightTrigger"
             onclick="handleFooterSecretTap()"
-            class="block text-xs text-slate-400 select-none cursor-default"
+            class="block text-xs text-slate-400 select-none cursor-default mt-1"
           >© 2026 NextMart. All rights reserved.</span>
         </div>
       </div>
@@ -1299,9 +1657,8 @@
     };
 
     // === INVOICE BRANDING & SUPPORT CONFIGURATION ===
-    // Paste your custom logo URL (or compressed data:image/png;base64,... string) below.
-    // If left empty, the invoice automatically displays the NextMart champagne-gold bag emblem beside the NextMart title.
     const INVOICE_LOGO_URL = "";
+    const INVOICE_SLOGAN = "Shop Smart • Live Better";
     const INVOICE_SUPPORT_PHONE = "+880 1750-318350";
     const INVOICE_THANK_YOU_NOTE = "Thank you for your order with NextMart! Hope you love your purchase.";
 
@@ -1311,93 +1668,190 @@
     const NM_DELIVERY_KEY = "nextmart_delivery_settings_v1";
     const NM_COUPONS_KEY = "nextmart_coupons_v1";
     const NM_CATEGORIES_KEY = "nextmart_categories_v1";
+    const NM_HIDDEN_CATEGORIES_KEY = "nextmart_hidden_categories_v1";
+    const NM_HIDDEN_VISUAL_CARDS_KEY = "nextmart_hidden_visual_cards_v1";
+    const NM_SLIDES_KEY = "nextmart_hero_slides_v1";
+    const NM_SLIDE_INTERVAL_KEY = "nextmart_hero_interval_v1";
     const DEFAULT_DELIVERY_SETTINGS = { dhaka: 60, outside: 120 };
     const DEFAULT_CATEGORIES = ['Fashion', 'Gadgets', 'Sneakers', 'Headphones', 'Smartwatch', 'Accessories'];
-
-    const isFirebaseConfigured = FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.apiKey !== "YOUR_API_KEY";
-    let firebaseAuth = null;
-    let firebaseDb = null;
-    let uploadedProductPhotoDataUrl = "";
-    let deliverySettings = JSON.parse(localStorage.getItem(NM_DELIVERY_KEY)) || { ...DEFAULT_DELIVERY_SETTINGS };
-    let coupons = JSON.parse(localStorage.getItem(NM_COUPONS_KEY)) || [];
-    let storeCategories = JSON.parse(localStorage.getItem(NM_CATEGORIES_KEY)) || [...DEFAULT_CATEGORIES];
-    let appliedCoupon = null;
+    const VISUAL_SHORTCUT_CARDS = ['Fashion', 'Sneakers', 'Gadgets', 'Headphones', 'Smartwatch', 'Accessories'];
 
     const DEFAULT_PRODUCTS = [
       {
         id: 'nm-101',
-        name: 'Oxford Slim-Fit Cotton Shirt',
-        category: 'Fashion',
-        price: 1650,
-        discount: 20,
-        stock: 18,
-        sizes: ['S', 'M', 'L', 'XL'],
-        image: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80',
-        description: 'Breathable combed cotton Oxford shirt tailored for smart-casual and office wear.'
+        name: 'Titan Classic Leather Watch',
+        category: 'Watches',
+        price: 1850,
+        discount: 3,
+        stock: 14,
+        freeDelivery: true,
+        sizes: ['Brown', 'Black'],
+        image: 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=700&q=80',
+        description: 'Water-resistant analog wristwatch with genuine stitched leather strap and luminous hands.'
       },
       {
         id: 'nm-102',
-        name: 'Emerald Silk-Blend Festive Kurti',
+        name: 'Essential Heavyweight Hoodie',
         category: 'Fashion',
-        price: 2400,
-        discount: 25,
-        stock: 12,
-        sizes: ['S', 'M', 'L', 'XL'],
-        image: 'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=800&q=80',
-        description: 'Elegant embroidered kurti crafted from lightweight silk-cotton blend.'
+        price: 1650,
+        discount: 15,
+        stock: 22,
+        freeDelivery: false,
+        sizes: ['M', 'L', 'XL'],
+        image: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80',
+        description: '380 GSM brushed cotton fleece hoodie engineered for all-day comfort and clean drape.'
       },
       {
         id: 'nm-103',
-        name: 'Urban CloudWalk Knit Sneakers',
+        name: 'AeroRun Crimson Sneakers',
         category: 'Sneakers',
-        price: 3200,
-        discount: 15,
-        stock: 9,
+        price: 2950,
+        discount: 12,
+        stock: 10,
+        freeDelivery: true,
         sizes: ['40', '41', '42', '43'],
-        image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80',
-        description: 'Lightweight cushioned lifestyle sneakers with breathable knit upper.'
+        image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80',
+        description: 'Ultra-lightweight breathable mesh runner with responsive foam midsole cushioning.'
       },
       {
         id: 'nm-104',
-        name: 'Minimalist Chronograph Leather Watch',
-        category: 'Accessories',
-        price: 2850,
-        discount: 30,
-        stock: 6,
-        sizes: [],
-        image: 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=800&q=80',
-        description: 'Stainless-steel case with genuine stitched leather strap.'
+        name: 'Studio ANC Wireless Headphones',
+        category: 'Headphones',
+        price: 3400,
+        discount: 18,
+        stock: 9,
+        freeDelivery: true,
+        sizes: ['Matte Black', 'Champagne'],
+        image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=80',
+        description: 'Active noise cancellation, 40-hour battery life, and deep studio-tuned acoustic drivers.'
       },
       {
         id: 'nm-105',
-        name: 'NextPods ANC Wireless Earbuds',
-        category: 'Headphones',
-        price: 2990,
-        discount: 10,
-        stock: 8,
-        sizes: [],
-        image: 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=800&q=80',
-        description: 'Wireless earbuds with noise cancellation, 30-hour battery case, and USB-C charging.'
-      },
-      {
-        id: 'nm-106',
-        name: 'AMOLED Smart Fitness Band',
+        name: 'Apex AMOLED Smartwatch',
         category: 'Smartwatch',
-        price: 2650,
-        discount: 15,
-        stock: 10,
-        sizes: [],
-        image: 'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=800&q=80',
-        description: 'Bright AMOLED display, heart-rate & sleep tracking, and water-resistant build.'
+        price: 3890,
+        discount: 10,
+        stock: 15,
+        freeDelivery: true,
+        sizes: ['44mm Black', '44mm Gold'],
+        image: 'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=700&q=80',
+        description: 'Always-on AMOLED display, Bluetooth calling, heart-rate & SpO2 tracking, IP68 waterproof.'
       }
     ];
 
-    let products = JSON.parse(localStorage.getItem('nextmart_products')) || [...DEFAULT_PRODUCTS];
-    let orders = JSON.parse(localStorage.getItem('nextmart_orders')) || [];
-    let cart = JSON.parse(localStorage.getItem('nextmart_cart')) || [];
+    const DEFAULT_HERO_SLIDES = [
+      {
+        id: 'slide-1',
+        kicker: 'NEXTMART COLLECTION',
+        title1: 'STYLE MEETS',
+        title2: 'TECHNOLOGY',
+        subtitle: 'Upgrade your lifestyle with the latest fashion & gadgets.',
+        ctaText: 'Shop Now',
+        ctaLink: '#catalogSection',
+        bgImage: '',
+        card1Img: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80',
+        card1Label: 'Clothing',
+        card2Img: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=500&q=80',
+        card2Label: 'Gadgets',
+        card3Img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80',
+        card3Label: 'Sneakers',
+        active: true
+      },
+      {
+        id: 'slide-2',
+        kicker: 'EXCLUSIVE DEALS',
+        title1: 'SIGNATURE',
+        title2: 'TIMEPIECES',
+        subtitle: 'Precision craftsmanship with nationwide Cash on Delivery.',
+        ctaText: 'Explore Watches',
+        ctaLink: '#catalogSection',
+        bgImage: '',
+        card1Img: 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=600&q=80',
+        card1Label: 'Watches',
+        card2Img: 'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=500&q=80',
+        card2Label: 'Smartwatch',
+        card3Img: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=500&q=80',
+        card3Label: 'Audio',
+        active: true
+      }
+    ];
+
+    let products = JSON.parse(localStorage.getItem('nextmart_products_v1')) || JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+    let orders = JSON.parse(localStorage.getItem('nextmart_orders_v1')) || [];
+    let cart = JSON.parse(localStorage.getItem('nextmart_cart_v1')) || [];
+    let deliverySettings = JSON.parse(localStorage.getItem(NM_DELIVERY_KEY)) || { ...DEFAULT_DELIVERY_SETTINGS };
+    let coupons = JSON.parse(localStorage.getItem(NM_COUPONS_KEY)) || [];
+    let storeCategories = JSON.parse(localStorage.getItem(NM_CATEGORIES_KEY)) || [...DEFAULT_CATEGORIES];
+    let hiddenCategories = JSON.parse(localStorage.getItem(NM_HIDDEN_CATEGORIES_KEY)) || [];
+    let hiddenVisualCards = JSON.parse(localStorage.getItem(NM_HIDDEN_VISUAL_CARDS_KEY)) || [];
+    let heroSlides = JSON.parse(localStorage.getItem(NM_SLIDES_KEY)) || JSON.parse(JSON.stringify(DEFAULT_HERO_SLIDES));
+    let slideshowIntervalMs = parseInt(localStorage.getItem(NM_SLIDE_INTERVAL_KEY), 10) || 4000;
+    let currentSlideIndex = 0;
+    let heroSlideTimer = null;
+    let heroSlidePaused = false;
     let activeCategory = 'All';
     let searchQuery = '';
-    let isAdminLoggedIn = !isFirebaseConfigured && sessionStorage.getItem('nextmart_admin_auth') === 'true';
+    let selectedProductSizes = {};
+    window.quickViewSelectedSize = '';
+    let uploadedProductPhotoDataUrl = '';
+    let appliedCoupon = null;
+    let isAdminLoggedIn = sessionStorage.getItem('nextmart_admin_auth') === 'true';
+
+    let firebaseApp = null;
+    let firebaseAuth = null;
+    let firebaseDb = null;
+    const isFirebaseConfigured = Boolean(FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
+
+    function formatBDT(amount) {
+      return '৳' + Math.round(Number(amount || 0)).toLocaleString('en-IN');
+    }
+
+    function getFinalPrice(product) {
+      const base = Number(product?.price || 0);
+      const disc = Math.min(90, Math.max(0, Number(product?.discount || 0)));
+      return Math.round(base * (1 - disc / 100));
+    }
+
+    function parseSizes(raw) {
+      if (!raw) return [];
+      if (Array.isArray(raw)) return raw.map(s => String(s).trim()).filter(Boolean);
+      return String(raw).split(',').map(s => s.trim()).filter(Boolean);
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const toast = document.createElement('div');
+      const isErr = type === 'error';
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-lg border text-xs sm:text-sm font-semibold transition-all duration-300 ${
+        isErr
+          ? 'bg-rose-600 text-white border-rose-500'
+          : 'bg-[#0B0B0E] text-white border-[#C59B43]/50'
+      }`;
+      toast.innerHTML = `<i class="fa-solid ${isErr ? 'fa-circle-exclamation' : 'fa-circle-check text-[#E7C266]'}"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    function saveProductsLocal() {
+      localStorage.setItem('nextmart_products_v1', JSON.stringify(products));
+    }
+    function saveOrdersLocal() {
+      localStorage.setItem('nextmart_orders_v1', JSON.stringify(orders));
+    }
+    function saveCart() {
+      localStorage.setItem('nextmart_cart_v1', JSON.stringify(cart));
+      updateCartBadge();
+    }
+    function saveCouponsLocal() {
+      localStorage.setItem(NM_COUPONS_KEY, JSON.stringify(coupons));
+    }
+    function saveSlidesLocal() {
+      localStorage.setItem(NM_SLIDES_KEY, JSON.stringify(heroSlides));
+    }
 
     function getAllCategoriesList() {
       const merged = [...storeCategories];
@@ -1409,237 +1863,470 @@
       return merged;
     }
 
+    function isCategoryVisible(catName) {
+      if (!catName || catName === 'All') return true;
+      return !hiddenCategories.some(h => String(h).toLowerCase() === String(catName).toLowerCase());
+    }
+
+    function isVisualCardVisible(cardName) {
+      return !hiddenVisualCards.some(h => String(h).toLowerCase() === String(cardName).toLowerCase());
+    }
+
+    function getVisibleCategoriesList() {
+      return getAllCategoriesList().filter(cat => isCategoryVisible(cat));
+    }
+
     if (isFirebaseConfigured) {
       try {
-        const app = initializeApp(FIREBASE_CONFIG);
-        firebaseAuth = getAuth(app);
-        firebaseDb = getFirestore(app);
+        firebaseApp = initializeApp(FIREBASE_CONFIG);
+        firebaseAuth = getAuth(firebaseApp);
+        firebaseDb = getFirestore(firebaseApp);
 
-        onSnapshot(doc(firebaseDb, 'settings', 'delivery'), (snap) => {
-          if (snap.exists()) {
-            const d = snap.data();
-            deliverySettings = {
-              dhaka: Math.max(0, Number(d.dhaka ?? DEFAULT_DELIVERY_SETTINGS.dhaka)),
-              outside: Math.max(0, Number(d.outside ?? DEFAULT_DELIVERY_SETTINGS.outside))
-            };
-            localStorage.setItem(NM_DELIVERY_KEY, JSON.stringify(deliverySettings));
-            applyDeliveryLabelsAndTotals();
+        onAuthStateChanged(firebaseAuth, (user) => {
+          if (user) {
+            isAdminLoggedIn = true;
+            sessionStorage.setItem('nextmart_admin_auth', 'true');
           }
-        }, (err) => console.error('Firestore delivery settings read error:', err));
-
-        onSnapshot(collection(firebaseDb, 'coupons'), (snapshot) => {
-          coupons = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-          localStorage.setItem(NM_COUPONS_KEY, JSON.stringify(coupons));
-          renderStorefrontCouponBanner();
-          if (isAdminLoggedIn) renderAdminCoupons();
-        }, (err) => console.error('Firestore coupons read error:', err));
-
-        onSnapshot(collection(firebaseDb, 'categories'), (snapshot) => {
-          if (!snapshot.empty) {
-            storeCategories = snapshot.docs
-              .map(d => ({ id: d.id, ...d.data() }))
-              .sort((a, b) => (a.order ?? 999) - (b.order ?? 999))
-              .map(c => c.name)
-              .filter(Boolean);
-            localStorage.setItem(NM_CATEGORIES_KEY, JSON.stringify(storeCategories));
+          if (!document.getElementById('adminView').classList.contains('hidden')) {
+            renderAdminState();
           }
-          syncCategoryUI();
-        }, (err) => console.error('Firestore categories read error:', err));
+        });
 
         onSnapshot(collection(firebaseDb, 'products'), (snapshot) => {
           if (!snapshot.empty) {
             products = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-          }
-          syncCategoryUI();
-          renderStoreProducts();
-          if (isAdminLoggedIn) {
-            updateAdminKPIs();
-            renderAdminInventory();
+            saveProductsLocal();
+            syncCategoryUI();
+            renderStoreProducts();
+            if (isAdminLoggedIn) {
+              updateAdminKPIs();
+              renderAdminInventory();
+            }
           }
         }, (err) => console.error('Firestore products read error:', err));
 
-        onAuthStateChanged(firebaseAuth, (user) => {
-          isAdminLoggedIn = Boolean(user);
-          if (user) {
-            onSnapshot(collection(firebaseDb, 'orders'), (snapshot) => {
-              orders = snapshot.docs
-                .map(d => ({ id: d.id, ...d.data() }))
-                .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-              updateAdminKPIs();
-              renderAdminOrders();
-            }, (err) => console.error('Firestore orders read error:', err));
-          }
-          renderAdminState();
+        onSnapshot(collection(firebaseDb, 'orders'), (snapshot) => {
+          orders = snapshot.docs
+            .map(d => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+          saveOrdersLocal();
+          updateAdminKPIs();
+          renderAdminOrders();
+        }, (err) => {
+          console.error('Firestore orders read error:', err);
+          orders = JSON.parse(localStorage.getItem('nextmart_orders_v1')) || orders;
+          updateAdminKPIs();
+          renderAdminOrders();
         });
+
+        onSnapshot(collection(firebaseDb, 'coupons'), (snapshot) => {
+          coupons = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+          saveCouponsLocal();
+          renderStorefrontCouponBanner();
+          if (isAdminLoggedIn) renderAdminCoupons();
+        }, (err) => console.error('Firestore coupons read error:', err));
+
+        onSnapshot(collection(firebaseDb, 'hero_slides'), (snapshot) => {
+          if (!snapshot.empty) {
+            heroSlides = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+            saveSlidesLocal();
+            renderHeroSlide();
+            if (isAdminLoggedIn) renderAdminSlides();
+          }
+        }, (err) => console.error('Firestore slides read error:', err));
+
+        onSnapshot(doc(firebaseDb, 'settings', 'delivery'), (snap) => {
+          if (snap.exists()) {
+            deliverySettings = { ...DEFAULT_DELIVERY_SETTINGS, ...snap.data() };
+            localStorage.setItem(NM_DELIVERY_KEY, JSON.stringify(deliverySettings));
+            applyDeliveryLabelsAndTotals();
+          }
+        }, (err) => console.error('Firestore delivery settings error:', err));
+
+        onSnapshot(collection(firebaseDb, 'categories'), (snapshot) => {
+          if (!snapshot.empty) {
+            const docsData = snapshot.docs
+              .map(d => ({ id: d.id, ...d.data() }))
+              .sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+            storeCategories = docsData.map(c => c.name).filter(Boolean);
+            hiddenCategories = docsData.filter(c => c.visible === false && c.name).map(c => c.name);
+            localStorage.setItem(NM_CATEGORIES_KEY, JSON.stringify(storeCategories));
+            localStorage.setItem(NM_HIDDEN_CATEGORIES_KEY, JSON.stringify(hiddenCategories));
+          }
+          syncCategoryUI();
+          renderStoreProducts();
+        }, (err) => console.error('Firestore categories read error:', err));
       } catch (err) {
-        console.error('Firebase init error:', err);
+        console.error('Firebase initialization error:', err);
       }
     }
 
-    function saveProductsLocal() {
-      localStorage.setItem('nextmart_products', JSON.stringify(products));
-    }
-    function saveOrdersLocal() {
-      localStorage.setItem('nextmart_orders', JSON.stringify(orders));
-    }
-    function saveCouponsLocal() {
-      localStorage.setItem(NM_COUPONS_KEY, JSON.stringify(coupons));
-    }
     function saveCategoriesLocal() {
       localStorage.setItem(NM_CATEGORIES_KEY, JSON.stringify(storeCategories));
-    }
-    function saveCart() {
-      localStorage.setItem('nextmart_cart', JSON.stringify(cart));
-      updateCartBadge();
-      updateWishlistBadge();
+      localStorage.setItem(NM_HIDDEN_CATEGORIES_KEY, JSON.stringify(hiddenCategories));
+      localStorage.setItem(NM_HIDDEN_VISUAL_CARDS_KEY, JSON.stringify(hiddenVisualCards));
     }
 
-    function formatBDT(amount) {
-      return '৳' + Math.round(amount).toLocaleString('en-IN');
-    }
+    function applyHeaderBarVisibility() {
+      const isStoreView = !document.getElementById('storefrontView')?.classList.contains('hidden');
+      const mobileSearchWrap = document.getElementById('mobileSearchBarWrap');
+      const desktopSearchWrap = document.getElementById('desktopSearchBarWrap');
+      const categoryNav = document.getElementById('secondaryCategoryNav');
 
-    function getFinalPrice(product) {
-      if (!product.discount || product.discount <= 0) return product.price;
-      return Math.round(product.price * (1 - product.discount / 100));
-    }
-
-    function parseSizes(rawSizes) {
-      if (!rawSizes) return [];
-      if (Array.isArray(rawSizes)) {
-        return rawSizes.map(s => String(s).trim()).filter(Boolean);
+      if (mobileSearchWrap) {
+        mobileSearchWrap.classList.toggle('hidden', !isStoreView);
       }
-      return String(rawSizes)
-        .split(',')
-        .map(s => s.trim())
-        .filter(Boolean);
-    }
-
-    let selectedProductSizes = {};
-    let quickViewSelectedSize = '';
-
-    function selectCardSize(productId, size) {
-      selectedProductSizes[productId] = size;
-      renderStoreProducts();
-    }
-
-    function selectQuickViewSize(productId, size) {
-      selectedProductSizes[productId] = size;
-      quickViewSelectedSize = size;
-      document.querySelectorAll('[data-qv-size]').forEach(btn => {
-        const isSelected = btn.getAttribute('data-qv-size') === size;
-        btn.className = isSelected
-          ? 'px-3 py-1.5 rounded-lg text-xs font-bold border border-indigo-600 bg-indigo-600 text-white cursor-pointer transition'
-          : 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:border-indigo-400 cursor-pointer transition';
-      });
-    }
-
-    function showToast(message, type = 'success') {
-      const container = document.getElementById('toastContainer');
-      const toast = document.createElement('div');
-      const bgClass = type === 'error' ? 'bg-rose-600' : 'bg-slate-900';
-      const iconClass = type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check text-emerald-400';
-      toast.className = `${bgClass} text-white px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2.5 pointer-events-auto transition-all`;
-      toast.innerHTML = `<i class="fa-solid ${iconClass}"></i><span>${message}</span>`;
-      container.appendChild(toast);
-      setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-2');
-        setTimeout(() => toast.remove(), 250);
-      }, 2800);
+      if (desktopSearchWrap) {
+        desktopSearchWrap.classList.add('hidden');
+        desktopSearchWrap.classList.remove('md:flex');
+      }
+      if (categoryNav) {
+        categoryNav.classList.toggle('hidden', !isStoreView);
+      }
     }
 
     // =========================================================================
-    // COUPONS (STOREFRONT BANNER + ADMIN CRUD + CHECKOUT CALCULATION)
+    // HERO SLIDESHOW ENGINE & ADMIN CONTROLS
+    // =========================================================================
+    function getActiveHeroSlides() {
+      const active = heroSlides.filter(s => s.active !== false);
+      return active.length > 0 ? active : DEFAULT_HERO_SLIDES;
+    }
+
+    function renderHeroSlide(animateDirection = false) {
+      const slides = getActiveHeroSlides();
+      if (currentSlideIndex >= slides.length) currentSlideIndex = 0;
+      if (currentSlideIndex < 0) currentSlideIndex = slides.length - 1;
+      const slide = slides[currentSlideIndex];
+      const stage = document.getElementById('heroSlideStage');
+
+      const applySlideContent = () => {
+        const bgImg = document.getElementById('heroBgImage');
+        if (bgImg) {
+          if (slide.bgImage) {
+            bgImg.src = slide.bgImage;
+            bgImg.classList.remove('hidden');
+          } else {
+            bgImg.src = '';
+            bgImg.classList.add('hidden');
+          }
+        }
+        const kicker = document.getElementById('heroKicker');
+        const t1 = document.getElementById('heroTitleLine1');
+        const t2 = document.getElementById('heroTitleLine2');
+        const sub = document.getElementById('heroSubtitle');
+        const ctaBtn = document.getElementById('heroCtaBtn');
+        const ctaText = document.getElementById('heroCtaText');
+        if (kicker) kicker.textContent = slide.kicker || 'NEXTMART COLLECTION';
+        if (t1) t1.textContent = slide.title1 || 'STYLE MEETS';
+        if (t2) t2.textContent = slide.title2 || 'TECHNOLOGY';
+        if (sub) sub.textContent = slide.subtitle || '';
+        if (ctaText) ctaText.textContent = slide.ctaText || 'Shop Now';
+        if (ctaBtn) ctaBtn.setAttribute('href', slide.ctaLink || '#catalogSection');
+
+        const c1Img = document.getElementById('heroCard1Img');
+        const c1Lbl = document.getElementById('heroCard1Label');
+        const c2Img = document.getElementById('heroCard2Img');
+        const c2Lbl = document.getElementById('heroCard2Label');
+        const c3Img = document.getElementById('heroCard3Img');
+        const c3Lbl = document.getElementById('heroCard3Label');
+
+        if (c1Img && slide.card1Img) c1Img.src = slide.card1Img;
+        if (c1Lbl) c1Lbl.textContent = slide.card1Label || '';
+        if (c2Img && slide.card2Img) c2Img.src = slide.card2Img;
+        if (c2Lbl) c2Lbl.textContent = slide.card2Label || '';
+        if (c3Img && slide.card3Img) c3Img.src = slide.card3Img;
+        if (c3Lbl) c3Lbl.textContent = slide.card3Label || '';
+      };
+
+      if (animateDirection && stage) {
+        stage.classList.remove('nm-hero-slide-enter', 'nm-hero-slide-leave');
+        void stage.offsetWidth;
+        stage.classList.add('nm-hero-slide-leave');
+        setTimeout(() => {
+          applySlideContent();
+          stage.classList.remove('nm-hero-slide-leave');
+          void stage.offsetWidth;
+          stage.classList.add('nm-hero-slide-enter');
+        }, 240);
+      } else {
+        applySlideContent();
+      }
+
+      const dotsEl = document.getElementById('heroSlideDots');
+      if (dotsEl) {
+        dotsEl.innerHTML = slides.map((_, idx) => `
+          <button
+            type="button"
+            onclick="goToHeroSlide(${idx})"
+            aria-label="Go to slide ${idx + 1}"
+            class="h-2 rounded-full transition-all cursor-pointer ${
+              idx === currentSlideIndex ? 'w-6 bg-[#E7C266]' : 'w-2 bg-white/35 hover:bg-white/60'
+            }"
+          ></button>
+        `).join('');
+      }
+    }
+
+    function goToHeroSlide(index) {
+      currentSlideIndex = index;
+      renderHeroSlide(true);
+      restartHeroSlideshowTimer();
+    }
+
+    function nextHeroSlide() {
+      const slides = getActiveHeroSlides();
+      currentSlideIndex = (currentSlideIndex + 1) % slides.length;
+      renderHeroSlide(true);
+    }
+
+    function prevHeroSlide() {
+      const slides = getActiveHeroSlides();
+      currentSlideIndex = (currentSlideIndex - 1 + slides.length) % slides.length;
+      renderHeroSlide(true);
+    }
+
+    function pauseHeroSlideshow() {
+      heroSlidePaused = true;
+    }
+
+    function resumeHeroSlideshow() {
+      heroSlidePaused = false;
+    }
+
+    function restartHeroSlideshowTimer() {
+      if (heroSlideTimer) clearInterval(heroSlideTimer);
+      const sel = document.getElementById('slideshowIntervalSelect');
+      if (sel) sel.value = String(slideshowIntervalMs);
+      heroSlideTimer = setInterval(() => {
+        if (!heroSlidePaused && !document.getElementById('storefrontView')?.classList.contains('hidden')) {
+          nextHeroSlide();
+        }
+      }, slideshowIntervalMs);
+    }
+
+    function updateSlideshowInterval(val) {
+      slideshowIntervalMs = Math.max(2000, parseInt(val, 10) || 4000);
+      localStorage.setItem(NM_SLIDE_INTERVAL_KEY, String(slideshowIntervalMs));
+      restartHeroSlideshowTimer();
+      showToast(`Slideshow interval set to ${slideshowIntervalMs / 1000}s`);
+    }
+
+    async function handleSlideImageUpload(e, target) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const dataUrl = await compressImageFile(file, 900, 0.78);
+        const map = {
+          bg: 'slideBgImageInput',
+          card1: 'slideCard1ImgInput',
+          card2: 'slideCard2ImgInput',
+          card3: 'slideCard3ImgInput'
+        };
+        const input = document.getElementById(map[target]);
+        if (input) input.value = dataUrl;
+        showToast('Slide image attached');
+      } catch (err) {
+        showToast('Failed to process slide image', 'error');
+      }
+    }
+
+    async function handleSaveHeroSlide(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editingSlideId')?.value.trim();
+      const id = editId || 'slide-' + Date.now();
+      const slideObj = {
+        id,
+        kicker: document.getElementById('slideKickerInput').value.trim() || 'NEXTMART COLLECTION',
+        title1: document.getElementById('slideTitle1Input').value.trim(),
+        title2: document.getElementById('slideTitle2Input').value.trim(),
+        subtitle: document.getElementById('slideSubtitleInput').value.trim(),
+        ctaText: document.getElementById('slideCtaTextInput').value.trim() || 'Shop Now',
+        ctaLink: document.getElementById('slideCtaLinkInput').value.trim() || '#catalogSection',
+        bgImage: document.getElementById('slideBgImageInput').value.trim(),
+        card1Label: document.getElementById('slideCard1LabelInput').value.trim() || 'Clothing',
+        card1Img: document.getElementById('slideCard1ImgInput').value.trim() || DEFAULT_HERO_SLIDES[0].card1Img,
+        card2Label: document.getElementById('slideCard2LabelInput').value.trim() || 'Gadgets',
+        card2Img: document.getElementById('slideCard2ImgInput').value.trim() || DEFAULT_HERO_SLIDES[0].card2Img,
+        card3Label: document.getElementById('slideCard3LabelInput').value.trim() || 'Sneakers',
+        card3Img: document.getElementById('slideCard3ImgInput').value.trim() || DEFAULT_HERO_SLIDES[0].card3Img,
+        active: Boolean(document.getElementById('slideActiveInput').checked)
+      };
+
+      const idx = heroSlides.findIndex(s => s.id === id);
+      if (idx >= 0) heroSlides[idx] = slideObj;
+      else heroSlides.push(slideObj);
+      saveSlidesLocal();
+
+      if (isFirebaseConfigured && firebaseDb) {
+        try {
+          await setDoc(doc(firebaseDb, 'hero_slides', id), slideObj);
+        } catch (err) {
+          console.error(err);
+        }
+      }
+
+      resetSlideForm();
+      renderHeroSlide();
+      renderAdminSlides();
+      showToast(editId ? 'Banner slide updated' : 'New banner slide added');
+    }
+
+    function editHeroSlide(slideId) {
+      const s = heroSlides.find(item => item.id === slideId);
+      if (!s) return;
+      document.getElementById('editingSlideId').value = s.id;
+      document.getElementById('slideFormTitle').textContent = 'Edit Banner Slide';
+      document.getElementById('cancelEditSlideBtn').classList.remove('hidden');
+      document.getElementById('saveSlideSubmitBtn').innerHTML = '<i class="fa-solid fa-check mr-1"></i> Update Slide';
+
+      document.getElementById('slideKickerInput').value = s.kicker || '';
+      document.getElementById('slideTitle1Input').value = s.title1 || '';
+      document.getElementById('slideTitle2Input').value = s.title2 || '';
+      document.getElementById('slideSubtitleInput').value = s.subtitle || '';
+      document.getElementById('slideCtaTextInput').value = s.ctaText || '';
+      document.getElementById('slideCtaLinkInput').value = s.ctaLink || '#catalogSection';
+      document.getElementById('slideBgImageInput').value = s.bgImage || '';
+      document.getElementById('slideCard1LabelInput').value = s.card1Label || '';
+      document.getElementById('slideCard1ImgInput').value = s.card1Img || '';
+      document.getElementById('slideCard2LabelInput').value = s.card2Label || '';
+      document.getElementById('slideCard2ImgInput').value = s.card2Img || '';
+      document.getElementById('slideCard3LabelInput').value = s.card3Label || '';
+      document.getElementById('slideCard3ImgInput').value = s.card3Img || '';
+      document.getElementById('slideActiveInput').checked = s.active !== false;
+    }
+
+    function resetSlideForm() {
+      document.getElementById('editingSlideId').value = '';
+      document.getElementById('slideFormTitle').textContent = 'Add New Banner Slide';
+      document.getElementById('cancelEditSlideBtn').classList.add('hidden');
+      document.getElementById('saveSlideSubmitBtn').innerHTML = '<i class="fa-solid fa-plus mr-1"></i> Save Slide';
+      [
+        'slideKickerInput', 'slideTitle1Input', 'slideTitle2Input', 'slideSubtitleInput',
+        'slideCtaTextInput', 'slideCtaLinkInput', 'slideBgImageInput',
+        'slideCard1LabelInput', 'slideCard1ImgInput', 'slideCard2LabelInput',
+        'slideCard2ImgInput', 'slideCard3LabelInput', 'slideCard3ImgInput'
+      ].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      document.getElementById('slideActiveInput').checked = true;
+    }
+
+    async function toggleHeroSlideActive(slideId, active) {
+      const s = heroSlides.find(item => item.id === slideId);
+      if (!s) return;
+      s.active = Boolean(active);
+      saveSlidesLocal();
+      if (isFirebaseConfigured && firebaseDb) {
+        try {
+          await updateDoc(doc(firebaseDb, 'hero_slides', slideId), { active: s.active });
+        } catch (err) { console.error(err); }
+      }
+      renderHeroSlide();
+      renderAdminSlides();
+    }
+
+    async function deleteHeroSlide(slideId) {
+      if (heroSlides.length <= 1) {
+        showToast('At least one hero slide must remain', 'error');
+        return;
+      }
+      heroSlides = heroSlides.filter(s => s.id !== slideId);
+      saveSlidesLocal();
+      if (isFirebaseConfigured && firebaseDb) {
+        try {
+          await deleteDoc(doc(firebaseDb, 'hero_slides', slideId));
+        } catch (err) { console.error(err); }
+      }
+      renderHeroSlide();
+      renderAdminSlides();
+      showToast('Slide deleted');
+    }
+
+    function renderAdminSlides() {
+      const list = document.getElementById('adminSlidesList');
+      if (!list) return;
+      list.innerHTML = heroSlides.map(s => `
+        <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${s.bgImage || s.card1Img}" class="w-12 h-12 rounded-xl object-cover bg-slate-900 shrink-0" />
+            <div class="min-w-0">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-amber-700">${s.kicker || 'NEXTMART'}</p>
+              <p class="font-display font-extrabold text-xs sm:text-sm text-slate-900 truncate">${s.title1} ${s.title2}</p>
+              <p class="text-[11px] text-slate-500 truncate">${s.subtitle || ''}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <input type="checkbox" ${s.active !== false ? 'checked' : ''} onchange="toggleHeroSlideActive('${s.id}', this.checked)" class="w-4 h-4 accent-emerald-600 cursor-pointer" title="Active in slideshow" />
+            <button type="button" onclick="editHeroSlide('${s.id}')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-indigo-500 text-xs font-bold text-slate-700 cursor-pointer">Edit</button>
+            <button type="button" onclick="deleteHeroSlide('${s.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 cursor-pointer"><i class="fa-solid fa-trash-can text-xs"></i></button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // PROMO COUPONS ENGINE & ADMIN CONTROLS
     // =========================================================================
     function getActiveCoupons() {
-      return coupons.filter(c => c && c.active !== false && String(c.code || '').trim() !== '');
+      return coupons.filter(c => c && c.active !== false && c.code);
     }
 
     function calculateCouponDiscount(subtotal, coupon) {
       if (!coupon || subtotal <= 0) return 0;
-      const pct = Math.max(0, Math.min(100, Number(coupon.percent || 0)));
-      const rawDiscount = Math.round((subtotal * pct) / 100);
-      const maxTk = Math.max(0, Number(coupon.maxTk || 0));
-      if (maxTk > 0) {
-        return Math.min(rawDiscount, maxTk, subtotal);
-      }
-      return Math.min(rawDiscount, subtotal);
+      const pct = Math.min(100, Math.max(0, Number(coupon.percent || 0)));
+      let disc = Math.round((subtotal * pct) / 100);
+      const maxTk = Number(coupon.maxTk || 0);
+      if (maxTk > 0 && disc > maxTk) disc = maxTk;
+      return Math.min(subtotal, disc);
     }
 
     function renderStorefrontCouponBanner() {
+      const active = getActiveCoupons();
       const slot = document.getElementById('storefrontCouponCardSlot');
       const trustCard = document.getElementById('trustGuaranteesCard');
-      const checkoutCouponSec = document.getElementById('checkoutCouponSection');
+      const checkoutBox = document.getElementById('checkoutCouponSection');
+
+      if (checkoutBox) {
+        checkoutBox.classList.toggle('hidden', active.length === 0);
+      }
+
       if (!slot || !trustCard) return;
-
-      const activeList = getActiveCoupons();
-
-      if (activeList.length === 0) {
+      if (active.length === 0) {
         slot.classList.add('hidden');
-        slot.innerHTML = '';
-        trustCard.classList.remove('lg:col-span-7');
-        trustCard.classList.add('lg:col-span-12');
-        if (checkoutCouponSec) checkoutCouponSec.classList.add('hidden');
-        appliedCoupon = null;
+        trustCard.className = 'lg:col-span-12 bg-white rounded-2xl border border-[#EAE4D7] p-4 sm:p-5 grid grid-cols-2 sm:grid-cols-4 gap-4 items-center transition-all';
         return;
       }
 
-      trustCard.classList.remove('lg:col-span-12');
-      trustCard.classList.add('lg:col-span-7');
+      const featured = active[0];
+      trustCard.className = 'lg:col-span-7 bg-white rounded-2xl border border-[#EAE4D7] p-4 sm:p-5 grid grid-cols-2 gap-4 items-center transition-all';
       slot.classList.remove('hidden');
-      if (checkoutCouponSec) checkoutCouponSec.classList.remove('hidden');
-
-      const primary = activeList[0];
-      const maxText = Number(primary.maxTk || 0) > 0 ? ` (Max ${formatBDT(primary.maxTk)})` : '';
-      const subNote = primary.note && primary.note.trim()
-        ? primary.note.trim()
-        : `Use code ${primary.code} at checkout${maxText}`;
-
-      const extraBadges = activeList.length > 1
-        ? `<div class="mt-1.5 flex flex-wrap gap-1.5">
-            ${activeList.slice(1).map(c => {
-              const cap = Number(c.maxTk || 0) > 0 ? ` • Max ৳${c.maxTk}` : '';
-              return `<button type="button" onclick="copyCouponCode('${c.code}')" class="px-2 py-0.5 rounded-md bg-white/10 hover:bg-white/20 text-[10px] font-bold text-[#F3D991] cursor-pointer">${c.code} (${c.percent}% OFF${cap})</button>`;
-            }).join('')}
-          </div>`
-        : '';
-
       slot.innerHTML = `
-        <div class="h-full relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0B0B0E] via-[#1B1710] to-[#0B0B0E] text-white p-5 flex items-center justify-between gap-4 border border-[#2D2518]">
-          <div class="flex items-center gap-3.5 relative z-10 min-w-0">
-            <div class="w-11 h-11 rounded-2xl bg-[#E7C266]/15 border border-[#E7C266]/40 text-[#E7C266] flex items-center justify-center shrink-0">
-              <i class="fa-solid fa-ticket text-lg"></i>
-            </div>
-            <div class="min-w-0">
-              <p class="font-display text-base sm:text-lg font-extrabold leading-tight truncate">
-                Get <span class="text-[#E7C266]">${primary.percent}% OFF</span>${maxText}
-              </p>
-              <p class="text-xs text-slate-300 truncate">${subNote}</p>
-              ${extraBadges}
-            </div>
+        <div class="h-full rounded-2xl bg-[#0B0B0E] text-white p-4 sm:p-5 border border-[#2A2317] flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-[#E7C266]">Special Promo</span>
+            <p class="font-display text-sm sm:text-base font-extrabold text-white mt-0.5 truncate">
+              ${featured.note || `${featured.percent}% OFF${featured.maxTk > 0 ? ` up to ৳${featured.maxTk}` : ''}`}
+            </p>
+            <p class="text-[11px] text-slate-300 mt-0.5">Use code at checkout</p>
           </div>
-
           <button
             type="button"
-            onclick="copyCouponCode('${primary.code}')"
-            class="relative z-10 px-4 py-2.5 rounded-full bg-gradient-to-r from-[#E9C66B] to-[#CFA042] hover:from-[#F2D483] hover:to-[#DCAD4D] text-[#0B0B0E] text-xs font-extrabold inline-flex items-center gap-1.5 shrink-0 transition cursor-pointer"
-            title="Copy Coupon Code"
+            onclick="copyCouponCode('${featured.code}')"
+            class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#E9C66B] to-[#CFA042] text-black font-display font-extrabold text-xs tracking-wider shrink-0 cursor-pointer"
           >
-            <span>${primary.code}</span>
-            <i class="fa-regular fa-copy text-[11px]"></i>
+            ${featured.code}
           </button>
         </div>
       `;
     }
 
-    async function copyCouponCode(code) {
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(code);
-        }
-      } catch (e) {}
-      const input = document.getElementById('checkoutCouponInput');
-      if (input) input.value = code;
-      showToast(`Coupon "${code}" copied! Apply at checkout.`);
+    function copyCouponCode(code) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).catch(() => {});
+      }
+      showToast(`Coupon "${code}" copied!`);
     }
 
     function applyCheckoutCoupon() {
@@ -1655,170 +2342,143 @@
         return;
       }
 
-      const found = getActiveCoupons().find(c => String(c.code).toUpperCase() === code);
-      if (!found) {
+      const match = getActiveCoupons().find(c => String(c.code).toUpperCase() === code);
+      if (!match) {
         appliedCoupon = null;
         if (feedback) {
-          feedback.textContent = 'Invalid or inactive coupon code.';
+          feedback.textContent = 'Invalid or expired coupon code.';
           feedback.className = 'text-[11px] font-semibold text-rose-600';
         }
         updateCheckoutTotals();
         return;
       }
 
-      appliedCoupon = found;
-      const savedAmt = calculateCouponDiscount(getCartSubtotal(), found);
-      const maxLabel = Number(found.maxTk || 0) > 0 ? ` (max ${formatBDT(found.maxTk)})` : '';
+      appliedCoupon = match;
+      const savedAmt = calculateCouponDiscount(getCartSubtotal(), match);
       if (feedback) {
-        feedback.textContent = `Applied ${found.code}: ${found.percent}% OFF${maxLabel} — You save ${formatBDT(savedAmt)}!`;
+        feedback.textContent = `Applied ${match.code}! You save ${formatBDT(savedAmt)}.`;
         feedback.className = 'text-[11px] font-semibold text-emerald-700';
       }
       updateCheckoutTotals();
-      showToast(`Coupon "${found.code}" applied!`);
     }
 
     async function handleSaveCoupon(e) {
       e.preventDefault();
-      const editingId = document.getElementById('editingCouponId').value.trim();
-      const code = document.getElementById('couponCodeInput').value.trim().toUpperCase().replace(/\s+/g, '');
-      const percent = Math.min(100, Math.max(1, parseInt(document.getElementById('couponPercentInput').value, 10) || 0));
-      const maxTk = Math.max(0, parseInt(document.getElementById('couponMaxTkInput').value, 10) || 0);
-      const note = document.getElementById('couponNoteInput').value.trim();
-      const active = Boolean(document.getElementById('couponActiveInput').checked);
+      const editId = document.getElementById('editingCouponId')?.value.trim();
+      const id = editId || 'cpn-' + Date.now();
+      const couponObj = {
+        id,
+        code: document.getElementById('couponCodeInput').value.trim().toUpperCase(),
+        percent: Math.min(100, Math.max(1, parseInt(document.getElementById('couponPercentInput').value, 10) || 10)),
+        maxTk: Math.max(0, parseInt(document.getElementById('couponMaxTkInput').value, 10) || 0),
+        note: document.getElementById('couponNoteInput').value.trim(),
+        active: Boolean(document.getElementById('couponActiveInput').checked)
+      };
 
-      if (!code || percent <= 0) return;
-
-      const id = editingId || ('cpn-' + Date.now());
-      const couponObj = { id, code, percent, maxTk, note, active };
+      const idx = coupons.findIndex(c => c.id === id);
+      if (idx >= 0) coupons[idx] = couponObj;
+      else coupons.unshift(couponObj);
+      saveCouponsLocal();
 
       if (isFirebaseConfigured && firebaseDb) {
         try {
-          await setDoc(doc(firebaseDb, 'coupons', id), couponObj, { merge: true });
-        } catch (err) {
-          showToast('Failed to save coupon in Firebase', 'error');
-          return;
-        }
-      } else {
-        const idx = coupons.findIndex(c => c.id === id);
-        if (idx >= 0) coupons[idx] = couponObj;
-        else coupons.unshift(couponObj);
-        saveCouponsLocal();
-        renderStorefrontCouponBanner();
-        renderAdminCoupons();
+          await setDoc(doc(firebaseDb, 'coupons', id), couponObj);
+        } catch (err) { console.error(err); }
       }
 
       resetCouponForm();
-      showToast(editingId ? `Updated coupon "${code}"` : `Added coupon "${code}"`);
+      renderStorefrontCouponBanner();
+      renderAdminCoupons();
+      showToast(editId ? 'Coupon updated' : 'Coupon added');
     }
 
-    function editCoupon(couponId) {
-      const c = coupons.find(item => item.id === couponId);
+    function editCoupon(id) {
+      const c = coupons.find(item => item.id === id);
       if (!c) return;
       document.getElementById('editingCouponId').value = c.id;
-      document.getElementById('couponCodeInput').value = c.code;
-      document.getElementById('couponPercentInput').value = c.percent;
+      document.getElementById('couponFormTitle').textContent = 'Edit Coupon';
+      document.getElementById('cancelEditCouponBtn').classList.remove('hidden');
+      document.getElementById('saveCouponSubmitBtn').innerHTML = '<i class="fa-solid fa-check mr-1"></i> Update Coupon';
+      document.getElementById('couponCodeInput').value = c.code || '';
+      document.getElementById('couponPercentInput').value = c.percent || 10;
       document.getElementById('couponMaxTkInput').value = c.maxTk || 0;
       document.getElementById('couponNoteInput').value = c.note || '';
       document.getElementById('couponActiveInput').checked = c.active !== false;
-      document.getElementById('couponFormTitle').textContent = `Editing Coupon: ${c.code}`;
-      document.getElementById('saveCouponSubmitBtn').innerHTML = `<i class="fa-solid fa-check mr-1"></i> Update Coupon`;
-      document.getElementById('cancelEditCouponBtn').classList.remove('hidden');
     }
 
     function resetCouponForm() {
       document.getElementById('editingCouponId').value = '';
-      document.getElementById('couponCodeInput').value = '';
-      document.getElementById('couponPercentInput').value = '';
-      document.getElementById('couponMaxTkInput').value = '';
-      document.getElementById('couponNoteInput').value = '';
-      document.getElementById('couponActiveInput').checked = true;
       document.getElementById('couponFormTitle').textContent = 'Create New Coupon';
-      document.getElementById('saveCouponSubmitBtn').innerHTML = `<i class="fa-solid fa-plus mr-1"></i> Add Coupon`;
       document.getElementById('cancelEditCouponBtn').classList.add('hidden');
+      document.getElementById('saveCouponSubmitBtn').innerHTML = '<i class="fa-solid fa-plus mr-1"></i> Add Coupon';
+      ['couponCodeInput', 'couponPercentInput', 'couponMaxTkInput', 'couponNoteInput'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      document.getElementById('couponActiveInput').checked = true;
     }
 
-    async function toggleCouponActive(couponId, isActive) {
-      const c = coupons.find(item => item.id === couponId);
+    async function toggleCouponActive(id, active) {
+      const c = coupons.find(item => item.id === id);
       if (!c) return;
-      c.active = Boolean(isActive);
-
+      c.active = Boolean(active);
+      saveCouponsLocal();
       if (isFirebaseConfigured && firebaseDb) {
         try {
-          await updateDoc(doc(firebaseDb, 'coupons', couponId), { active: c.active });
-        } catch (err) {
-          showToast('Failed to update coupon status', 'error');
-          return;
-        }
-      } else {
-        saveCouponsLocal();
-        renderStorefrontCouponBanner();
-        renderAdminCoupons();
+          await updateDoc(doc(firebaseDb, 'coupons', id), { active: c.active });
+        } catch (err) { console.error(err); }
       }
-      showToast(`${c.code} is now ${c.active ? 'visible to customers' : 'hidden'}`);
+      renderStorefrontCouponBanner();
+      renderAdminCoupons();
     }
 
-    async function deleteCoupon(couponId) {
-      const c = coupons.find(item => item.id === couponId);
-      if (!c) return;
-
+    async function deleteCoupon(id) {
+      coupons = coupons.filter(c => c.id !== id);
+      saveCouponsLocal();
       if (isFirebaseConfigured && firebaseDb) {
         try {
-          await deleteDoc(doc(firebaseDb, 'coupons', couponId));
-        } catch (err) {
-          showToast('Failed to delete coupon', 'error');
-          return;
-        }
-      } else {
-        coupons = coupons.filter(item => item.id !== couponId);
-        saveCouponsLocal();
-        renderStorefrontCouponBanner();
-        renderAdminCoupons();
+          await deleteDoc(doc(firebaseDb, 'coupons', id));
+        } catch (err) { console.error(err); }
       }
-      if (document.getElementById('editingCouponId').value === couponId) resetCouponForm();
-      showToast(`Deleted coupon "${c.code}"`);
+      renderStorefrontCouponBanner();
+      renderAdminCoupons();
+      showToast('Coupon removed');
     }
 
     function renderAdminCoupons() {
       const list = document.getElementById('adminCouponsList');
       if (!list) return;
-
       if (coupons.length === 0) {
-        list.innerHTML = `
-          <div class="p-6 rounded-2xl border border-dashed border-slate-200 text-center text-xs text-slate-500">
-            No coupons created yet. The coupon card is currently hidden on the customer storefront.
-          </div>
-        `;
+        list.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">No coupons created yet.</p>`;
         return;
       }
-
-      list.innerHTML = coupons.map(c => {
-        const capText = Number(c.maxTk || 0) > 0 ? `Max ${formatBDT(c.maxTk)}` : 'No max cap';
-        return `
-          <div class="p-3.5 rounded-2xl border border-slate-200 bg-white flex flex-wrap items-center justify-between gap-3">
-            <div class="space-y-0.5">
-              <div class="flex items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-lg bg-[#0B0B0E] text-[#E7C266] font-mono text-xs font-extrabold">${c.code}</span>
-                <span class="text-xs font-extrabold text-slate-900">${c.percent}% OFF</span>
-                <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 text-[11px] font-bold">${capText}</span>
-              </div>
-              ${c.note ? `<p class="text-[11px] text-slate-500">${c.note}</p>` : ''}
-            </div>
-
+      list.innerHTML = coupons.map(c => `
+        <div class="p-3.5 rounded-2xl border border-slate-200 bg-white flex items-center justify-between gap-3">
+          <div>
             <div class="flex items-center gap-2">
-              <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 cursor-pointer">
-                <input type="checkbox" ${c.active !== false ? 'checked' : ''} onchange="toggleCouponActive('${c.id}', this.checked)" class="w-3.5 h-3.5 accent-emerald-600" />
-                <span class="text-[11px] font-bold ${c.active !== false ? 'text-emerald-700' : 'text-slate-400'}">${c.active !== false ? 'Active' : 'Hidden'}</span>
-              </label>
-              <button type="button" onclick="editCoupon('${c.id}')" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold cursor-pointer" title="Edit Coupon">
-                <i class="fa-solid fa-pen-to-square"></i> Edit
-              </button>
-              <button type="button" onclick="deleteCoupon('${c.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer" title="Delete Coupon">
-                <i class="fa-solid fa-trash-can"></i>
-              </button>
+              <span class="px-2.5 py-0.5 rounded-md bg-amber-50 border border-amber-200 font-display font-extrabold text-xs text-amber-900">${c.code}</span>
+              <span class="text-xs font-bold text-emerald-700">${c.percent}% OFF${c.maxTk > 0 ? ` (Max ৳${c.maxTk})` : ''}</span>
             </div>
+            ${c.note ? `<p class="text-[11px] text-slate-500 mt-1">${c.note}</p>` : ''}
           </div>
-        `;
-      }).join('');
+          <div class="flex items-center gap-2 shrink-0">
+            <input type="checkbox" ${c.active !== false ? 'checked' : ''} onchange="toggleCouponActive('${c.id}', this.checked)" class="w-4 h-4 accent-emerald-600 cursor-pointer" title="Visible to customers" />
+            <button type="button" onclick="editCoupon('${c.id}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 text-xs font-bold text-slate-700 cursor-pointer">Edit</button>
+            <button type="button" onclick="deleteCoupon('${c.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 cursor-pointer"><i class="fa-solid fa-trash-can text-xs"></i></button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectCardSize(productId, size) {
+      selectedProductSizes[productId] = size;
+      renderStoreProducts();
+    }
+
+    function selectQuickViewSize(productId, size) {
+      selectedProductSizes[productId] = size;
+      window.quickViewSelectedSize = size;
+      openQuickView(productId);
     }
 
     // =========================================================================
@@ -1826,8 +2486,13 @@
     // =========================================================================
     function syncCategoryUI() {
       const allCats = getAllCategoriesList();
+      const visibleCats = getVisibleCategoriesList();
 
-      // 1. Add Product Category Dropdown
+      if (activeCategory !== 'All' && !isCategoryVisible(activeCategory)) {
+        activeCategory = 'All';
+      }
+
+      // 1. Add Product Category Dropdown (Admin always sees all categories)
       const addProdCatSelect = document.getElementById('newProdCategory');
       if (addProdCatSelect) {
         const prev = addProdCatSelect.value;
@@ -1835,13 +2500,13 @@
         if (allCats.includes(prev)) addProdCatSelect.value = prev;
       }
 
-      // 2. Storefront Filter Pills
+      // 2. Storefront Filter Pills (Only visible categories)
       renderCategoryTabs();
 
-      // 3. Top Header Category Links
+      // 3. Top Header Category Links (Only visible categories)
       const topNav = document.getElementById('topDynamicNavLinks');
       if (topNav) {
-        const navItems = ['All', ...allCats];
+        const navItems = ['All', ...visibleCats];
         topNav.innerHTML = navItems.map(cat => {
           const isMatch = activeCategory === cat && !saleOnlyMode && !wishlistOnlyMode;
           const label = cat === 'All' ? 'Home' : cat;
@@ -1864,17 +2529,87 @@
         }).join('');
       }
 
-      // 4. Footer Category Links
+      // 4. Visual Category Cards (Individually controlled by Admin)
+      const visualStrip = document.getElementById('visualCategoryStrip');
+      if (visualStrip) {
+        let visibleVisualCards = 0;
+        visualStrip.querySelectorAll('[data-visual-card]').forEach(card => {
+          const cardName = card.getAttribute('data-visual-card');
+          const show = isVisualCardVisible(cardName);
+          card.classList.toggle('hidden', !show);
+          if (show) visibleVisualCards += 1;
+        });
+        visualStrip.classList.toggle('hidden', visibleVisualCards === 0);
+      }
+
+      // 5. Footer Category Links (Only visible categories)
       const footerLinks = document.getElementById('footerCategoryLinks');
       if (footerLinks) {
         footerLinks.innerHTML = `
           <button onclick="switchView('store'); selectCategory('All');" class="hover:text-indigo-600 cursor-pointer">All Products</button>
-          ${allCats.map(cat => `<button onclick="switchView('store'); selectCategory('${cat.replace(/'/g, "\'")}');" class="hover:text-indigo-600 cursor-pointer">${cat}</button>`).join('')}
+          ${visibleCats.map(cat => `<button onclick="switchView('store'); selectCategory('${cat.replace(/'/g, "\'")}');" class="hover:text-indigo-600 cursor-pointer">${cat}</button>`).join('')}
         `;
       }
 
-      // 5. Admin Categories Manager List
+      // 6. Admin Categories Manager List & Visual Shortcut Cards List
       renderAdminCategoriesList();
+      renderAdminVisualCardsList();
+    }
+
+    function toggleVisualCardVisibility(cardName, shouldShow) {
+      hiddenVisualCards = hiddenVisualCards.filter(c => String(c).toLowerCase() !== String(cardName).toLowerCase());
+      if (!shouldShow) {
+        hiddenVisualCards.push(cardName);
+      }
+      saveCategoriesLocal();
+      syncCategoryUI();
+      showToast(`"${cardName}" card is now ${shouldShow ? 'shown' : 'hidden'} for customers`);
+    }
+
+    function renderAdminVisualCardsList() {
+      const container = document.getElementById('adminVisualCardsList');
+      if (!container) return;
+      container.innerHTML = VISUAL_SHORTCUT_CARDS.map(cardName => {
+        const visible = isVisualCardVisible(cardName);
+        const safeName = cardName.replace(/'/g, "\'");
+        return `
+          <label class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border ${visible ? 'border-emerald-200 bg-emerald-50/50' : 'border-slate-200 bg-slate-50'} cursor-pointer select-none">
+            <span class="text-xs font-bold ${visible ? 'text-slate-900' : 'text-slate-400 line-through'} truncate">${cardName}</span>
+            <input
+              type="checkbox"
+              ${visible ? 'checked' : ''}
+              onchange="toggleVisualCardVisibility('${safeName}', this.checked)"
+              class="w-3.5 h-3.5 accent-emerald-600 cursor-pointer shrink-0"
+            />
+          </label>
+        `;
+      }).join('');
+    }
+
+    async function toggleCategoryVisibility(catName, shouldShow) {
+      hiddenCategories = hiddenCategories.filter(c => String(c).toLowerCase() !== String(catName).toLowerCase());
+      if (!shouldShow) {
+        hiddenCategories.push(catName);
+      }
+      saveCategoriesLocal();
+
+      if (isFirebaseConfigured && firebaseDb) {
+        try {
+          const docId = 'cat-' + catName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+          const orderIdx = Math.max(1, getAllCategoriesList().indexOf(catName) + 1);
+          await setDoc(doc(firebaseDb, 'categories', docId), {
+            name: catName,
+            order: orderIdx,
+            visible: Boolean(shouldShow)
+          }, { merge: true });
+        } catch (err) {
+          console.error(err);
+        }
+      }
+
+      syncCategoryUI();
+      renderStoreProducts();
+      showToast(`${catName} is now ${shouldShow ? 'visible to customers' : 'hidden from customers'}`);
     }
 
     async function handleAddCategory(e) {
@@ -1895,7 +2630,7 @@
       if (isFirebaseConfigured && firebaseDb) {
         try {
           const docId = 'cat-' + rawName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-          await setDoc(doc(firebaseDb, 'categories', docId), { name: rawName, order: storeCategories.length });
+          await setDoc(doc(firebaseDb, 'categories', docId), { name: rawName, order: storeCategories.length, visible: true });
         } catch (err) {
           showToast('Saved locally; check Firestore categories rule', 'error');
         }
@@ -1913,8 +2648,10 @@
       const cleanName = updatedName.trim();
       if (!cleanName || cleanName === oldName) return;
 
+      const wasHidden = !isCategoryVisible(oldName);
       storeCategories = storeCategories.map(c => (c === oldName ? cleanName : c));
       if (!storeCategories.includes(cleanName)) storeCategories.push(cleanName);
+      hiddenCategories = hiddenCategories.map(c => (c === oldName ? cleanName : c));
       saveCategoriesLocal();
 
       products.forEach(p => {
@@ -1927,7 +2664,11 @@
           const oldDocId = 'cat-' + oldName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
           const newDocId = 'cat-' + cleanName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
           await deleteDoc(doc(firebaseDb, 'categories', oldDocId));
-          await setDoc(doc(firebaseDb, 'categories', newDocId), { name: cleanName, order: storeCategories.indexOf(cleanName) + 1 });
+          await setDoc(doc(firebaseDb, 'categories', newDocId), {
+            name: cleanName,
+            order: storeCategories.indexOf(cleanName) + 1,
+            visible: !wasHidden
+          });
           for (const p of products.filter(item => item.category === cleanName)) {
             await updateDoc(doc(firebaseDb, 'products', p.id), { category: cleanName });
           }
@@ -1949,6 +2690,7 @@
         return;
       }
       storeCategories = storeCategories.filter(c => c !== catName);
+      hiddenCategories = hiddenCategories.filter(c => c !== catName);
       saveCategoriesLocal();
 
       if (isFirebaseConfigured && firebaseDb) {
@@ -1975,13 +2717,23 @@
       container.innerHTML = allCats.map(cat => {
         const count = products.filter(p => p.category === cat).length;
         const safeCat = cat.replace(/'/g, "\'");
+        const visible = isCategoryVisible(cat);
         return `
-          <div class="px-4 py-3 flex items-center justify-between gap-2 bg-white hover:bg-slate-50">
-            <div>
-              <span class="font-bold text-xs sm:text-sm text-slate-900">${cat}</span>
-              <span class="ml-2 text-[11px] text-slate-400">(${count} ${count === 1 ? 'product' : 'products'})</span>
+          <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-2 bg-white hover:bg-slate-50">
+            <div class="min-w-0">
+              <span class="font-bold text-xs sm:text-sm ${visible ? 'text-slate-900' : 'text-slate-400 line-through'}">${cat}</span>
+              <span class="ml-1.5 text-[11px] text-slate-400">(${count})</span>
             </div>
-            <div class="flex items-center gap-1.5">
+            <div class="flex items-center gap-1.5 shrink-0">
+              <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 cursor-pointer" title="Toggle visibility for customers">
+                <input
+                  type="checkbox"
+                  ${visible ? 'checked' : ''}
+                  onchange="toggleCategoryVisibility('${safeCat}', this.checked)"
+                  class="w-3.5 h-3.5 accent-emerald-600 cursor-pointer"
+                />
+                <span class="text-[11px] font-bold ${visible ? 'text-emerald-700' : 'text-slate-400'}">${visible ? 'Show' : 'Hidden'}</span>
+              </label>
               <button type="button" onclick="renameCategory('${safeCat}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-[11px] font-bold cursor-pointer" title="Rename Category">
                 Edit
               </button>
@@ -2109,6 +2861,43 @@
       return `${baseUrl}#product=${encodeURIComponent(productId)}`;
     }
 
+    function openShareFallbackModal(productName, shareUrl) {
+      const modal = document.getElementById('nmShareFallbackModal');
+      const titleEl = document.getElementById('nmShareProductName');
+      const inputEl = document.getElementById('nmShareLinkInput');
+      if (!modal || !inputEl) return;
+      if (titleEl) titleEl.textContent = productName ? `Share "${productName}"` : 'Copy or share this link.';
+      inputEl.value = shareUrl;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => {
+        inputEl.focus();
+        inputEl.select();
+      }, 50);
+    }
+
+    function closeShareFallbackModal() {
+      const modal = document.getElementById('nmShareFallbackModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyShareFallbackInput() {
+      const inputEl = document.getElementById('nmShareLinkInput');
+      if (!inputEl) return;
+      inputEl.select();
+      inputEl.setSelectionRange(0, inputEl.value.length);
+      try {
+        const copied = document.execCommand('copy');
+        if (copied) {
+          showToast('Product link copied!');
+          return;
+        }
+      } catch (e) {}
+      showToast('Link selected — press Copy on your device');
+    }
+
     async function shareProductLink(productId) {
       const product = products.find(p => p.id === productId);
       if (!product) return;
@@ -2130,22 +2919,36 @@
         }
       }
 
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
+      if (navigator.clipboard && window.isSecureContext && typeof navigator.clipboard.writeText === 'function') {
+        try {
           await navigator.clipboard.writeText(shareUrl);
-        } else {
-          const tempInput = document.createElement('input');
-          tempInput.value = shareUrl;
-          document.body.appendChild(tempInput);
-          tempInput.select();
-          document.execCommand('copy');
-          document.body.removeChild(tempInput);
+          showToast('Product link copied! Share it with your friends.');
+          return;
+        } catch (err) {
+          console.warn('Clipboard write blocked, opening share fallback:', err);
         }
-        showToast('Product link copied! Share it with your friends.');
-      } catch (err) {
-        console.error('Copy link error:', err);
-        showToast('Could not copy link automatically', 'error');
       }
+
+      try {
+        const tempInput = document.createElement('input');
+        tempInput.value = shareUrl;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.focus();
+        tempInput.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        if (ok) {
+          showToast('Product link copied! Share it with your friends.');
+          return;
+        }
+      } catch (err) {
+        console.warn('execCommand copy blocked, opening share fallback:', err);
+      }
+
+      openShareFallbackModal(product.name, shareUrl);
     }
 
     function checkSharedProductHashRoute() {
@@ -2176,10 +2979,14 @@
       if (view === 'admin') {
         storeView.classList.add('hidden');
         adminView.classList.remove('hidden');
+        applyHeaderBarVisibility();
         renderAdminState();
       } else {
         adminView.classList.add('hidden');
         storeView.classList.remove('hidden');
+        applyHeaderBarVisibility();
+        renderHeroSlide();
+        restartHeroSlideshowTimer();
         renderStoreProducts();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2188,7 +2995,7 @@
     function renderCategoryTabs() {
       const container = document.getElementById('categoryTabs');
       if (!container) return;
-      const allCats = ['All', ...getAllCategoriesList()];
+      const allCats = ['All', ...getVisibleCategoriesList()];
       container.innerHTML = allCats.map(cat => {
         const isActive = activeCategory === cat;
         return `
@@ -2319,11 +3126,12 @@
       });
 
       let filtered = products.filter(p => {
+        const catVisible = isCategoryVisible(p.category);
         const matchesCat = activeCategory === 'All' || p.category === activeCategory;
         const matchesSearch = !searchQuery || p.name.toLowerCase().includes(searchQuery) || p.category.toLowerCase().includes(searchQuery);
         const matchesWishlist = !wishlistOnlyMode || wishlistIds.includes(p.id);
         const matchesSale = !saleOnlyMode || Number(p.discount || 0) > 0;
-        return matchesCat && matchesSearch && matchesWishlist && matchesSale;
+        return catVisible && matchesCat && matchesSearch && matchesWishlist && matchesSale;
       });
 
       if (sortBy === 'price-low') filtered.sort((a, b) => getFinalPrice(a) - getFinalPrice(b));
@@ -2347,6 +3155,7 @@
       grid.innerHTML = filtered.map(product => {
         const finalPrice = getFinalPrice(product);
         const hasDiscount = product.discount && product.discount > 0;
+        const savedAmount = hasDiscount ? Math.max(0, Number(product.price || 0) - finalPrice) : 0;
         const stockQty = Number(product.stock || 0);
         const inStock = stockQty > 0;
         const isLowStock = stockQty === 1 || stockQty === 2;
@@ -2358,11 +3167,11 @@
         if (sizes.length > 0) selectedProductSizes[product.id] = currentSize;
         const fallbackImg = `https://placehold.co/600x600/f5f4f0/475569?text=${encodeURIComponent(product.name)}`;
 
-        const topBadgeHtml = hasDiscount
-          ? `<span class="px-2.5 py-0.5 rounded-full bg-[#E11D48] text-white text-[10px] font-extrabold tracking-wide shadow-xs">${product.discount}% OFF</span>`
-          : product.freeDelivery
-          ? `<span class="px-2.5 py-0.5 rounded-full bg-[#16A34A] text-white text-[10px] font-extrabold tracking-wide shadow-xs">FREE DELIVERY</span>`
-          : `<span class="px-2.5 py-0.5 rounded-full bg-[#16A34A] text-white text-[10px] font-extrabold tracking-wide shadow-xs">NEW</span>`;
+        const topBadgeHtml = `
+          ${hasDiscount ? `<span class="px-2.5 py-0.5 rounded-full bg-[#E11D48] text-white text-[10px] font-extrabold tracking-wide shadow-xs">${product.discount}% OFF</span>` : ''}
+          ${product.freeDelivery ? `<span class="px-2.5 py-0.5 rounded-full bg-[#16A34A] text-white text-[10px] font-extrabold tracking-wide shadow-xs">FREE DELIVERY</span>` : ''}
+          ${(!hasDiscount && !product.freeDelivery) ? `<span class="px-2.5 py-0.5 rounded-full bg-[#16A34A] text-white text-[10px] font-extrabold tracking-wide shadow-xs">NEW</span>` : ''}
+        `;
 
         const sizeSelectorHtml = sizes.length > 0
           ? `<div class="mt-2 flex flex-wrap gap-1">
@@ -2393,7 +3202,7 @@
                 class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ${!inStock ? 'opacity-55 grayscale' : ''}"
               />
 
-              <div class="absolute top-2.5 left-2.5 flex flex-col gap-1">
+              <div class="absolute top-2.5 left-2.5 flex flex-col items-start gap-1">
                 ${topBadgeHtml}
               </div>
 
@@ -2445,26 +3254,43 @@
                 ${sizeSelectorHtml}
               </div>
 
-              <div class="mt-3 pt-2 flex items-center justify-between gap-2">
-                <div class="flex flex-wrap items-baseline gap-1.5 min-w-0">
+              <div class="mt-3 pt-2 flex items-center justify-between gap-1.5">
+                <div class="flex flex-wrap items-baseline gap-1 min-w-0">
                   <span class="font-display text-sm sm:text-base font-extrabold text-[#E11D48]">${formatBDT(finalPrice)}</span>
                   ${hasDiscount ? `<span class="text-[11px] font-medium text-slate-400 line-through">${formatBDT(product.price)}</span>` : ''}
+                  ${savedAmount > 0 ? `<span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">Save ${formatBDT(savedAmount)}</span>` : ''}
                 </div>
 
-                <button
-                  type="button"
-                  onclick="addToCart('${product.id}')"
-                  ${!inStock ? 'disabled' : ''}
-                  aria-label="${inStock ? 'Add to Cart' : 'Out of Stock'}"
-                  title="${inStock ? 'Add to Cart' : 'Out of Stock'}"
-                  class="w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition shadow-xs ${
-                    inStock
-                      ? 'bg-[#0B0B0E] hover:bg-[#C59B43] text-white hover:text-[#0B0B0E] cursor-pointer'
-                      : 'bg-slate-100 text-slate-400 cursor-not-allowed'
-                  }"
-                >
-                  <i class="fa-solid ${inStock ? 'fa-cart-shopping' : 'fa-ban'} text-xs"></i>
-                </button>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onclick="buyNowDirect('${product.id}')"
+                    ${!inStock ? 'disabled' : ''}
+                    title="${inStock ? 'Buy Now' : 'Out of Stock'}"
+                    class="px-2.5 h-9 rounded-full text-[11px] font-extrabold transition shadow-xs ${
+                      inStock
+                        ? 'bg-gradient-to-r from-[#E9C66B] to-[#CFA042] hover:from-[#F2D483] hover:to-[#DCAD4D] text-[#0B0B0E] cursor-pointer'
+                        : 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                    }"
+                  >
+                    Buy
+                  </button>
+
+                  <button
+                    type="button"
+                    onclick="addToCart('${product.id}')"
+                    ${!inStock ? 'disabled' : ''}
+                    aria-label="${inStock ? 'Add to Cart' : 'Out of Stock'}"
+                    title="${inStock ? 'Add to Cart' : 'Out of Stock'}"
+                    class="w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition shadow-xs ${
+                      inStock
+                        ? 'bg-[#0B0B0E] hover:bg-[#C59B43] text-white hover:text-[#0B0B0E] cursor-pointer'
+                        : 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                    }"
+                  >
+                    <i class="fa-solid ${inStock ? 'fa-cart-shopping' : 'fa-ban'} text-xs"></i>
+                  </button>
+                </div>
               </div>
             </div>
           </article>
@@ -2478,6 +3304,7 @@
 
       const finalPrice = getFinalPrice(product);
       const hasDiscount = product.discount && product.discount > 0;
+      const savedAmount = hasDiscount ? Math.max(0, Number(product.price || 0) - finalPrice) : 0;
       const stockQty = Number(product.stock || 0);
       const inStock = stockQty > 0;
       const isLowStock = stockQty === 1 || stockQty === 2;
@@ -2490,7 +3317,7 @@
 
       const qvSizeHtml = sizes.length > 0
         ? `<div class="mt-4">
-             <span class="block text-xs font-bold text-slate-700 mb-2">Select Size</span>
+             <span class="block text-xs font-bold text-slate-700 mb-2">Select Size / Color</span>
              <div class="flex flex-wrap gap-2">
                ${sizes.map(sz => {
                  const active = sz === quickViewSelectedSize;
@@ -2511,19 +3338,28 @@
         : '';
 
       const stockNoticeHtml = !inStock
-        ? `<div class="mt-5 p-3 rounded-xl bg-rose-50 border border-rose-200/80 flex items-center gap-2 text-xs font-bold text-rose-600">
+        ? `<div class="mt-4 p-3 rounded-xl bg-rose-50 border border-rose-200/80 flex items-center gap-2 text-xs font-bold text-rose-600">
              <i class="fa-solid fa-circle-xmark"></i>
              <span>Out of Stock</span>
            </div>`
         : isLowStock
-        ? `<div class="mt-5 p-3 rounded-xl bg-amber-50 border border-amber-200/80 flex items-center gap-2 text-xs font-bold text-amber-700">
+        ? `<div class="mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200/80 flex items-center gap-2 text-xs font-bold text-amber-700">
              <i class="fa-solid fa-fire-flame-curved text-amber-600"></i>
              <span>Only ${stockQty} left in stock!</span>
            </div>`
+        : product.freeDelivery
+        ? `<div class="mt-4 p-3 rounded-xl bg-emerald-50/70 border border-emerald-200/80 flex items-center gap-2 text-xs font-semibold text-emerald-700">
+             <i class="fa-solid fa-truck-fast"></i>
+             <span>Free Delivery</span>
+           </div>`
         : '';
 
+      const descriptionText = (product.description && String(product.description).trim())
+        ? String(product.description).trim()
+        : 'Premium quality NextMart product with Cash on Delivery nationwide.';
+
       document.getElementById('quickViewContent').innerHTML = `
-        <div class="bg-slate-100 aspect-square md:aspect-auto">
+        <div class="bg-slate-100 aspect-square md:aspect-auto md:min-h-[340px]">
           <img
             src="${product.image || fallbackImg}"
             alt="${product.name}"
@@ -2533,40 +3369,58 @@
         </div>
         <div class="p-6 sm:p-8 flex flex-col justify-between">
           <div>
-            <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">${product.category}</span>
-            <h2 class="font-display text-2xl font-extrabold text-slate-900 mt-3">${product.name}</h2>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">${product.category}</span>
+              ${product.freeDelivery ? '<span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">Free Delivery</span>' : ''}
+            </div>
+            <h2 class="font-display text-2xl font-extrabold text-slate-900 mt-3 leading-snug">${product.name}</h2>
 
-            <div class="flex items-baseline gap-2.5 mt-3">
-              <span class="font-display text-2xl font-extrabold text-indigo-600">${formatBDT(finalPrice)}</span>
-              ${hasDiscount ? `<span class="text-sm text-slate-400 line-through">${formatBDT(product.price)}</span>` : ''}
-              ${hasDiscount ? `<span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-700 text-xs font-bold">${product.discount}% OFF</span>` : ''}
+            <div class="mt-2.5 flex flex-wrap items-baseline gap-2.5">
+              <span class="font-display text-2xl font-extrabold text-[#B88A34]">${formatBDT(finalPrice)}</span>
+              ${hasDiscount ? `<span class="text-sm font-medium text-slate-400 line-through">${formatBDT(product.price)}</span>` : ''}
+              ${hasDiscount ? `<span class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 text-xs font-extrabold">${product.discount}% OFF</span>` : ''}
+              ${savedAmount > 0 ? `<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-extrabold">Save ${formatBDT(savedAmount)}</span>` : ''}
             </div>
 
-            <p class="mt-4 text-sm text-slate-600 leading-relaxed">
-              ${product.description || 'Quality item from NextMart Bangladesh.'}
+            <p class="mt-3.5 text-xs sm:text-sm text-slate-600 leading-relaxed whitespace-pre-line">
+              ${descriptionText}
             </p>
 
             ${qvSizeHtml}
             ${stockNoticeHtml}
           </div>
 
-          <div class="mt-6 flex items-center gap-2.5">
+          <div class="mt-6 flex flex-wrap items-center gap-2">
             <button
-              onclick="addToCart('${product.id}', quickViewSelectedSize); closeQuickView();"
+              type="button"
+              onclick="buyNowDirect('${product.id}', window.quickViewSelectedSize); closeQuickView();"
               ${!inStock ? 'disabled' : ''}
-              class="flex-1 py-3.5 px-4 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 ${
+              class="flex-1 min-w-[125px] py-3.5 px-4 rounded-xl font-extrabold text-sm transition flex items-center justify-center gap-2 ${
+                inStock
+                  ? 'bg-[#0B0B0E] hover:bg-[#1E1E24] text-white cursor-pointer shadow-md'
+                  : 'bg-slate-200 text-slate-400 cursor-not-allowed'
+              }"
+            >
+              <i class="fa-solid fa-bolt text-[#E7C266]"></i>
+              <span>${inStock ? 'Buy Now' : 'Out of Stock'}</span>
+            </button>
+            <button
+              type="button"
+              onclick="addToCart('${product.id}', window.quickViewSelectedSize); closeQuickView();"
+              ${!inStock ? 'disabled' : ''}
+              class="flex-1 min-w-[145px] py-3.5 px-4 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 ${
                 inStock
                   ? 'bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer shadow-md'
                   : 'bg-slate-200 text-slate-400 cursor-not-allowed'
               }"
             >
               <i class="fa-solid fa-bag-shopping"></i>
-              <span>${inStock ? 'Add to Shopping Cart' : 'Out of Stock'}</span>
+              <span>${inStock ? 'Add to Cart' : 'Out of Stock'}</span>
             </button>
             <button
               type="button"
               onclick="shareProductLink('${product.id}')"
-              class="py-3.5 px-4 rounded-xl border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 text-slate-800 hover:text-emerald-700 font-bold text-sm transition flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
+              class="py-3.5 px-3.5 rounded-xl border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 text-slate-800 hover:text-emerald-700 font-bold text-sm transition flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
               title="Copy or Share Product Link"
             >
               <i class="fa-solid fa-share-nodes"></i>
@@ -2616,6 +3470,24 @@
       renderCartDrawer();
       const sizeTag = chosenSize ? ` (Size: ${chosenSize})` : '';
       showToast(`Added "${product.name}"${sizeTag} to cart`);
+    }
+
+    function buyNowDirect(productId, explicitSize = '') {
+      const product = products.find(p => p.id === productId);
+      if (!product || Number(product.stock || 0) <= 0) {
+        showToast('This product is out of stock', 'error');
+        return;
+      }
+
+      const sizes = parseSizes(product.sizes);
+      const chosenSize = sizes.length > 0
+        ? (explicitSize || selectedProductSizes[productId] || sizes[0])
+        : '';
+
+      cart = [{ productId, size: chosenSize, qty: 1 }];
+      saveCart();
+      renderCartDrawer();
+      openCheckoutModal();
     }
 
     function updateCartQty(productId, delta, size = '') {
@@ -2941,8 +3813,11 @@
     function applyDeliveryLabelsAndTotals() {
       const dhakaAmt = Number(deliverySettings.dhaka ?? 60);
       const outsideAmt = Number(deliverySettings.outside ?? 120);
+      const deliverySummary = `Dhaka: ${formatBDT(dhakaAmt)} | Outside Dhaka: ${formatBDT(outsideAmt)}`;
       const annEl = document.getElementById('announcementDeliveryText');
-      if (annEl) annEl.textContent = `Dhaka: ${formatBDT(dhakaAmt)} | Outside Dhaka: ${formatBDT(outsideAmt)}`;
+      if (annEl) annEl.textContent = deliverySummary;
+      const annDupEl = document.getElementById('announcementDeliveryTextDup');
+      if (annDupEl) annDupEl.textContent = deliverySummary;
       const rangeEl = document.getElementById('cartDeliveryRange');
       if (rangeEl) rangeEl.textContent = `${formatBDT(dhakaAmt)} / ${formatBDT(outsideAmt)}`;
       const optDhaka = document.getElementById('zoneOptDhaka');
@@ -2999,8 +3874,8 @@
     }
 
     async function sendAdminTelegramOrderAlert(order) {
-      const botToken = "9189492882:AAGwBacR0qWmabdOYsSIb9EIWPLZtXGIZy0";
-      const chatId = "-1005817316079";
+      const botToken = "9140437436:AAGP9Lsrk3jOv3aEkSQv9UJk4wLFiGDwmxA";
+      const chatId = "8823016959";
 
       const itemsSummary = (order.items || [])
         .map(i => `  - ${i.qty}x ${i.name}${i.size ? ` (Size: ${i.size})` : ''} — ৳${(i.unitPrice || 0) * i.qty}`)
@@ -3119,11 +3994,14 @@
           showToast('Could not submit order. Please try again.', 'error');
           return;
         }
-      } else {
-        orders.unshift(newOrder);
-        saveProductsLocal();
-        saveOrdersLocal();
       }
+      if (!orders.some(o => o.id === orderId)) {
+        orders.unshift(newOrder);
+      }
+      saveProductsLocal();
+      saveOrdersLocal();
+      updateAdminKPIs();
+      renderAdminOrders();
 
       await sendAdminTelegramOrderAlert(newOrder);
       nmOnOrderCreated(newOrder);
@@ -3213,6 +4091,7 @@
       syncCategoryUI();
       updateAdminKPIs();
       renderAdminInventory();
+      renderAdminSlides();
       renderAdminCoupons();
       renderAdminOrders();
       applyDeliveryLabelsAndTotals();
@@ -3220,11 +4099,13 @@
 
     function switchAdminTab(tab) {
       const prodSec = document.getElementById('adminProductsSection');
+      const banSec = document.getElementById('adminBannersSection');
       const cpnSec = document.getElementById('adminCouponsSection');
       const ordSec = document.getElementById('adminOrdersSection');
       const cloudSec = document.getElementById('adminCloudSection');
 
       const btnProd = document.getElementById('adminTabProductsBtn');
+      const btnBan = document.getElementById('adminTabBannersBtn');
       const btnCpn = document.getElementById('adminTabCouponsBtn');
       const btnOrd = document.getElementById('adminTabOrdersBtn');
       const btnCloud = document.getElementById('adminTabCloudBtn');
@@ -3233,23 +4114,33 @@
       const inactiveBtnClass = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer shrink-0';
 
       prodSec.classList.add('hidden');
+      banSec.classList.add('hidden');
       cpnSec.classList.add('hidden');
       ordSec.classList.add('hidden');
       cloudSec.classList.add('hidden');
 
       btnProd.className = inactiveBtnClass;
+      btnBan.className = inactiveBtnClass;
       btnCpn.className = inactiveBtnClass;
       btnOrd.className = inactiveBtnClass;
       btnCloud.className = inactiveBtnClass;
 
-      if (tab === 'coupons') {
+      if (tab === 'banners') {
+        banSec.classList.remove('hidden');
+        btnBan.className = activeBtnClass;
+        renderAdminSlides();
+      } else if (tab === 'coupons') {
         cpnSec.classList.remove('hidden');
         btnCpn.className = activeBtnClass;
         renderAdminCoupons();
         renderAdminCategoriesList();
+        renderAdminVisualCardsList();
       } else if (tab === 'orders') {
         ordSec.classList.remove('hidden');
         btnOrd.className = activeBtnClass;
+        orders = JSON.parse(localStorage.getItem('nextmart_orders_v1')) || orders;
+        updateAdminKPIs();
+        renderAdminOrders();
       } else if (tab === 'cloud') {
         cloudSec.classList.remove('hidden');
         btnCloud.className = activeBtnClass;
@@ -3511,24 +4402,35 @@
         ? `<img
             src="${INVOICE_LOGO_URL}"
             alt="NextMart Logo"
-            class="h-12 w-12 rounded-xl object-contain border border-slate-200 bg-white p-1 shrink-0"
+            class="h-10 w-10 rounded-xl object-contain border border-slate-200 bg-white p-1 shrink-0"
           />`
-        : `<svg class="w-11 h-11 shrink-0" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M17 17V13C17 9.13401 20.134 6 24 6C27.866 6 31 9.13401 31 13V17" stroke="#C59B43" stroke-width="3.2" stroke-linecap="round"/>
-            <rect x="9" y="15" width="30" height="27" rx="6" fill="#C59B43"/>
-            <path d="M18 33V22L24 30L30 22V33" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        : `<svg class="w-9 h-9 shrink-0" viewBox="0 0 64 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 15C20 10.0294 24.0294 6 29 6C33.9706 6 38 10.0294 38 15V19H20V15Z" stroke="#EAB308" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M12 19C12 17.3431 13.3431 16 15 16H43C44.6569 16 46 17.3431 46 19L48.5 47.5C48.6458 49.1566 47.3389 50.58 45.675 50.58H12.325C10.6611 50.58 9.35423 49.1566 9.5 47.5L12 19Z" fill="url(#nm_invoice_bag_grad)"/>
+            <path d="M19.5 43V25.5L36.5 43V25.5" stroke="#0B0B0E" stroke-width="5.6" stroke-linecap="square" stroke-linejoin="miter"/>
+            <path d="M4.5 44.5C11.5 52.5 29.5 54.5 51.5 41.5C33.5 49.5 16.5 48.5 9.5 41.5L4.5 44.5Z" fill="#EAB308"/>
+            <defs>
+              <linearGradient id="nm_invoice_bag_grad" x1="12" y1="16" x2="46" y2="50.58" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FDE047"/>
+                <stop offset="0.55" stop-color="#EAB308"/>
+                <stop offset="1" stop-color="#CA8A04"/>
+              </linearGradient>
+            </defs>
           </svg>`;
 
       container.innerHTML = `
         <!-- TOP HEADER: LOGO + NEXTMART TEXT + SUPPORT PHONE -->
         <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-4">
-          <div class="flex items-center gap-3.5">
+          <div class="flex items-center gap-3">
             ${invoiceBrandLogoHtml}
             <div>
-              <div class="font-display text-2xl font-extrabold tracking-tight text-slate-900 leading-none">
-                Next<span class="text-amber-600">Mart</span>
+              <div class="font-display italic text-xl font-extrabold leading-none text-slate-900">
+                Next<span class="text-[#CA8A04]">Mart</span>
               </div>
-              <p class="text-xs text-slate-700 font-semibold mt-1">
+              <p class="text-[10px] font-semibold italic text-slate-600 leading-none mt-1">
+                ${INVOICE_SLOGAN}
+              </p>
+              <p class="text-xs text-slate-700 font-semibold mt-1.5">
                 Support / WhatsApp: ${INVOICE_SUPPORT_PHONE}
               </p>
               <p class="text-[11px] text-slate-500">Cash on Delivery • Official Order Invoice</p>
@@ -3702,14 +4604,23 @@
     function resetDemoData() {
       products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
       storeCategories = [...DEFAULT_CATEGORIES];
+      hiddenCategories = [];
+      hiddenVisualCards = [];
+      heroSlides = JSON.parse(JSON.stringify(DEFAULT_HERO_SLIDES));
+      slideshowIntervalMs = 4000;
+      currentSlideIndex = 0;
+      localStorage.setItem(NM_SLIDE_INTERVAL_KEY, '4000');
       coupons = [];
       orders = [];
       cart = [];
       saveProductsLocal();
       saveCategoriesLocal();
+      saveSlidesLocal();
       saveCouponsLocal();
       saveOrdersLocal();
       saveCart();
+      renderHeroSlide();
+      restartHeroSlideshowTimer();
       renderStorefrontCouponBanner();
       renderAdminState();
       renderStoreProducts();
@@ -3725,6 +4636,9 @@
       openQuickView,
       closeQuickView,
       shareProductLink,
+      openShareFallbackModal,
+      closeShareFallbackModal,
+      copyShareFallbackInput,
       toggleWishlist,
       toggleWishlistFilter,
       showSaleDeals,
@@ -3732,6 +4646,7 @@
       selectCardSize,
       selectQuickViewSize,
       addToCart,
+      buyNowDirect,
       updateCartQty,
       toggleCartDrawer,
       openCheckoutModal,
@@ -3747,6 +4662,20 @@
       handleAddProduct,
       updateProductField,
       deleteProduct,
+      updateOrderStatus,
+      printOrderInvoice,
+      closeInvoiceModal,
+      resetDemoData,
+      handleFooterSecretTap,
+      exitStaffLogin,
+      nmOpenTrackModal,
+      nmCloseTrackModal,
+      nmLookupOrder,
+      nmClearAddress,
+      handlePhotoFileSelect,
+      handleImageUrlInput,
+      clearUploadedPhoto,
+      saveDeliverySettings,
       handleSaveCoupon,
       editCoupon,
       resetCouponForm,
@@ -3755,58 +4684,62 @@
       handleAddCategory,
       renameCategory,
       deleteCategory,
-      updateOrderStatus,
-      printOrderInvoice,
-      closeInvoiceModal,
-      saveDeliverySettings,
-      resetDemoData,
-      handleFooterSecretTap,
-      exitStaffLogin,
-      handlePhotoFileSelect,
-      handleImageUrlInput,
-      clearUploadedPhoto,
-      nmClearAddress,
-      nmOpenTrackModal,
-      nmCloseTrackModal,
-      nmLookupOrder
+      toggleCategoryVisibility,
+      toggleVisualCardVisibility,
+      goToHeroSlide,
+      nextHeroSlide,
+      prevHeroSlide,
+      pauseHeroSlideshow,
+      resumeHeroSlideshow,
+      updateSlideshowInterval,
+      handleSlideImageUpload,
+      handleSaveHeroSlide,
+      editHeroSlide,
+      resetSlideForm,
+      toggleHeroSlideActive,
+      deleteHeroSlide
     });
 
     function nmUpdateCustomerPreview() {
-      const nameVal = (document.getElementById('custName')?.value || '').trim();
-      const phoneVal = (document.getElementById('custPhone')?.value || '').trim();
-      const zoneSel = document.getElementById('custZone');
-      const zoneText = zoneSel ? zoneSel.options[zoneSel.selectedIndex]?.text || '' : '';
-      const addrVal = (document.getElementById('custAddress')?.value || '').trim();
+      const nameVal = document.getElementById("custName")?.value.trim() || "—";
+      const phoneVal = document.getElementById("custPhone")?.value.trim() || "No phone yet";
+      const zoneEl = document.getElementById("custZone");
+      const zoneLabel = zoneEl?.value === "outside" ? "Outside Dhaka" : "Inside Dhaka";
+      const addrVal = document.getElementById("custAddress")?.value.trim() || "—";
 
-      const nameEl = document.getElementById('nmPreviewName');
-      const metaEl = document.getElementById('nmPreviewMeta');
-      const addrEl = document.getElementById('nmPreviewAddress');
+      const nameOut = document.getElementById("nmPreviewName");
+      const metaOut = document.getElementById("nmPreviewMeta");
+      const addrOut = document.getElementById("nmPreviewAddress");
 
-      if (nameEl) nameEl.textContent = nameVal || 'Not entered yet';
-      if (metaEl) {
-        const parts = [phoneVal, zoneText].filter(Boolean);
-        metaEl.textContent = parts.length ? parts.join(' • ') : 'Not entered yet';
-      }
-      if (addrEl) addrEl.textContent = addrVal || 'Not entered yet';
+      if (nameOut) nameOut.textContent = nameVal;
+      if (metaOut) metaOut.textContent = `${phoneVal} • ${zoneLabel}`;
+      if (addrOut) addrOut.textContent = addrVal;
     }
 
-    ['custName', 'custPhone', 'custZone', 'custAddress'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) {
-        el.addEventListener('input', nmUpdateCustomerPreview);
-        el.addEventListener('change', nmUpdateCustomerPreview);
-      }
-    });
+    function nmBindAutoSaveAddress() {
+      ["custName", "custPhone", "custZone", "custAddress"].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener("change", () => { nmSaveAddress(); nmUpdateCustomerPreview(); });
+        el.addEventListener("blur", () => { nmSaveAddress(); nmUpdateCustomerPreview(); });
+        el.addEventListener("input", () => { nmUpdateCustomerPreview(); });
+      });
+    }
 
-    syncCategoryUI();
-    renderStorefrontCouponBanner();
-    renderStoreProducts();
-    updateCartBadge();
-    updateWishlistBadge();
-    applyDeliveryLabelsAndTotals();
-    nmUpdateCustomerPreview();
-    checkSecretHashRoute();
-    checkSharedProductHashRoute();
+    document.addEventListener('DOMContentLoaded', () => {
+      syncCategoryUI();
+      renderHeroSlide();
+      restartHeroSlideshowTimer();
+      renderStorefrontCouponBanner();
+      renderStoreProducts();
+      updateCartBadge();
+      updateWishlistBadge();
+      applyDeliveryLabelsAndTotals();
+      applyHeaderBarVisibility();
+      nmBindAutoSaveAddress();
+      checkSecretHashRoute();
+      checkSharedProductHashRoute();
+    });
   </script>
 </body>
 </html>
