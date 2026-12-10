@@ -1676,68 +1676,7 @@
     const DEFAULT_CATEGORIES = ['Fashion', 'Gadgets', 'Sneakers', 'Headphones', 'Smartwatch', 'Accessories'];
     const VISUAL_SHORTCUT_CARDS = ['Fashion', 'Sneakers', 'Gadgets', 'Headphones', 'Smartwatch', 'Accessories'];
 
-    const DEFAULT_PRODUCTS = [
-      {
-        id: 'nm-101',
-        name: 'Titan Classic Leather Watch',
-        category: 'Watches',
-        price: 1850,
-        discount: 3,
-        stock: 14,
-        freeDelivery: true,
-        sizes: ['Brown', 'Black'],
-        image: 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=700&q=80',
-        description: 'Water-resistant analog wristwatch with genuine stitched leather strap and luminous hands.'
-      },
-      {
-        id: 'nm-102',
-        name: 'Essential Heavyweight Hoodie',
-        category: 'Fashion',
-        price: 1650,
-        discount: 15,
-        stock: 22,
-        freeDelivery: false,
-        sizes: ['M', 'L', 'XL'],
-        image: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80',
-        description: '380 GSM brushed cotton fleece hoodie engineered for all-day comfort and clean drape.'
-      },
-      {
-        id: 'nm-103',
-        name: 'AeroRun Crimson Sneakers',
-        category: 'Sneakers',
-        price: 2950,
-        discount: 12,
-        stock: 10,
-        freeDelivery: true,
-        sizes: ['40', '41', '42', '43'],
-        image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80',
-        description: 'Ultra-lightweight breathable mesh runner with responsive foam midsole cushioning.'
-      },
-      {
-        id: 'nm-104',
-        name: 'Studio ANC Wireless Headphones',
-        category: 'Headphones',
-        price: 3400,
-        discount: 18,
-        stock: 9,
-        freeDelivery: true,
-        sizes: ['Matte Black', 'Champagne'],
-        image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=80',
-        description: 'Active noise cancellation, 40-hour battery life, and deep studio-tuned acoustic drivers.'
-      },
-      {
-        id: 'nm-105',
-        name: 'Apex AMOLED Smartwatch',
-        category: 'Smartwatch',
-        price: 3890,
-        discount: 10,
-        stock: 15,
-        freeDelivery: true,
-        sizes: ['44mm Black', '44mm Gold'],
-        image: 'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=700&q=80',
-        description: 'Always-on AMOLED display, Bluetooth calling, heart-rate & SpO2 tracking, IP68 waterproof.'
-      }
-    ];
+    const DEFAULT_PRODUCTS = [];
 
     const DEFAULT_HERO_SLIDES = [
       {
@@ -2515,7 +2454,7 @@
             <button
               type="button"
               data-nav-cat="${cat}"
-              onclick="switchView('store'); selectCategory('${cat.replace(/'/g, "\'")}');"
+              onclick="switchView('store'); selectCategory('${cat.replace(/'/g, "\\'")}');"
               class="${
                 isMatch
                   ? 'nm-top-nav-link inline-flex items-center gap-1.5 py-1.5 px-1 text-[#B88A34] border-b-2 border-[#C59B43] whitespace-nowrap shrink-0 transition cursor-pointer'
@@ -2547,7 +2486,7 @@
       if (footerLinks) {
         footerLinks.innerHTML = `
           <button onclick="switchView('store'); selectCategory('All');" class="hover:text-indigo-600 cursor-pointer">All Products</button>
-          ${visibleCats.map(cat => `<button onclick="switchView('store'); selectCategory('${cat.replace(/'/g, "\'")}');" class="hover:text-indigo-600 cursor-pointer">${cat}</button>`).join('')}
+          ${visibleCats.map(cat => `<button onclick="switchView('store'); selectCategory('${cat.replace(/'/g, "\\'")}');" class="hover:text-indigo-600 cursor-pointer">${cat}</button>`).join('')}
         `;
       }
 
@@ -2571,7 +2510,7 @@
       if (!container) return;
       container.innerHTML = VISUAL_SHORTCUT_CARDS.map(cardName => {
         const visible = isVisualCardVisible(cardName);
-        const safeName = cardName.replace(/'/g, "\'");
+        const safeName = cardName.replace(/'/g, "\\'");
         return `
           <label class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border ${visible ? 'border-emerald-200 bg-emerald-50/50' : 'border-slate-200 bg-slate-50'} cursor-pointer select-none">
             <span class="text-xs font-bold ${visible ? 'text-slate-900' : 'text-slate-400 line-through'} truncate">${cardName}</span>
@@ -2716,7 +2655,7 @@
 
       container.innerHTML = allCats.map(cat => {
         const count = products.filter(p => p.category === cat).length;
-        const safeCat = cat.replace(/'/g, "\'");
+        const safeCat = cat.replace(/'/g, "\\'");
         const visible = isCategoryVisible(cat);
         return `
           <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-2 bg-white hover:bg-slate-50">
@@ -3000,7 +2939,7 @@
         const isActive = activeCategory === cat;
         return `
           <button
-            onclick="selectCategory('${cat.replace(/'/g, "\'")}')"
+            onclick="selectCategory('${cat.replace(/'/g, "\\'")}')"
             class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer ${
               isActive
                 ? 'bg-slate-900 text-white'
@@ -3874,52 +3813,69 @@
     }
 
     async function sendAdminTelegramOrderAlert(order) {
-      const botToken = "9140437436:AAGP9Lsrk3jOv3aEkSQv9UJk4wLFiGDwmxA";
-      const chatId = "8823016959";
+      const botToken = "9189492882:AAGwBacR0qWmabdOYsSIb9EIWPLZtXGIZy0";
+      const chatId = "-1005817316079";
 
       const itemsSummary = (order.items || [])
         .map(i => `  - ${i.qty}x ${i.name}${i.size ? ` (Size: ${i.size})` : ''} — ৳${(i.unitPrice || 0) * i.qty}`)
         .join("\n");
 
       const couponText = order.couponCode && Number(order.couponDiscount || 0) > 0
-        ? `\n• *Coupon:* ${order.couponCode} (-৳${order.couponDiscount})`
+        ? `\n• Coupon: ${order.couponCode} (-৳${order.couponDiscount})`
         : '';
 
       const text = [
-        `🛍️ *New NextMart Order!*`,
-        `• *Order ID:* #${order.id || "N/A"}`,
-        `• *Customer:* ${order.customerName || "Guest"} (${order.phone || "No phone"})`,
-        `• *Zone:* ${order.zone || "N/A"}`,
-        `• *Address:* ${order.address || "N/A"}`,
-        `• *Items:*`,
+        `New NextMart Order!`,
+        `• Order ID: #${order.id || "N/A"}`,
+        `• Customer: ${order.customerName || "Guest"} (${order.phone || "No phone"})`,
+        `• Zone: ${order.zone || "N/A"}`,
+        `• Address: ${order.address || "N/A"}`,
+        `• Items:`,
         (itemsSummary || "  - N/A") + couponText,
-        `• *Total (COD):* ৳${order.total || 0}`,
-        `• *Status:* ${order.status || "Pending"}`
+        `• Total (COD): ৳${order.total || 0}`,
+        `• Status: ${order.status || "Pending"}`
       ].join("\n");
 
-      const url = `https://api.telegram.org/bot${botToken}/sendMessage`;
+      const postUrl = `https://api.telegram.org/bot${botToken}/sendMessage`;
 
       try {
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 5000);
-        const response = await fetch(url, {
+        const timeoutId = setTimeout(() => controller.abort(), 10000);
+        const response = await fetch(postUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           signal: controller.signal,
           body: JSON.stringify({
             chat_id: chatId,
-            text: text,
-            parse_mode: "Markdown"
+            text: text
           })
         });
         clearTimeout(timeoutId);
 
-        if (!response.ok) {
-          console.error("Telegram alert failed:", await response.text());
+        if (response.ok) {
+          console.log("Telegram order alert sent via POST");
+          return true;
         }
+
+        const errBody = await response.text();
+        console.warn("Telegram POST non-OK response, trying GET fallback:", response.status, errBody);
       } catch (err) {
-        console.error("Network error sending Telegram alert:", err);
+        console.warn("Telegram POST failed, trying GET fallback:", err);
       }
+
+      try {
+        const getUrl = `https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${encodeURIComponent(chatId)}&text=${encodeURIComponent(text)}`;
+        const fallbackResp = await fetch(getUrl, { method: "GET" });
+        if (fallbackResp.ok) {
+          console.log("Telegram order alert sent via GET fallback");
+          return true;
+        }
+        console.error("Telegram GET fallback failed:", fallbackResp.status, await fallbackResp.text());
+      } catch (fallbackErr) {
+        console.error("Network error sending Telegram alert (GET fallback):", fallbackErr);
+      }
+
+      return false;
     }
 
     let isSubmittingOrder = false;
@@ -4557,38 +4513,38 @@
           : '';
 
         return `
-          <div class="p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div class="space-y-1">
+          <div class="p-6 hover:bg-slate-50/70 transition flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1.5">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="font-display font-extrabold text-slate-900 text-sm">${order.id}</span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${badgeColor}">${order.status}</span>
-                <span class="text-xs text-slate-400">${order.createdAt}</span>
-              </div>
-              <p class="text-sm font-semibold text-slate-800">${order.customerName} • <span class="text-indigo-600">${order.phone}</span></p>
-              <p class="text-xs text-slate-500">${order.address} (${order.zone})</p>
-              <div class="pt-1 flex flex-wrap gap-1.5">
-                ${order.items.map(i => `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-medium">${i.qty}× ${i.name}${i.size ? ` (Size: ${i.size})` : ''}</span>`).join('')}
+                <span class="font-display font-extrabold text-sm text-slate-900">${order.id}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${badgeColor}">${order.status}</span>
                 ${couponBadge}
+                <span class="text-xs text-slate-400">${order.createdAt || ''}</span>
+              </div>
+              <p class="text-sm font-bold text-slate-800">${order.customerName} <span class="text-slate-500 font-normal">• ${order.phone}</span></p>
+              <p class="text-xs text-slate-600"><i class="fa-solid fa-location-dot text-slate-400 mr-1"></i> ${order.address} <span class="font-semibold text-indigo-600">(${order.zone})</span></p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                ${(order.items || []).map(i => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">${i.name}${i.size ? ` <strong class="text-indigo-700">[${i.size}]</strong>` : ''} &times; ${i.qty}</span>`).join('')}
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between md:justify-end gap-3 pt-3 md:pt-0 border-t md:border-t-0 border-slate-100">
-              <div class="text-left md:text-right mr-1">
-                <span class="block text-[11px] text-slate-400">COD Total</span>
-                <span class="font-display text-lg font-extrabold text-slate-900">${formatBDT(order.total)}</span>
+            <div class="flex flex-wrap sm:flex-nowrap items-center justify-between lg:justify-end gap-3 pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-100">
+              <div class="text-left lg:text-right mr-2">
+                <p class="text-[11px] text-slate-400 uppercase font-semibold">COD Total</p>
+                <p class="font-display text-lg font-extrabold text-slate-900">${formatBDT(order.total)}</p>
               </div>
               <button
                 type="button"
                 onclick="printOrderInvoice('${order.id}')"
-                class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold transition cursor-pointer inline-flex items-center gap-1.5"
-                title="Print Order Invoice"
+                class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition cursor-pointer inline-flex items-center gap-1.5 shrink-0"
+                title="Print Invoice"
               >
-                <i class="fa-solid fa-file-invoice"></i>
-                <span>Invoice</span>
+                <i class="fa-solid fa-print"></i>
+                <span>Print</span>
               </button>
               <select
                 onchange="updateOrderStatus('${order.id}', this.value)"
-                class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold bg-white outline-none focus:border-indigo-500"
+                class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 focus:border-indigo-500 outline-none cursor-pointer"
               >
                 <option value="Pending" ${order.status === 'Pending' ? 'selected' : ''}>Pending</option>
                 <option value="Confirmed" ${order.status === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
@@ -4603,143 +4559,139 @@
 
     function resetDemoData() {
       products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+      orders = [];
+      cart = [];
+      coupons = [];
+      appliedCoupon = null;
       storeCategories = [...DEFAULT_CATEGORIES];
       hiddenCategories = [];
       hiddenVisualCards = [];
       heroSlides = JSON.parse(JSON.stringify(DEFAULT_HERO_SLIDES));
-      slideshowIntervalMs = 4000;
       currentSlideIndex = 0;
-      localStorage.setItem(NM_SLIDE_INTERVAL_KEY, '4000');
-      coupons = [];
-      orders = [];
-      cart = [];
+      deliverySettings = { ...DEFAULT_DELIVERY_SETTINGS };
       saveProductsLocal();
-      saveCategoriesLocal();
-      saveSlidesLocal();
-      saveCouponsLocal();
       saveOrdersLocal();
       saveCart();
+      saveCouponsLocal();
+      saveSlidesLocal();
+      saveCategoriesLocal();
+      localStorage.setItem(NM_DELIVERY_KEY, JSON.stringify(deliverySettings));
       renderHeroSlide();
-      restartHeroSlideshowTimer();
       renderStorefrontCouponBanner();
-      renderAdminState();
+      applyDeliveryLabelsAndTotals();
+      syncCategoryUI();
       renderStoreProducts();
-      showToast('Demo data reset to defaults');
+      renderAdminState();
+      showToast('Demo products, slides & stock restored');
     }
 
-    Object.assign(window, {
-      switchView,
-      selectCategory,
-      handleSearch,
-      resetFilters,
-      renderStoreProducts,
-      openQuickView,
-      closeQuickView,
-      shareProductLink,
-      openShareFallbackModal,
-      closeShareFallbackModal,
-      copyShareFallbackInput,
-      toggleWishlist,
-      toggleWishlistFilter,
-      showSaleDeals,
-      quickFilterKeyword,
-      selectCardSize,
-      selectQuickViewSize,
-      addToCart,
-      buyNowDirect,
-      updateCartQty,
-      toggleCartDrawer,
-      openCheckoutModal,
-      closeCheckoutModal,
-      updateCheckoutTotals,
-      applyCheckoutCoupon,
-      copyCouponCode,
-      submitOrder,
-      handleAdminLogin,
-      instantDemoLogin,
-      handleAdminLogout,
-      switchAdminTab,
-      handleAddProduct,
-      updateProductField,
-      deleteProduct,
-      updateOrderStatus,
-      printOrderInvoice,
-      closeInvoiceModal,
-      resetDemoData,
-      handleFooterSecretTap,
-      exitStaffLogin,
-      nmOpenTrackModal,
-      nmCloseTrackModal,
-      nmLookupOrder,
-      nmClearAddress,
-      handlePhotoFileSelect,
-      handleImageUrlInput,
-      clearUploadedPhoto,
-      saveDeliverySettings,
-      handleSaveCoupon,
-      editCoupon,
-      resetCouponForm,
-      toggleCouponActive,
-      deleteCoupon,
-      handleAddCategory,
-      renameCategory,
-      deleteCategory,
-      toggleCategoryVisibility,
-      toggleVisualCardVisibility,
-      goToHeroSlide,
-      nextHeroSlide,
-      prevHeroSlide,
-      pauseHeroSlideshow,
-      resumeHeroSlideshow,
-      updateSlideshowInterval,
-      handleSlideImageUpload,
-      handleSaveHeroSlide,
-      editHeroSlide,
-      resetSlideForm,
-      toggleHeroSlideActive,
-      deleteHeroSlide
-    });
+    // Expose functions to inline event handlers
+    window.switchView = switchView;
+    window.selectCategory = selectCategory;
+    window.handleSearch = handleSearch;
+    window.resetFilters = resetFilters;
+    window.toggleWishlist = toggleWishlist;
+    window.toggleWishlistFilter = toggleWishlistFilter;
+    window.showSaleDeals = showSaleDeals;
+    window.quickFilterKeyword = quickFilterKeyword;
+    window.selectCardSize = selectCardSize;
+    window.selectQuickViewSize = selectQuickViewSize;
+    window.openQuickView = openQuickView;
+    window.closeQuickView = closeQuickView;
+    window.shareProductLink = shareProductLink;
+    window.openShareFallbackModal = openShareFallbackModal;
+    window.closeShareFallbackModal = closeShareFallbackModal;
+    window.copyShareFallbackInput = copyShareFallbackInput;
+    window.addToCart = addToCart;
+    window.buyNowDirect = buyNowDirect;
+    window.updateCartQty = updateCartQty;
+    window.toggleCartDrawer = toggleCartDrawer;
+    window.openCheckoutModal = openCheckoutModal;
+    window.closeCheckoutModal = closeCheckoutModal;
+    window.updateCheckoutTotals = updateCheckoutTotals;
+    window.saveDeliverySettings = saveDeliverySettings;
+    window.submitOrder = submitOrder;
+    window.handleAdminLogin = handleAdminLogin;
+    window.instantDemoLogin = instantDemoLogin;
+    window.handleAdminLogout = handleAdminLogout;
+    window.switchAdminTab = switchAdminTab;
+    window.handleAddProduct = handleAddProduct;
+    window.updateProductField = updateProductField;
+    window.deleteProduct = deleteProduct;
+    window.updateOrderStatus = updateOrderStatus;
+    window.printOrderInvoice = printOrderInvoice;
+    window.closeInvoiceModal = closeInvoiceModal;
+    window.resetDemoData = resetDemoData;
+    window.handlePhotoFileSelect = handlePhotoFileSelect;
+    window.handleImageUrlInput = handleImageUrlInput;
+    window.clearUploadedPhoto = clearUploadedPhoto;
+    window.handleFooterSecretTap = handleFooterSecretTap;
+    window.exitStaffLogin = exitStaffLogin;
+    window.nmOpenTrackModal = nmOpenTrackModal;
+    window.nmCloseTrackModal = nmCloseTrackModal;
+    window.nmLookupOrder = nmLookupOrder;
+    window.nmClearAddress = nmClearAddress;
+    window.goToHeroSlide = goToHeroSlide;
+    window.nextHeroSlide = nextHeroSlide;
+    window.prevHeroSlide = prevHeroSlide;
+    window.pauseHeroSlideshow = pauseHeroSlideshow;
+    window.resumeHeroSlideshow = resumeHeroSlideshow;
+    window.updateSlideshowInterval = updateSlideshowInterval;
+    window.handleSlideImageUpload = handleSlideImageUpload;
+    window.handleSaveHeroSlide = handleSaveHeroSlide;
+    window.editHeroSlide = editHeroSlide;
+    window.resetSlideForm = resetSlideForm;
+    window.toggleHeroSlideActive = toggleHeroSlideActive;
+    window.deleteHeroSlide = deleteHeroSlide;
+    window.copyCouponCode = copyCouponCode;
+    window.applyCheckoutCoupon = applyCheckoutCoupon;
+    window.handleSaveCoupon = handleSaveCoupon;
+    window.editCoupon = editCoupon;
+    window.resetCouponForm = resetCouponForm;
+    window.toggleCouponActive = toggleCouponActive;
+    window.deleteCoupon = deleteCoupon;
+    window.handleAddCategory = handleAddCategory;
+    window.renameCategory = renameCategory;
+    window.deleteCategory = deleteCategory;
+    window.toggleCategoryVisibility = toggleCategoryVisibility;
+    window.toggleVisualCardVisibility = toggleVisualCardVisibility;
 
     function nmUpdateCustomerPreview() {
-      const nameVal = document.getElementById("custName")?.value.trim() || "—";
-      const phoneVal = document.getElementById("custPhone")?.value.trim() || "No phone yet";
-      const zoneEl = document.getElementById("custZone");
-      const zoneLabel = zoneEl?.value === "outside" ? "Outside Dhaka" : "Inside Dhaka";
-      const addrVal = document.getElementById("custAddress")?.value.trim() || "—";
+      const nameVal = (document.getElementById('custName')?.value || '').trim();
+      const phoneVal = (document.getElementById('custPhone')?.value || '').trim();
+      const zoneSel = document.getElementById('custZone');
+      const zoneLabel = zoneSel?.selectedOptions?.[0]?.textContent || (zoneSel?.value === 'dhaka' ? 'Inside Dhaka City' : 'Outside Dhaka');
+      const addrVal = (document.getElementById('custAddress')?.value || '').trim();
 
-      const nameOut = document.getElementById("nmPreviewName");
-      const metaOut = document.getElementById("nmPreviewMeta");
-      const addrOut = document.getElementById("nmPreviewAddress");
+      const pName = document.getElementById('nmPreviewName');
+      const pMeta = document.getElementById('nmPreviewMeta');
+      const pAddr = document.getElementById('nmPreviewAddress');
 
-      if (nameOut) nameOut.textContent = nameVal;
-      if (metaOut) metaOut.textContent = `${phoneVal} • ${zoneLabel}`;
-      if (addrOut) addrOut.textContent = addrVal;
+      if (pName) pName.textContent = nameVal || '—';
+      if (pMeta) {
+        if (phoneVal) pMeta.textContent = `${phoneVal} • ${zoneLabel}`;
+        else pMeta.textContent = zoneLabel || '—';
+      }
+      if (pAddr) pAddr.textContent = addrVal || '—';
     }
 
-    function nmBindAutoSaveAddress() {
-      ["custName", "custPhone", "custZone", "custAddress"].forEach(id => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.addEventListener("change", () => { nmSaveAddress(); nmUpdateCustomerPreview(); });
-        el.addEventListener("blur", () => { nmSaveAddress(); nmUpdateCustomerPreview(); });
-        el.addEventListener("input", () => { nmUpdateCustomerPreview(); });
-      });
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      syncCategoryUI();
-      renderHeroSlide();
-      restartHeroSlideshowTimer();
-      renderStorefrontCouponBanner();
-      renderStoreProducts();
-      updateCartBadge();
-      updateWishlistBadge();
-      applyDeliveryLabelsAndTotals();
-      applyHeaderBarVisibility();
-      nmBindAutoSaveAddress();
-      checkSecretHashRoute();
-      checkSharedProductHashRoute();
+    ['custName', 'custPhone', 'custAddress'].forEach(id => {
+      document.getElementById(id)?.addEventListener('input', nmUpdateCustomerPreview);
+      document.getElementById(id)?.addEventListener('change', nmUpdateCustomerPreview);
     });
+    document.getElementById('custZone')?.addEventListener('change', nmUpdateCustomerPreview);
+
+    applyHeaderBarVisibility();
+    renderHeroSlide();
+    restartHeroSlideshowTimer();
+    renderStorefrontCouponBanner();
+    applyDeliveryLabelsAndTotals();
+    syncCategoryUI();
+    updateCartBadge();
+    updateWishlistBadge();
+    renderStoreProducts();
+    checkSharedProductHashRoute();
+    checkSecretHashRoute();
   </script>
 </body>
 </html>
